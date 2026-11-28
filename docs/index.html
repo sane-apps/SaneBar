@@ -1588,7 +1588,7 @@
 
         .comparison-footnote a {
             color: #f59e0b;
-            text-decoration: none;
+            text-decoration: underline; text-underline-offset: 2px;
         }
 
         .comparison-footnote a:hover {
@@ -1720,7 +1720,7 @@
 .crypto-how strong { color: var(--text-primary); }
 .crypto-how ol { margin: 12px 0 0; padding-left: 20px; }
 .crypto-how li { margin-bottom: 6px; }
-.crypto-how a { color: var(--accent); text-decoration: none; }
+.crypto-how a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .crypto-how a:hover { text-decoration: underline; }
 .crypto-faq {
     margin-top: 14px;
@@ -2401,7 +2401,7 @@
         }
         .sustainability-option:hover { border-color: var(--accent); transform: translateY(-2px); }
         .sustainability-option.featured { background: var(--accent-subtle); border-color: var(--accent); }
-        .sustainability-option h4 { font-size: 1rem; margin-bottom: 8px; color: var(--text-primary); }
+        .sustainability-option h3, .sustainability-option h4 { font-size: 1rem; margin-bottom: 8px; color: var(--text-primary); }
         .sustainability-option p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
         @media (max-width: 768px) { .sustainability-options { grid-template-columns: 1fr; } }
         .price-note { position: relative; display: inline; color: var(--text-primary); font-size: 0.75rem; vertical-align: super; margin-left: 3px; cursor: default; }
@@ -2424,7 +2424,7 @@
         <div class="container">
             <div class="logo-group">
                 <a href="#" class="logo">
-                    <img src="images/branding.png" alt="SaneBar">
+                    <picture><source srcset="images/branding.webp" type="image/webp"><img src="images/branding.png" alt="SaneBar" width="256" height="256" fetchpriority="high" decoding="async"></picture>
                     SaneBar
                 </a>
                 <a href="https://saneapps.com" class="logo-family">Part of the SaneApps family</a>
@@ -2466,6 +2466,7 @@
         <a href="https://saneapps.com" data-cta="cross_sell_saneapps_mobile">See all SaneApps &rarr;</a>
         <a href="/thanks" class="mobile-nav-cta" data-cta="download_free">Download Free</a>
     </div>
+    <main>
 
     <section class="hero">
         <div class="container">
@@ -2574,7 +2575,7 @@
                             <span class="showcase-line">Drag moves between zones included, free.</span>
                         </p>
                     </div>
-                    <img src="images/second-menu-bar-live-tight.png" alt="SaneBar second menu bar showing many hidden icons">
+                    <picture><source srcset="images/second-menu-bar-live-tight.webp" type="image/webp"><img src="images/second-menu-bar-live-tight.png" alt="SaneBar second menu bar showing many hidden icons" width="822" height="236" fetchpriority="high" decoding="async"></picture>
                 </a>
                 <a href="#" onclick="openLightbox('images/icon-panel-live.png', 'Icon Panel — Search, filter, and drag icons between zones'); return false" class="showcase-card">
                     <div class="showcase-copy">
@@ -2585,7 +2586,7 @@
                             <span class="showcase-line">double-click to open any hidden app.</span>
                         </p>
                     </div>
-                    <img src="images/icon-panel-live.png" alt="SaneBar icon panel with hidden icons, categories, and search">
+                    <picture><source srcset="images/icon-panel-live.webp" type="image/webp"><img src="images/icon-panel-live.png" alt="SaneBar icon panel with hidden icons, categories, and search" width="256" height="320" loading="lazy" decoding="async"></picture>
                 </a>
                 <a href="#" onclick="openLightbox('images/browse-settings.png', 'Choose Your View — Switch between Icon Panel and Second Menu Bar anytime'); return false" class="showcase-card showcase-card-support">
                     <div class="showcase-copy">
@@ -2596,7 +2597,7 @@
                             <span class="showcase-line">Switch anytime in Settings.</span>
                         </p>
                     </div>
-                    <img src="images/browse-settings.png" alt="SaneBar browse icon settings">
+                    <picture><source srcset="images/browse-settings.webp" type="image/webp"><img src="images/browse-settings.png" alt="SaneBar browse icon settings" width="1280" height="936" loading="lazy" decoding="async"></picture>
                 </a>
             </div>
         </div>
@@ -2614,7 +2615,7 @@
                         <h3>Everything hidden stays one glance away.</h3>
                         <p>Move noisy icons out of the real menu bar without losing access to the tools you still need.</p>
                     </div>
-                    <img src="images/second-menu-bar-live-tight.png" alt="SaneBar second menu bar showing hidden menu bar icons">
+                    <picture><source srcset="images/second-menu-bar-live-tight.webp" type="image/webp"><img src="images/second-menu-bar-live-tight.png" alt="SaneBar second menu bar showing hidden menu bar icons" width="822" height="236" fetchpriority="high" decoding="async"></picture>
                 </article>
                 <article class="product-proof-card">
                     <div class="proof-copy">
@@ -2622,7 +2623,7 @@
                         <h3>Browse hidden apps visually.</h3>
                         <p>Search, filter, and reveal icons from a focused panel built for quick cleanup.</p>
                     </div>
-                    <img src="images/icon-panel-live.png" alt="SaneBar icon panel showing hidden menu bar apps">
+                    <picture><source srcset="images/icon-panel-live.webp" type="image/webp"><img src="images/icon-panel-live.png" alt="SaneBar icon panel showing hidden menu bar apps" width="256" height="320" loading="lazy" decoding="async"></picture>
                 </article>
                 <article class="product-proof-card">
                     <div class="proof-copy">
@@ -2630,7 +2631,7 @@
                         <h3>Choose the workflow that fits.</h3>
                         <p>Use the icon panel, second menu bar, Touch ID unlock, and startup options from one settings screen.</p>
                     </div>
-                    <img src="images/browse-settings.png" alt="SaneBar settings with icon panel and second menu bar choices">
+                    <picture><source srcset="images/browse-settings.webp" type="image/webp"><img src="images/browse-settings.png" alt="SaneBar settings with icon panel and second menu bar choices" width="1280" height="936" loading="lazy" decoding="async"></picture>
                 </article>
             </div>
         </div>
@@ -3281,7 +3282,7 @@
             <div class="more-apps-grid">
                 <a href="https://saneclip.com" class="app-card" data-cta="cross_sell_saneclip_card">
                     <div class="app-card-header">
-                        <img src="images/saneclip-icon.png" alt="SaneClip" class="app-card-icon">
+                        <picture><source srcset="images/saneclip-icon.webp" type="image/webp"><img src="images/saneclip-icon.png" alt="SaneClip" class="app-card-icon" width="256" height="256" loading="lazy" decoding="async"></picture>
                         <div class="app-card-name">SaneClip</div>
                     </div>
                     <p class="app-card-tagline">The natural companion to a tidy menu bar: private clipboard history with Touch ID lock, instant search, and OCR. Free to try, $14.99 once.</p>
@@ -3297,7 +3298,7 @@
                 </a>
                 <a href="https://sanehosts.com" class="app-card" data-cta="cross_sell_sanehosts_card">
                     <div class="app-card-header">
-                        <img src="images/sanehosts-icon.png" alt="SaneHosts" class="app-card-icon">
+                        <picture><source srcset="images/sanehosts-icon.webp" type="image/webp"><img src="images/sanehosts-icon.png" alt="SaneHosts" class="app-card-icon" width="256" height="256" loading="lazy" decoding="async"></picture>
                         <div class="app-card-name">SaneHosts</div>
                     </div>
                     <p class="app-card-tagline">Block ads and trackers system-wide with a simple local hosts manager. No extensions, no cloud.</p>
@@ -3318,11 +3319,11 @@
                     <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 30px;">SaneBar is free and fully open source (MIT). Every feature is unlocked for everyone, forever.</p>
                     <div class="sustainability-options">
                         <a href="https://dist.sanebar.com/updates/SaneBar-2.1.91.zip" class="sustainability-option">
-                            <h4>Download (Free)</h4>
+                            <h3>Download (Free)</h3>
                             <p>Signed, notarized, and ready to use. Every feature unlocked, no license needed.</p>
                         </a>
                         <a href="https://github.com/sponsors/MrSaneApps" class="sustainability-option featured" target="_blank" rel="noopener">
-                            <h4>Sponsor the developer</h4>
+                            <h3>Sponsor the developer</h3>
                             <p>SaneBar is free. If it earns a spot in your menu bar, sponsoring keeps the next apps coming.</p>
                         </a>
                     </div>
@@ -3330,6 +3331,7 @@
             </div>
         </div>
     </section>
+    </main>
     <footer>
         <div class="container">
             <p class="footer-quote" style="font-style: italic; font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 20px; opacity: 0.85;">"For God has not given us a spirit of fear, but of power, love, and a sound mind." — 2 Timothy 1:7</p>
