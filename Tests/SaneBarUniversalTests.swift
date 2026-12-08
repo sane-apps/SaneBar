@@ -1,0 +1,264 @@
+import Foundation
+import Testing
+
+final class InMemoryKeychain: KeychainStoring, @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: [String: Data] = [:]
+
+    func save(data: Data, service: String, account: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        storage["\(service):\(account)"] = data
+        return true
+    }
+
+    func load(service: String, account: String) -> Data? {
+        lock.lock(); defer { lock.unlock() }
+        return storage["\(service):\(account)"]
+    }
+
+    func delete(service: String, account: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        storage.removeValue(forKey: "\(service):\(account)")
+        return true
+    }
+}
+
+@Suite("SaneBar 3.0 Universal Core Tests")
+struct SaneBarUniversalTests {
+
+    private func makeDefaults() -> UserDefaults {
+        let suite = "com.sanebar.test.\(UUID().uuidString)"
+        let ud = UserDefaults(suiteName: suite)!
+        ud.removePersistentDomain(forName: suite)
+        return ud
+    }
+
+    @Test("Default settings match SafariExtension JS schemaVersion 1 contract across all 6 sites")
+    func defaultSchemaParity() throws {
+        let defaults = SaneBarSettings.default
+        let data = try defaults.encodedJSONData()
+        let obj = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+
+        #expect(obj["schemaVersion"] as? Int == 1)
+        #expect(obj["globalEnabled"] as? Bool == true)
+
+        let kidsLock = try #require(obj["kidsLock"] as? [String: Any])
+        #expect(kidsLock["enabled"] as? Bool == false)
+
+        let schedule = try #require(obj["focusSchedule"] as? [String: Any])
+        #expect(schedule["mode"] as? String == "always")
+        #expect(schedule["startHour"] as? Int == 8)
+        #expect(schedule["startMinute"] as? Int == 0)
+        #expect(schedule["endHour"] as? Int == 18)
+        #expect(schedule["endMinute"] as? Int == 0)
+
+        let sites = try #require(obj["sites"] as? [String: Any])
+        let yt = try #require(sites["youtube"] as? [String: Any])
+        #expect(yt["enabled"] as? Bool == true)
+        #expect(yt["hideShorts"] as? Bool == true)
+        #expect(yt["redirectShorts"] as? Bool == true)
+        #expect(yt["hideHomeFeed"] as? Bool == true)
+        #expect(yt["hideSidebar"] as? Bool == false)
+        #expect(yt["hideEndScreens"] as? Bool == false)
+        #expect(yt["hideComments"] as? Bool == false)
+
+        let ig = try #require(sites["instagram"] as? [String: Any])
+        #expect(ig["enabled"] as? Bool == true)
+        #expect(ig["hideReels"] as? Bool == true)
+        #expect(ig["hideExplore"] as? Bool == true)
+        #expect(ig["hideSuggested"] as? Bool == false)
+
+        let fb = try #require(sites["facebook"] as? [String: Any])
+        #expect(fb["enabled"] as? Bool == true)
+        #expect(fb["hideReels"] as? Bool == true)
+
+        let xSite = try #require(sites["x"] as? [String: Any])
+        #expect(xSite["enabled"] as? Bool == true)
+        #expect(xSite["hideForYou"] as? Bool == true)
+
+        let reddit = try #require(sites["reddit"] as? [String: Any])
+        #expect(reddit["enabled"] as? Bool == true)
+        #expect(reddit["hideHomeFeed"] as? Bool == false)
+
+        let linkedin = try #require(sites["linkedin"] as? [String: Any])
+        #expect(linkedin["enabled"] as? Bool == true)
+        #expect(linkedin["hideHomeFeed"] as? Bool == false)
+
+        let roundTripped = try #require(SaneBarSettings.decode(from: data))
+        #expect(roundTripped == defaults)
+        #expect(defaults.activeRuleCount == 7)
+    }
+
+    @Test("Site activeRuleCount drops to zero when site or global toggle is disabled")
+    func siteActiveRuleCounts() {
+        var s = SaneBarSettings.default
+        #expect(s.activeRuleCount == 7)
+
+        s.sites.reddit.hideHomeFeed = true
+        s.sites.linkedin.hideHomeFeed = true
+        #expect(s.activeRuleCount == 9)
+
+        s.sites.youtube.enabled = false
+        #expect(s.sites.youtube.activeRuleCount == 0)
+        #expect(s.activeRuleCount == 6)
+
+        s.globalEnabled = false
+        #expect(s.activeRuleCount == 0)
+    }
+
+    @Test("FocusSchedule handles always, weekdays, weekends, equal times, and overnight wrap")
+    func focusScheduleBoundaries() throws {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(secondsFromGMT: 0)!
+
+        let tuesdayMorning = try #require(cal.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 10, minute: 30)))
+        let saturdayMorning = try #require(cal.date(from: DateComponents(year: 2026, month: 12, day: 12, hour: 10, minute: 30)))
+        let tuesdayNight = try #require(cal.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 22, minute: 30)))
+
+        #expect(FocusSchedule(mode: .always).isActive(at: tuesdayNight, calendar: cal) == true)
+
+        let workHours = FocusSchedule(mode: .weekdays, startHour: 9, startMinute: 0, endHour: 17, endMinute: 0)
+        #expect(workHours.isActive(at: tuesdayMorning, calendar: cal) == true)
+        #expect(workHours.isActive(at: tuesdayNight, calendar: cal) == false)
+        #expect(workHours.isActive(at: saturdayMorning, calendar: cal) == false)
+
+        let weekend = FocusSchedule(mode: .weekends, startHour: 8, startMinute: 0, endHour: 20, endMinute: 0)
+        #expect(weekend.isActive(at: saturdayMorning, calendar: cal) == true)
+        #expect(weekend.isActive(at: tuesdayMorning, calendar: cal) == false)
+
+        let bedtime = FocusSchedule(mode: .daily, startHour: 21, startMinute: 0, endHour: 7, endMinute: 0)
+        #expect(bedtime.isActive(at: tuesdayNight, calendar: cal) == true)
+        #expect(bedtime.isActive(at: tuesdayMorning, calendar: cal) == false)
+
+        let equalTimes = FocusSchedule(mode: .daily, startHour: 8, startMinute: 0, endHour: 8, endMinute: 0)
+        #expect(equalTimes.isActive(at: tuesdayMorning, calendar: cal) == true)
+
+        #expect(FocusSchedule.formatTime(0, 5) == "12:05 AM")
+        #expect(FocusSchedule.formatTime(12, 0) == "12:00 PM")
+        #expect(FocusSchedule.formatTime(18, 30) == "6:30 PM")
+    }
+
+    @Test("KidsLockPINManager validates 4 digits, hashes with random salt, and clears cleanly")
+    func kidsLockPINSecurity() {
+        let kc = InMemoryKeychain()
+        let manager = KidsLockPINManager(keychain: kc)
+
+        #expect(manager.hasPIN == false)
+        #expect(manager.setPIN("12") == false)
+        #expect(manager.setPIN("abcd") == false)
+        #expect(manager.setPIN("12345") == false)
+        #expect(manager.setPIN("4829") == true)
+        #expect(manager.hasPIN == true)
+
+        let storedData = kc.load(service: KidsLockPINManager.service, account: KidsLockPINManager.account)
+        #expect(storedData != nil)
+        let storedString = String(data: storedData ?? Data(), encoding: .utf8) ?? ""
+        #expect(!storedString.contains("4829"))
+
+        #expect(manager.verifyPIN("4829") == true)
+        #expect(manager.verifyPIN("0000") == false)
+        #expect(manager.verifyPIN("482") == false)
+
+        #expect(manager.clearPIN() == true)
+        #expect(manager.hasPIN == false)
+        #expect(manager.verifyPIN("4829") == false)
+    }
+
+    @Test("SaneBarStore enforces fail-closed Kids Lock, unlock, re-lock, and PIN removal")
+    @MainActor
+    func storeKidsLockLifecycle() {
+        let defaults = makeDefaults()
+        let kc = InMemoryKeychain()
+        let store = SaneBarStore(defaults: defaults, useICloud: false, pinManager: KidsLockPINManager(keychain: kc))
+
+        #expect(store.isKidsLocked == false)
+        #expect(store.hasConfiguredPIN == false)
+        #expect(store.lockWithExistingPIN() == false)
+        #expect(store.mutate { $0.sites.youtube.hideComments = true } == .applied)
+        #expect(store.settings.sites.youtube.hideComments == true)
+
+        #expect(store.enableKidsLock(withNewPIN: "7391") == true)
+        #expect(store.isKidsLocked == true)
+        #expect(store.hasConfiguredPIN == true)
+
+        let blocked = store.mutate { $0.sites.youtube.hideShorts = false }
+        #expect(blocked == .blockedByKidsLock)
+        #expect(store.settings.sites.youtube.hideShorts == true)
+        #expect(store.showingUnlockPrompt == true)
+
+        #expect(store.unlockKidsLock(withPIN: "1111") == false)
+        #expect(store.isKidsLocked == true)
+
+        #expect(store.unlockKidsLock(withPIN: "7391") == true)
+        #expect(store.isKidsLocked == false)
+        #expect(store.showingUnlockPrompt == false)
+        #expect(store.mutate { $0.sites.youtube.hideShorts = false } == .applied)
+
+        // Re-lock with existing PIN
+        #expect(store.lockWithExistingPIN() == true)
+        #expect(store.isKidsLocked == true)
+
+        // Remove PIN requires valid current PIN
+        #expect(store.removeKidsLockPIN(verifyingCurrentPIN: "0000") == false)
+        #expect(store.hasConfiguredPIN == true)
+        #expect(store.isKidsLocked == true)
+
+        #expect(store.removeKidsLockPIN(verifyingCurrentPIN: "7391") == true)
+        #expect(store.hasConfiguredPIN == false)
+        #expect(store.isKidsLocked == false)
+    }
+
+    @Test("SafariWebExtensionHandler native bridge enforces Kids Lock and blocks popup PIN tampering")
+    func nativeBridgeContract() throws {
+        let defaults = makeDefaults()
+
+        // 1. Unlocked setSettings works, but popup cannot enable Kids Lock
+        var payload = SaneBarSettings.default
+        payload.sites.reddit.hideHomeFeed = true
+        payload.kidsLock.enabled = true // Popup tries to tamper
+        let setReply = SaneBarSharedStorage.handleNativeMessage(
+            ["type": "setSettings", "settings": payload.encodedDictionary()],
+            defaults: defaults,
+            iCloud: nil
+        )
+        #expect(setReply["ok"] as? Bool == true)
+        let saved = SaneBarSharedStorage.load(from: defaults, iCloud: nil)
+        #expect(saved.sites.reddit.hideHomeFeed == true)
+        #expect(saved.kidsLock.enabled == false)
+
+        // 2. Unknown message type fails cleanly
+        let unknownReply = SaneBarSharedStorage.handleNativeMessage(["type": "bogus"], defaults: defaults, iCloud: nil)
+        #expect(unknownReply["ok"] as? Bool == false)
+
+        // 3. Malformed setSettings payload fails cleanly without wiping existing settings
+        let badPayloadReply = SaneBarSharedStorage.handleNativeMessage(["type": "setSettings", "settings": "not-a-dict"], defaults: defaults, iCloud: nil)
+        #expect(badPayloadReply["ok"] as? Bool == false)
+        #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).sites.reddit.hideHomeFeed == true)
+
+        // 4. When Kids Lock is enabled, popup setSettings is rejected fail-closed
+        var locked = saved
+        locked.kidsLock.enabled = true
+        SaneBarSharedStorage.save(locked, to: defaults, iCloud: nil)
+
+        var attack = locked
+        attack.sites.youtube.hideShorts = false
+        attack.kidsLock.enabled = false
+        let blockedReply = SaneBarSharedStorage.handleNativeMessage(
+            ["type": "setSettings", "settings": attack.encodedDictionary()],
+            defaults: defaults,
+            iCloud: nil
+        )
+        #expect(blockedReply["ok"] as? Bool == false)
+        #expect(blockedReply["locked"] as? Bool == true)
+        #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).sites.youtube.hideShorts == true)
+        #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).kidsLock.enabled == true)
+    }
+
+    @Test("Corrupted stored JSON falls back cleanly to SaneBarSettings.default")
+    func corruptedStorageRecovery() {
+        let defaults = makeDefaults()
+        defaults.set(Data("{{{corrupt json".utf8), forKey: SaneBarSettings.storageKey)
+        let loaded = SaneBarSharedStorage.load(from: defaults, iCloud: nil)
+        #expect(loaded == SaneBarSettings.default)
+    }
+}

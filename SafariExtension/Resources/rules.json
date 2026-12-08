@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "rulesetVersion": "2026.12.08.1",
+  "updatedAt": "2026-12-08T15:50:00Z",
+  "sites": {
+    "youtube": {
+      "label": "YouTube",
+      "hosts": ["youtube.com", "www.youtube.com", "m.youtube.com"],
+      "redirects": {
+        "redirectShorts": {
+          "label": "Open /shorts links in normal player",
+          "default": true,
+          "pathPrefix": "/shorts/",
+          "targetPath": "/watch",
+          "idParam": "v"
+        }
+      },
+      "rules": {
+        "hideShorts": {
+          "label": "Hide Shorts (shelf, tab, search)",
+          "default": true,
+          "selectors": [
+            "ytd-reel-shelf-renderer",
+            "ytd-rich-shelf-renderer[is-shorts]",
+            "ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])",
+            "ytd-rich-section-renderer:has(ytd-reel-shelf-renderer)",
+            "ytd-guide-entry-renderer:has(a[title='Shorts'])",
+            "ytd-mini-guide-entry-renderer[aria-label='Shorts']",
+            "ytd-mini-guide-entry-renderer:has(a[title='Shorts'])",
+            "ytd-video-renderer:has(a[href^='/shorts/'])",
+            "ytd-grid-video-renderer:has(a[href^='/shorts/'])",
+            "ytd-compact-video-renderer:has(a[href^='/shorts/'])",
+            "ytd-rich-item-renderer:has(a[href^='/shorts/'])",
+            "ytm-reel-shelf-renderer",
+            "ytm-pivot-bar-item-renderer:has(.pivot-shorts)",
+            "ytm-rich-section-renderer:has(ytm-reel-shelf-renderer)",
+            "ytm-video-with-context-renderer:has(a[href^='/shorts/'])",
+            "grid-shelf-view-model:has(a[href^='/shorts/'])",
+            "yt-chip-cloud-chip-renderer:has(yt-formatted-string[title='Shorts'])"
+          ]
+        },
+        "hideHomeFeed": {
+          "label": "Hide Home feed",
+          "default": true,
+          "selectors": [
+            "ytd-browse[page-subtype='home'] #contents",
+            "ytd-browse[page-subtype='home'] ytd-rich-grid-renderer",
+            "ytd-browse[page-subtype='home'] ytd-feed-filter-chip-bar-renderer",
+            "ytm-browse[page-subtype='home'] .rich-grid-renderer-contents",
+            "ytm-browse ytm-rich-grid-renderer"
+          ]
+        },
+        "hideSidebar": {
+          "label": "Hide sidebar recommendations",
+          "default": false,
+          "selectors": [
+            "ytd-watch-flexy #related",
+            "ytd-watch-next-secondary-results-renderer",
+            "ytm-item-section-renderer[section-identifier='related-items']"
+          ]
+        },
+        "hideEndScreens": {
+          "label": "Hide end screens",
+          "default": false,
+          "selectors": [
+            ".ytp-ce-element",
+            ".ytp-endscreen-content",
+            ".ytp-autonav-endscreen-upnext-container",
+            ".html5-endscreen"
+          ]
+        },
+        "hideComments": {
+          "label": "Hide comments",
+          "default": false,
+          "selectors": [
+            "ytd-comments#comments",
+            "#comments",
+            "ytm-comment-section-header-renderer",
+            "ytm-item-section-renderer[section-identifier='comment-item-section']"
+          ]
+        }
+      }
+    },
+    "instagram": {
+      "label": "Instagram",
+      "hosts": ["instagram.com", "www.instagram.com", "m.instagram.com"],
+      "rules": {
+        "hideReels": {
+          "label": "Hide Reels",
+          "default": true,
+          "selectors": [
+            "a[href='/reels/']",
+            "a[href^='/reels/']",
+            "a[href^='/reel/']",
+            "main article:has(a[href^='/reel/'])",
+            "div[role='tablist'] a[href$='/reels/']"
+          ]
+        },
+        "hideExplore": {
+          "label": "Hide Explore",
+          "default": true,
+          "selectors": [
+            "a[href='/explore/']",
+            "a[href^='/explore/']"
+          ]
+        },
+        "hideSuggested": {
+          "label": "Hide suggested posts",
+          "default": false,
+          "selectors": [
+            "article:has(button[aria-label*='Follow'])"
+          ],
+          "textMarkers": ["Suggested for you", "Suggested Reels"]
+        }
+      }
+    },
+    "facebook": {
+      "label": "Facebook",
+      "hosts": ["facebook.com", "www.facebook.com", "m.facebook.com"],
+      "rules": {
+        "hideReels": {
+          "label": "Hide Facebook Reels",
+          "default": true,
+          "selectors": [
+            "a[href^='/reel/']",
+            "a[href^='/reels/']",
+            "a[aria-label='Reels']",
+            "div[aria-label='Reels']",
+            "div[data-pagelet*='Reels']"
+          ],
+          "textMarkers": ["Reels and short videos"]
+        }
+      }
+    },
+    "x": {
+      "label": "X",
+      "hosts": ["x.com", "www.x.com", "mobile.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"],
+      "rules": {
+        "hideForYou": {
+          "label": "Hide X 'For you' feed",
+          "default": true,
+          "selectors": [
+            "div[data-testid='sidebarColumn'] section[aria-labelledby]",
+            "div[aria-label='Timeline: Explore']"
+          ],
+          "tabTextToHide": "For you"
+        }
+      }
+    },
+    "reddit": {
+      "label": "Reddit",
+      "hosts": ["reddit.com", "www.reddit.com", "old.reddit.com", "sh.reddit.com"],
+      "rules": {
+        "hideHomeFeed": {
+          "label": "Hide Reddit home feed",
+          "default": false,
+          "selectors": [
+            "shreddit-feed",
+            "faceplate-batch[src*='home-feed']",
+            "body.listing-page:not(.comments-page) #siteTable"
+          ]
+        }
+      }
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "hosts": ["linkedin.com", "www.linkedin.com", "m.linkedin.com"],
+      "rules": {
+        "hideHomeFeed": {
+          "label": "Hide LinkedIn home feed",
+          "default": false,
+          "selectors": [
+            "main.scaffold-layout__main .scaffold-finite-scroll",
+            "main.scaffold-layout__main .feed-shared-update-v2",
+            "div[data-finite-scroll-hotkey-context='FEED']",
+            "#feed-container"
+          ]
+        }
+      }
+    }
+  }
+}

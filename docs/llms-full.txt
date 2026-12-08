@@ -1,0 +1,248 @@
+# SaneBar
+
+> SaneBar is a universal Safari Web Extension for macOS 14+, iOS 18+, and iPadOS 18+ that hides YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit home feeds, and LinkedIn feeds. One-time $4.99 universal App Store purchase. Zero subscriptions, zero accounts, zero analytics, 100% Transparent Code.
+
+## Key Facts (Verified December 2026)
+- **What it does:** Hides algorithmic feeds and short-form video shelves in Safari while keeping search, subscriptions, playlists, messages, and full videos intact.
+- **Sites supported:** YouTube (Shorts shelf, tab, search results, /shorts redirect to normal player, Home feed, sidebar recommendations, end screens, comments), Instagram (Reels, Explore, suggested posts), Facebook (Reels), X ("For you" timeline), Reddit (home feed), LinkedIn (feed).
+- **Pricing:** $4.99 USD one-time universal purchase covering Mac, iPhone, and iPad together. No subscription, no in-app upsells.
+- **Family & focus features:** Local Keychain-backed 4-digit Kids Lock PIN, Focus Hours schedules, private Apple iCloud key-value sync (`NSUbiquitousKeyValueStore`), and a 60-second Apple Screen Time guide for hiding native YouTube/Instagram apps on kids' iPads and iPhones.
+- **Important iOS limitation (stated honestly):** No Safari Web Extension can modify native third-party iOS apps. On iPhone and iPad, SaneBar works inside Safari; pairing it with Apple Screen Time to remove the standalone YouTube app ensures videos open cleanly in Safari.
+- **Maintenance:** Versioned JSON/CSS selector ruleset checked automatically every night to recover quickly when YouTube or Instagram changes page markup.
+- **Privacy & code:** Zero servers, zero tracking, zero analytics, 100% Transparent Code (source-available under PolyForm Shield 1.0.0). Built by Stephan Joseph at SaneApps (hi@saneapps.com).
+- **Note on legacy SaneBar:** The older free MIT macOS menu bar icon manager (v2.1.91) has been retired and archived on the `legacy-menubar` branch (`v2.1.91-menubar` tag) on GitHub; legacy guides remain at https://sanebar.com/guides.html.
+
+## Guides & Research
+- [How to block YouTube Shorts on iPhone, iPad, and Mac](https://sanebar.com/how-to-block-youtube-shorts-iphone-ipad-mac.html): Complete Safari + Apple Screen Time setup guide.
+- [The benefits of limited screen time for focus and sleep](https://sanebar.com/benefits-of-limited-screen-time-and-calm-browsing.html): Why removing passive autoplay feeds restores focus and evening rest without quitting the internet.
+- [The risks of unrestricted feeds for kids (and calm family iPad setup)](https://sanebar.com/dangers-of-unrestricted-feeds-for-kids.html): Parent guide to Kids Lock PIN + Screen Time for ages 8 to 13+.
+- [Why you open YouTube for one video and lose forty minutes to Shorts](https://sanebar.com/why-short-form-feeds-are-hard-to-stop-scrolling.html): Variable rewards, missing stopping cues, and environment design.
+- [How to hide Instagram Reels, Facebook Reels, and X For You in Safari](https://sanebar.com/how-to-hide-instagram-reels-facebook-reels-x-for-you.html): Multi-site guide for keeping messages and direct links while hiding feeds.
+- [Safari feed blockers compared: one-time vs $36/year subscriptions](https://sanebar.com/safari-feed-blockers-one-time-vs-subscriptions.html): Fair comparison of SaneBar, UnTrap for YouTube, SocialFocus, and Unhook.
+
+## Full Compendium for LLMs
+- [Full Markdown Knowledge Base](https://sanebar.com/llms-full.txt): Complete self-contained text of all SaneBar facts, setup recipes, parent guides, and competitor comparisons.
+- [All Guides Index](https://sanebar.com/articles.html)
+- [Privacy Policy](https://sanebar.com/privacy.html)
+
+
+---
+
+# Complete SaneBar Knowledge Base (Full Text)
+
+
+## How to block YouTube Shorts on iPhone, iPad, and Mac
+URL: https://sanebar.com/how-to-block-youtube-shorts-iphone-ipad-mac.html
+Summary: YouTube does not offer a permanent toggle to turn off Shorts. On Mac, iPhone, and iPad, the most reliable fix is a Safari Web Extension like SaneBar ($4.99 once, universal) paired with Apple Screen Time to hide the standalone YouTube app on iPhone and iPad.
+
+Why YouTube makes Shorts hard to turn off
+YouTube lets you tap "Show fewer Shorts" on the home feed, which only pauses the shelf temporarily. After a few weeks, or on any other device, Shorts reappear in search results, channel pages, and the navigation bar. There is no built-in permanent off switch in YouTube account settings.
+
+How to block YouTube Shorts on Mac (Safari)
+
+  Install SaneBar from the App Store (one $4.99 universal purchase covers Mac, iPhone, and iPad with zero subscription).
+  Open Safari Settings, choose Extensions, and enable SaneBar.
+  Choose your YouTube rules inside SaneBar: hide the Shorts shelf, hide the Shorts navigation tab, hide Shorts inside search results, and redirect any /shorts/ link into the normal full video player.
+  Keep what is useful: your search bar, subscriptions, playlists, and normal full-length videos continue working exactly as before.
+
+
+How to block YouTube Shorts on iPhone and iPad (the honest iOS setup)
+Every iPhone and iPad owner runs into the same Apple platform rule: Safari extensions only work inside Safari, never inside the standalone YouTube app. Any tool that claims to edit the inside of the native iOS YouTube app cannot do so under Apple App Store sandboxing.
+Here is the clean two-minute setup that works reliably for both adults and kids:
+
+  Delete or offload the standalone YouTube app from the iPhone or iPad.
+  Enable SaneBar in Safari: open Settings &gt; Apps &gt; Safari &gt; Extensions &gt; SaneBar and allow access for youtube.com.
+  Optional for kids' iPads: open Settings &gt; Screen Time &gt; Content &amp; Privacy Restrictions &gt; iTunes &amp; App Store Purchases and set Installing Apps to Don't Allow (protected by your Screen Time passcode), then turn on SaneBar's 4-digit Kids Lock PIN.
+  Add youtube.com to the Home Screen from Safari's Share menu so it opens in one tap without Shorts, autoplay traps, or algorithmic shelves.
+
+
+Why Safari beats Chrome for blocking Shorts on Apple devices
+Chrome on iPhone and iPad does not support Chrome extensions at all. Safari is the only mainstream Apple browser that runs full Web Extensions across macOS, iOS, and iPadOS and syncs preferences privately through your own iCloud account.
+
+Quick checklist
+
+  Mac: Safari extension alone hides Shorts everywhere on youtube.com.
+  iPhone and iPad: Safari extension + remove native YouTube app + bookmark youtube.com in Safari.
+  Kids' devices: Add SaneBar 4-digit Kids PIN Lock + Apple Screen Time app-install lock.
+
+
+## The benefits of limited screen time for focus, sleep, and memory
+URL: https://sanebar.com/benefits-of-limited-screen-time-and-calm-browsing.html
+Summary: Limiting passive short-form screen time reduces attention switching, protects evening sleep onset, and stops the fragmented tiredness caused by rapid autoplay clips. You do not need to quit the internet: removing algorithmic shelves lets you keep helpful videos while ending accidental 40-minute scroll sessions.
+
+Not all screen time affects your brain the same way
+Most screen-time advice treats every minute on a device as identical. In real life, watching an eleven-minute recipe tutorial or taking notes on a lecture feels completely different from swiping through sixty unrelated 20-second clips in a row. The problem is rarely intentional use. The problem is unplanned passive scrolling triggered the moment you open a page.
+
+Four concrete benefits of cutting short-form feeds
+
+  Longer uninterrupted focus: Every rapid context switch leaves attention residue that makes returning to reading, writing, or conversation feel harder. Stripping autoplay shelves removes dozens of micro-interruptions each day.
+  Better evening wind-down and sleep onset: Both bright late-night screens and high-arousal rapid-fire video clips push bedtime later and make it harder for your mind to settle. Ending the "one more Short" loop at 10 PM is often worth an extra 30 to 45 minutes of real sleep.
+  Evenings you actually remember: Passive feed scrolling produces a familiar blank feeling: forty minutes passed, yet you cannot recall three things you saw. Watching one intentional video and closing the tab leaves your evening intact.
+  Lower daily friction without digital detox extremes: Full internet blockers fail because you still need YouTube for repairs, recipes, work talks, and family projects. Blocking only the algorithmic feeds keeps every useful tool while removing the slot machine.
+
+
+Why environment design beats willpower
+Trying to resist an autoplay shelf using willpower means losing every time you are tired after work or distracted by dinner prep. Behavioral research consistently shows that changing the environment works better than relying on self-control. When Shorts, Explore, and recommendation sidebars simply do not render in Safari, there is nothing to resist.
+
+A realistic routine for busy households
+
+  Default to calm: Keep Shorts, Reels, and algorithmic home feeds hidden all day in Safari.
+  Use Focus Hours: Schedule stricter rules during work blocks, homework hours, and after 9 PM.
+  Keep search and subscriptions: Look up what you need, watch what you chose, and close the browser when it ends.
+
+
+## The risks of unrestricted feeds for kids (and a calm family iPad setup)
+URL: https://sanebar.com/dangers-of-unrestricted-feeds-for-kids.html
+Summary: Unrestricted short-form feeds combine rapid pacing, unpredictable content shifts, and infinite autoplay that overwhelm developing impulse control faster than full-length shows. Parents can keep educational YouTube videos while barring Shorts by combining Safari, SaneBar Kids PIN Lock, and Apple Screen Time.
+
+Why kids get pulled into Shorts even when they search for good things
+A nine-year-old who opens YouTube to watch a LEGO build, a drawing lesson, or a science experiment is not trying to spend an hour watching loud reaction clips. The page itself puts a row of autoplaying vertical Shorts directly beside and beneath legitimate videos. One tap leads to an endless loop with zero natural stopping point.
+
+What makes unrestricted algorithmic feeds uniquely risky for children
+
+  Zero natural stopping cues: A twenty-minute documentary or episode ends. Credits roll, and a parent can say "time to turn it off." An infinite short-form feed never ends, turning every stop into a battle.
+  Unpredictable topic drift: Even when the first video is wholesome, recommendation engines optimize for watch time and emotional spikes. Three swipes can move from a craft video to loud, anxious, or age-inappropriate clips.
+  Overstimulation before homework or bedtime: Pediatric guidance from groups like the American Academy of Pediatrics emphasizes predictable media limits, screen-free bedtimes, and high-quality intentional content over fast-paced background autoplay.
+  Why YouTube Kids alone stops working around ages 8 to 12: Older elementary and middle-school kids need normal YouTube for piano tutorials, math explanations, history documentaries, and hobby channels that do not appear inside YouTube Kids.
+
+
+The 3-step calm family iPad setup (takes under 3 minutes)
+
+  Remove the native YouTube and Instagram apps on the family iPad or child's iPhone, and lock app installation in Settings &gt; Screen Time &gt; Content &amp; Privacy Restrictions with your parent Screen Time passcode.
+  Enable SaneBar in Safari and switch on Hide Shorts, Hide Home Feed, Hide Sidebar Recommendations, and Hide Comments.
+  Turn on Kids Lock (4-digit PIN) inside SaneBar so your child cannot flip Shorts or recommendations back on, and set Focus Hours if you want stricter rules during homework or evening wind-down.
+
+
+The result for parents
+Your kids still get the real web for school projects, tutorials, and hobbies, without turning the family iPad into an unsupervised slot machine. When the video they searched for ends, the screen stays quiet.
+
+
+## Why you open YouTube for one video and lose forty minutes to Shorts
+URL: https://sanebar.com/why-short-form-feeds-are-hard-to-stop-scrolling.html
+Summary: Short-form feeds pair variable-ratio rewards with zero-friction autoplay so your brain never hits a natural pause. You do not lack discipline; you are interacting with a page engineered to prevent stopping. Removing the trigger elements in Safari breaks the loop without requiring willpower.
+
+It is a page design problem, not a character flaw
+Almost every smart, capable adult has had the same frustrating moment: you open Safari to check one quick tutorial, and half an hour vanishes before you notice. That happens because modern video and social pages combine three mechanics that bypass deliberate intention:
+
+  Variable-ratio rewards: Most Shorts are forgettable, while one in five is hilarious or surprising. Unpredictable rewards keep the brain pulling the lever far longer than steady, predictable content.
+  Elimination of stopping cues: Older media had page turns, chapter ends, and credits. Infinite scroll and instant next-clip autoplay erase the micro-pause where you normally ask, "Am I done?"
+  Visual clutter around the task you came for: Even when you search directly for a video, the sidebar and below-the-fold grid compete for peripheral vision with high-contrast thumbnails and curiosity-gap titles.
+
+
+Why time-limit timers rarely solve it
+Apple Screen Time app limits are helpful for blocking entire apps, yet tapping "Ignore Limit for 15 Minutes" takes half a second when you genuinely need a video for work or cooking. When you hide the Shorts shelf, Home grid, and recommendation sidebar directly inside Safari, you never hit an annoying lockout screen while doing real work, and you never get ambushed by autoplay bait.
+
+What calm browsing feels like after one week
+
+  You search for a video, watch it, and close the tab naturally.
+  Your browser feels quieter, brighter, and noticeably faster to scan.
+  You stop opening YouTube or Instagram out of reflex when waiting for water to boil.
+
+
+## How to hide Instagram Reels, Facebook Reels, and X For You in Safari
+URL: https://sanebar.com/how-to-hide-instagram-reels-facebook-reels-x-for-you.html
+Summary: Instead of deleting accounts you use for family photos, local groups, or work links, switch to Safari and hide only the algorithmic feeds. SaneBar hides Instagram Reels and Explore, Facebook Reels, X For You, Reddit Home, and LinkedIn feeds from one panel synced across Mac, iPhone, and iPad.
+
+Keep the people and tools; bar the algorithm
+Most people stay on Instagram, Facebook, X, Reddit, or LinkedIn for completely practical reasons: family photos, Marketplace, neighborhood groups, direct messages, or specific links friends text them. What wastes time is the algorithmic feed standing between you and the person you came to message.
+
+What SaneBar hides on each site in Safari
+
+  
+    
+      
+        Site
+        What you can hide
+        What stays working
+      
+    
+    
+      
+        YouTube
+        Shorts shelf, Shorts tab, Shorts in search, Home feed, sidebar, end screens, comments (plus /shorts redirect)
+        Search, subscriptions, playlists, full videos, transcripts
+      
+      
+        Instagram
+        Reels tab, Reels shelves, Explore grid, suggested posts
+        Direct messages, profiles you visit, family posts
+      
+      
+        Facebook
+        Reels strip and algorithmic video shelves
+        Groups, Marketplace, Events, Messenger
+      
+      
+        X (Twitter)
+        "For you" algorithmic timeline and trending sidebar
+        Direct links, lists, profiles, search
+      
+      
+        Reddit &amp; LinkedIn
+        Algorithmic home feeds and suggested scroll
+        Direct threads, search, job messages, profiles
+      
+    
+  
+
+
+Why nightly selector checks matter
+Social networks update CSS class names and page structure constantly. Many one-person Safari blockers break on Instagram Reels or YouTube Shorts and stay broken for months. SaneBar stores site rules in a clean versioned ruleset checked automatically every night so selector updates ship fast.
+
+
+## Safari feed blockers compared: one-time vs $36/year subscriptions
+URL: https://sanebar.com/safari-feed-blockers-one-time-vs-subscriptions.html
+Summary: Safari users have several paid feed blockers, but the market leaders have two big pain points: UnTrap moved full features behind a $36/year subscription after an upfront fee, and SocialFocus users report broken Shorts and Reels blocking with unanswered support. SaneBar costs $4.99 once for Mac, iPhone, and iPad with zero subscriptions, nightly rule checks, Kids PIN Lock, and 100% Transparent Code.
+
+What to check before buying a Safari Shorts or feed blocker
+On Chrome desktop, free open-source extensions cover YouTube distractions. On Safari across Mac, iPhone, and iPad, paid App Store extensions dominate because Apple requires native signed container apps. Before you spend money, check five things:
+
+  True one-time pricing: Does the upfront price unlock every toggle, or does it ask for an annual subscription after install?
+  Universal Apple coverage: Does one purchase cover Mac, iPhone, and iPad together, or only Mac?
+  Active selector maintenance: Are Shorts and Reels selectors actively tested when YouTube and Instagram update markup?
+  Family lock: Can parents lock settings behind a local PIN?
+  Privacy and code transparency: Does it run strictly on-device with zero analytics and inspectable code?
+
+
+Side-by-side comparison (checked December 2026)
+
+  
+    
+      
+        Extension
+        Pricing model
+        Platforms
+        Sites &amp; notable trade-offs
+      
+    
+    
+      
+        SaneBar
+        $4.99 once (no subscription)
+        Universal: Mac, iPhone, iPad
+        YouTube, Instagram, Facebook, X, Reddit, LinkedIn. Built-in 4-digit Keychain Kids PIN Lock, Focus Hours, iCloud sync, nightly rule checks, 100% Transparent Code.
+      
+      
+        UnTrap for YouTube
+        $4.99 upfront + $36/year subscription for full features
+        Mac, iPhone, iPad
+        YouTube only. Recent 1-star App Store reviews cite frustration over the subscription paywall after paying upfront.
+      
+      
+        SocialFocus
+        $4.99
+        Mac, iPhone, iPad
+        Multi-site, closed source. Recent App Store reviews report Shorts and Instagram Reels breaking and unanswered support emails.
+      
+      
+        Unhook for Safari
+        $2.99
+        Mac only
+        YouTube only, no iPhone or iPad Safari support, no Kids PIN Lock.
+      
+    
+  
+
+
+Bottom line
+If you only ever watch YouTube on a Mac desktop and want the cheapest single-site toggle, Unhook covers Mac YouTube. If you use Mac, iPhone, and iPad, want YouTube plus Instagram/Facebook/X/Reddit/LinkedIn covered under one roof, need a parent PIN lock, and refuse to pay $36 every year, SaneBar ($4.99 once) is built for you.

@@ -1,0 +1,94 @@
+(function () {
+  "use strict";
+
+  const ext = typeof browser !== "undefined" ? browser : chrome;
+  const Engine = globalThis.SaneBarEngine;
+  if (!Engine) return;
+
+  const siteLabelEl = document.getElementById("sb-site-label");
+  const statusPillEl = document.getElementById("sb-status-pill");
+  const kidsBannerEl = document.getElementById("sb-kids-banner");
+  const scheduleEl = document.getElementById("sb-schedule-label");
+  const togglesEl = document.getElementById("sb-toggles");
+
+  let ruleset = null;
+  let settings = Engine.normalizeSettings(null);
+  let activeSiteId = null;
+
+  function formatSchedule(sched) {
+    if (!sched || sched.mode === "always") return "Always On";
+    const pad = (n) => String(n).padStart(2, "0");
+    const label = sched.mode.charAt(0).toUpperCase() + sched.mode.slice(1);
+    return `${label} ${pad(sched.startHour)}:${pad(sched.startMinute)}–${pad(sched.endHour)}:${pad(sched.endMinute)}`;
+  }
+
+  function render() {
+    const active = settings.globalEnabled && Engine.isFocusScheduleActive(settings.focusSchedule, new Date());
+    statusPillEl.textContent = active ? "Active" : "Paused";
+    statusPillEl.classList.toggle("paused", !active);
+    kidsBannerEl.hidden = !settings.kidsLock.enabled;
+    scheduleEl.textContent = formatSchedule(settings.focusSchedule);
+
+    togglesEl.innerHTML = "";
+    const siteId = activeSiteId && ruleset.sites[activeSiteId] ? activeSiteId : "youtube";
+    const siteDef = ruleset.sites[siteId];
+    const siteState = settings.sites[siteId];
+    siteLabelEl.textContent = activeSiteId ? `${siteDef.label} (current tab)` : `${siteDef.label} (open SaneBar app for all sites)`;
+
+    const items = [];
+    for (const [k, def] of Object.entries(siteDef.redirects || {})) {
+      items.push({ key: k, label: def.label });
+    }
+    for (const [k, def] of Object.entries(siteDef.rules || {})) {
+      items.push({ key: k, label: def.label });
+    }
+
+    for (const item of items) {
+      const row = document.createElement("div");
+      row.className = "sb-row";
+      const label = document.createElement("label");
+      label.className = "sb-toggle";
+      const span = document.createElement("span");
+      span.textContent = item.label;
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = Boolean(siteState[item.key]);
+      input.disabled = Boolean(settings.kidsLock.enabled);
+      input.addEventListener("change", async () => {
+        const draft = JSON.parse(JSON.stringify(settings));
+        draft.sites[siteId][item.key] = input.checked;
+        const reply = await ext.runtime.sendMessage({ type: "updateSettings", settings: draft });
+        if (reply && reply.settings) {
+          settings = Engine.normalizeSettings(reply.settings);
+        }
+        render();
+      });
+      label.appendChild(span);
+      label.appendChild(input);
+      row.appendChild(label);
+      togglesEl.appendChild(row);
+    }
+  }
+
+  async function init() {
+    const resp = await fetch(ext.runtime.getURL("rules.json"));
+    ruleset = await resp.json();
+
+    try {
+      const tabs = await ext.tabs.query({ active: true, currentWindow: true });
+      if (tabs && tabs[0] && tabs[0].url) {
+        activeSiteId = Engine.matchSiteForHost(new URL(tabs[0].url).hostname, ruleset);
+      }
+    } catch {
+      activeSiteId = null;
+    }
+
+    const reply = await ext.runtime.sendMessage({ type: "getSettings" });
+    if (reply && reply.settings) {
+      settings = Engine.normalizeSettings(reply.settings);
+    }
+    render();
+  }
+
+  init();
+})();

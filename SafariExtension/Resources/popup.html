@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaneBar</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="sb-header">
+    <div class="sb-brand">
+      <img class="sb-logo" src="images/icon-48.png" alt="" width="28" height="28">
+      <div>
+        <h1>SaneBar</h1>
+        <p id="sb-site-label" class="sb-sub">Safari Focus Controls</p>
+      </div>
+    </div>
+    <span id="sb-status-pill" class="sb-pill">Active</span>
+  </header>
+
+  <div id="sb-kids-banner" class="sb-banner" hidden>
+    Kids Lock is ON. Unlock inside the SaneBar app with your PIN.
+  </div>
+
+  <section class="sb-card sb-schedule">
+    <span>Focus Schedule</span>
+    <strong id="sb-schedule-label">Always On</strong>
+  </section>
+
+  <main id="sb-toggles" class="sb-card"></main>
+
+  <footer class="sb-footer">
+    Zero tracking &bull; Syncs via iCloud
+  </footer>
+
+  <script src="lib/engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

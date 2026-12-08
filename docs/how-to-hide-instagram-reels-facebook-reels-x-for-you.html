@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Hide Instagram Reels, Facebook Reels, and X For You in Safari | SaneBar</title>
+  <meta name="description" content="Keep direct messages, family photos, and links you actually opened while barring algorithmic Reels and For You feeds across six sites in Safari on Mac, iPhone, and iPad.">
+  <link rel="canonical" href="https://sanebar.com/how-to-hide-instagram-reels-facebook-reels-x-for-you.html">
+  <meta name="author" content="Stephan Joseph, SaneApps">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:title" content="How to Hide Instagram Reels, Facebook Reels, and X For You in Safari">
+  <meta property="og:description" content="Keep direct messages, family photos, and links you actually opened while barring algorithmic Reels and For You feeds across six sites in Safari on Mac, iPhone, and iPad.">
+  <meta property="og:url" content="https://sanebar.com/how-to-hide-instagram-reels-facebook-reels-x-for-you.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SaneBar">
+  <meta property="og:image" content="https://sanebar.com/images/sanebar-family-calm.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to hide Instagram Reels, Facebook Reels, and X For You in Safari",
+  "description": "Keep direct messages, family photos, and links you actually opened while barring algorithmic Reels and For You feeds across six sites in Safari on Mac, iPhone, and iPad.",
+  "dateModified": "2026-12-08",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Use Safari instead of native social apps for daily checks",
+      "text": "Sign into instagram.com, facebook.com, x.com, reddit.com, or linkedin.com in Safari on Mac, iPhone, or iPad."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enable SaneBar in Safari Extensions",
+      "text": "Switch SaneBar on once; settings sync privately through your Apple iCloud account."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Pick only the shelves you want hidden",
+      "text": "Toggle off Instagram Reels and Explore, Facebook Reels, X For You, Reddit home feed, or LinkedIn feed while keeping messages, profiles, and direct links intact."
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F4F8FC;
+      --surface-pure: #FFFFFF;
+      --ink: #0F1733;
+      --ink-muted: #4A5770;
+      --border: #DCE5F0;
+      --border-strong: #C1CFE0;
+      --accent: #62F8FF;
+      --accent-hover: #3CEEFF;
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-heading: clamp(1.5rem, 2.6vw, 2rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.68; font-variant-numeric: tabular-nums; }
+    a { color: #0D4B7A; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .prose-wrap { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 24px; }
+    .site-header { border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.94); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 70px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .brand-mark { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 2px 8px rgba(14, 36, 48, 0.14); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { text-decoration: none; font-size: var(--text-sm); font-weight: 500; color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--accent) !important; font-weight: 600; transition: background-color 160ms var(--ease); }
+    .nav-cta:hover { background: var(--accent); color: #0C0D22 !important; }
+    .article-hero { padding: 64px 0 40px; background: radial-gradient(70% 60% at 50% 0%, rgba(98, 248, 255, 0.24) 0%, rgba(255, 255, 255, 0) 100%); border-bottom: 1px solid var(--border); }
+    .breadcrumb { margin: 0 0 18px; font-size: var(--text-sm); color: var(--ink-muted); }
+    .breadcrumb a { color: var(--ink-muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
+    h1 { margin: 0 0 16px; font-family: var(--font-display); font-size: clamp(2.1rem, 4.4vw, 3.25rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; color: var(--ink); }
+    .summary-box { margin: 24px 0 0; padding: 20px 24px; border-left: 4px solid var(--accent); box-shadow: 0 8px 24px -18px rgba(15, 23, 51, 0.22); background: var(--surface-pure); border-radius: 0 12px 12px 0; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .summary-box p { margin: 0; font-size: var(--text-body); color: var(--ink); }
+    .meta-line { margin: 16px 0 0; font-size: var(--text-sm); color: var(--ink-muted); }
+    article { padding: 52px 0 72px; }
+    h2 { margin: 40px 0 14px; font-family: var(--font-display); font-size: var(--text-heading); font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; color: var(--ink); }
+    h2:first-child { margin-top: 0; }
+    h3 { margin: 26px 0 10px; font-family: var(--font-display); font-size: var(--text-body); font-weight: 700; color: var(--ink); }
+    p, li { font-size: var(--text-body); color: var(--ink-muted); }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 22px; padding-left: 22px; }
+    li { margin-bottom: 10px; }
+    li strong { color: var(--ink); }
+    .table-wrap { margin: 24px 0 28px; overflow-x: auto; background: var(--surface-pure); border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; text-align: left; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: var(--text-sm); vertical-align: top; }
+    thead th { background: #0F1733; color: #62F8FF; font-family: var(--font-display); font-weight: 700; }
+    tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+    .cta-box { margin: 48px 0 0; padding: 32px; border-radius: 18px; background: linear-gradient(150deg, #0C0D22 0%, #142047 100%); color: #FFFFFF; } .cta-box h2 { color: #FFFFFF; } .cta-box p { color: #FFFFFF; } .cta-box a:not(.btn-primary) { color: #62F8FF; }
+    .cta-box h2 { margin: 0 0 10px; }
+    .cta-box p { margin: 0 0 20px; }
+    .btn-primary { display: inline-flex; align-items: center; padding: 14px 26px; border-radius: 999px; background: var(--accent); color: #0C0D22; font-family: var(--font-display); font-size: var(--text-body); font-weight: 700; text-decoration: none; transition: background-color 160ms var(--ease), transform 160ms var(--ease); }
+    .btn-primary:hover { background: #FFFFFF; color: #0C0D22; transform: translateY(-1px); }
+    .related { margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .related ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 28px; }
+    .related a { font-family: var(--font-display); font-weight: 700; text-decoration: none; color: var(--ink); }
+    .related a:hover { color: #0D4B7A; text-decoration: underline; }
+    .site-footer { border-top: 1px solid var(--border); padding: 36px 0 44px; font-size: var(--text-sm); color: var(--ink-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--ink-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    @media (max-width: 680px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .related ul { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="SaneBar home">
+        <img class="brand-mark" src="/images/branding.png" alt="" width="34" height="34">
+        <span>SaneBar</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/articles.html">All guides</a>
+        <a href="/llms.txt">LLMs.txt</a>
+        <a class="nav-cta" href="https://go.saneapps.com/buy/sanebar">Get SaneBar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="article-hero">
+      <div class="prose-wrap">
+        <p class="breadcrumb"><a href="/">SaneBar</a> / <a href="/articles.html">Guides</a></p>
+        <h1>How to hide Instagram Reels, Facebook Reels, and X For You in Safari</h1>
+        <p class="meta-line">Updated December 8, 2026 · By Stephan Joseph, SaneApps</p>
+        <div class="summary-box">
+          <p><strong>Direct answer:</strong> Instead of deleting accounts you use for family photos, local groups, or work links, switch to Safari and hide only the algorithmic feeds. SaneBar hides Instagram Reels and Explore, Facebook Reels, X For You, Reddit Home, and LinkedIn feeds from one panel synced across Mac, iPhone, and iPad.</p>
+        </div>
+      </div>
+    </section>
+
+    <article>
+      <div class="prose-wrap">
+        <h2>Keep the people and tools; bar the algorithm</h2>
+<p>Most people stay on Instagram, Facebook, X, Reddit, or LinkedIn for completely practical reasons: family photos, Marketplace, neighborhood groups, direct messages, or specific links friends text them. What wastes time is the algorithmic feed standing between you and the person you came to message.</p>
+
+<h2>What SaneBar hides on each site in Safari</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Site</th>
+        <th scope="col">What you can hide</th>
+        <th scope="col">What stays working</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">YouTube</th>
+        <td>Shorts shelf, Shorts tab, Shorts in search, Home feed, sidebar, end screens, comments (plus /shorts redirect)</td>
+        <td>Search, subscriptions, playlists, full videos, transcripts</td>
+      </tr>
+      <tr>
+        <th scope="row">Instagram</th>
+        <td>Reels tab, Reels shelves, Explore grid, suggested posts</td>
+        <td>Direct messages, profiles you visit, family posts</td>
+      </tr>
+      <tr>
+        <th scope="row">Facebook</th>
+        <td>Reels strip and algorithmic video shelves</td>
+        <td>Groups, Marketplace, Events, Messenger</td>
+      </tr>
+      <tr>
+        <th scope="row">X (Twitter)</th>
+        <td>"For you" algorithmic timeline and trending sidebar</td>
+        <td>Direct links, lists, profiles, search</td>
+      </tr>
+      <tr>
+        <th scope="row">Reddit &amp; LinkedIn</th>
+        <td>Algorithmic home feeds and suggested scroll</td>
+        <td>Direct threads, search, job messages, profiles</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Why nightly selector checks matter</h2>
+<p>Social networks update CSS class names and page structure constantly. Many one-person Safari blockers break on Instagram Reels or YouTube Shorts and stay broken for months. SaneBar stores site rules in a clean versioned ruleset checked automatically every night so selector updates ship fast.</p>
+
+        <div class="cta-box">
+          <h2>Bring Sanity to your browser. Bar distractions.</h2>
+          <p>Hide YouTube Shorts, Instagram Reels, Facebook Reels, X For You, Reddit, and LinkedIn feeds in Safari on Mac, iPhone, and iPad. One $4.99 universal purchase. Zero subscriptions, zero tracking, 100% Transparent Code.</p>
+          <a class="btn-primary" href="https://go.saneapps.com/buy/sanebar">Get SaneBar for $4.99</a>
+        </div>
+
+        <nav class="related" aria-label="Related guides">
+          <h3>More calm browsing guides</h3>
+          <ul>
+          <li><a href="/how-to-block-youtube-shorts-iphone-ipad-mac.html">How to block YouTube Shorts on iPhone, iPad, and Mac</a></li>
+          <li><a href="/benefits-of-limited-screen-time-and-calm-browsing.html">The benefits of limited screen time for focus, sleep, and memory</a></li>
+          <li><a href="/dangers-of-unrestricted-feeds-for-kids.html">The risks of unrestricted feeds for kids (and a calm family iPad setup)</a></li>
+          <li><a href="/why-short-form-feeds-are-hard-to-stop-scrolling.html">Why you open YouTube for one video and lose forty minutes to Shorts</a></li>
+          <li><a href="/safari-feed-blockers-one-time-vs-subscriptions.html">Safari feed blockers compared: one-time vs $36/year subscriptions</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>SaneBar by <a href="https://saneapps.com">SaneApps</a></div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/articles.html">Guides</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/llms.txt">LLMs.txt</a>
+        <a href="/llms-full.txt">LLMs Full</a>
+        <a href="mailto:hi@saneapps.com">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

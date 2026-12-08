@@ -1,0 +1,732 @@
+import SwiftUI
+
+enum SaneBarTab: String, CaseIterable, Identifiable {
+    case sites = "Sites"
+    case kidsLock = "Kids Lock"
+    case setup = "Setup"
+
+    var id: String { rawValue }
+
+    var icon: String {
+        switch self {
+        case .sites: return "slider.horizontal.3"
+        case .kidsLock: return "lock.shield.fill"
+        case .setup: return "safari.fill"
+        }
+    }
+}
+
+
+#if DEBUG
+private enum DebugTabBridge {
+    static let names: [(String, SaneBarTab)] = [
+        ("com.sanebar.debug.tab.sites", .sites),
+        ("com.sanebar.debug.tab.kidslock", .kidsLock),
+        ("com.sanebar.debug.tab.setup", .setup),
+    ]
+    static let notification = Notification.Name("SaneBarDebugSwitchTab")
+
+    static func installOnce() {
+        struct Holder { nonisolated(unsafe) static var installed = false }
+        guard !Holder.installed else { return }
+        Holder.installed = true
+        let center = CFNotificationCenterGetDarwinNotifyCenter()
+        for (name, _) in names {
+            CFNotificationCenterAddObserver(
+                center,
+                nil,
+                { _, _, cfName, _, _ in
+                    guard let raw = cfName?.rawValue as String? else { return }
+                    DispatchQueue.main.async {
+                        NotificationCenter.default.post(name: DebugTabBridge.notification, object: raw)
+                    }
+                },
+                name as CFString,
+                nil,
+                .deliverImmediately
+            )
+        }
+    }
+}
+#endif
+
+struct ContentView: View {
+    @Bindable var store: SaneBarStore
+    @State private var selectedTab: SaneBarTab = .sites
+    @State private var activePINMode: PINPadMode?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            topStatusHero
+            tabPickerBar
+            ScrollView {
+                VStack(spacing: 20) {
+                    switch selectedTab {
+                    case .sites:
+                        sitesTab
+                    case .kidsLock:
+                        kidsLockTab
+                    case .setup:
+                        setupTab
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 20)
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
+            }
+            .background(SaneBarPalette.surface)
+        }
+        .background(SaneBarPalette.canvas)
+        #if os(macOS)
+        .preferredColorScheme(.light)
+        #endif
+        .onAppear {
+            #if DEBUG
+            DebugTabBridge.installOnce()
+            #endif
+            store.refreshSafariExtensionState()
+            if let requested = ProcessInfo.processInfo.environment["SANEBAR_START_TAB"],
+               let tab = SaneBarTab(rawValue: requested) {
+                selectedTab = tab
+            }
+        }
+        .sheet(item: $activePINMode) { mode in
+            PINPadSheet(mode: mode) { pin in
+                switch mode {
+                case .createNew:
+                    return store.enableKidsLock(withNewPIN: pin)
+                case .unlock:
+                    return store.unlockKidsLock(withPIN: pin)
+                case .removePIN:
+                    return store.removeKidsLockPIN(verifyingCurrentPIN: pin)
+                }
+            }
+        }
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: DebugTabBridge.notification)) { note in
+            guard let raw = note.object as? String else { return }
+            if let match = DebugTabBridge.names.first(where: { $0.0 == raw }) {
+                selectedTab = match.1
+            }
+        }
+        #endif
+        .onOpenURL { url in
+            guard url.scheme?.lowercased() == "sanebar" else { return }
+            let target = (url.pathComponents.last ?? url.host ?? "").lowercased()
+            switch target {
+            case "sites": selectedTab = .sites
+            case "kids-lock", "kidslock", "kids": selectedTab = .kidsLock
+            case "setup", "safari": selectedTab = .setup
+            default: break
+            }
+        }
+        .onChange(of: store.showingUnlockPrompt) { _, shouldPrompt in
+            if shouldPrompt {
+                activePINMode = .unlock
+                store.showingUnlockPrompt = false
+            }
+        }
+    }
+
+    // MARK: - Top Protective Status Bar (always clear at a glance)
+
+    private var topStatusHero: some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 12) {
+                SaneBarLogoMark(size: 42)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 8) {
+                        Text("SaneBar")
+                            .font(.system(size: 21, weight: .heavy, design: .rounded))
+                            .foregroundStyle(Color.white)
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
+
+                        statusIndicator
+                            .fixedSize(horizontal: true, vertical: false)
+                    }
+                    Text(statusSubtitle)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Color.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                }
+
+                Spacer(minLength: 6)
+
+                Toggle(isOn: binding(\.globalEnabled)) {
+                    EmptyView()
+                }
+                .labelsHidden()
+                .toggleStyle(SaneBarSwitchStyle(locked: store.isKidsLocked))
+                .accessibilityLabel("Master SaneBar Protection")
+            }
+
+            if store.safariExtensionState == .disabled {
+                HStack(spacing: 12) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(SaneBarPalette.teal)
+                    Text("Safari extension is turned off. Enable it once to bar Shorts and Reels.")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Color.white)
+                    Spacer()
+                    #if os(macOS)
+                    Button("Enable in Safari") {
+                        store.openSafariExtensionPreferences()
+                    }
+                    .font(.system(size: 13, weight: .bold))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(SaneBarPalette.teal)
+                    .foregroundStyle(SaneBarPalette.navyDeep)
+                    .clipShape(Capsule())
+                    .buttonStyle(.plain)
+                    #else
+                    Button("See 3 Steps") {
+                        selectedTab = .setup
+                    }
+                    .font(.system(size: 13, weight: .bold))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(SaneBarPalette.teal)
+                    .foregroundStyle(SaneBarPalette.navyDeep)
+                    .clipShape(Capsule())
+                    .buttonStyle(.plain)
+                    #endif
+                }
+                .padding(12)
+                .background(Color.white.opacity(0.09))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 18)
+        .background(SaneBarPalette.navyGradient)
+    }
+
+    private var statusIndicator: some View {
+        HStack(spacing: 5) {
+            Circle()
+                .fill(store.settings.globalEnabled ? SaneBarPalette.teal : Color.orange)
+                .frame(width: 8, height: 8)
+            Text(store.isKidsLocked ? "PIN Locked" : (store.settings.globalEnabled ? "Active" : "Paused"))
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(SaneBarPalette.teal)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 4)
+        .background(Color.white.opacity(0.10))
+        .clipShape(Capsule())
+    }
+
+    private var statusSubtitle: String {
+        if !store.settings.globalEnabled {
+            return "All rules paused. Flip the switch to bar distractions."
+        }
+        let count = store.settings.activeRuleCount
+        let noun = count == 1 ? "distraction" : "distractions"
+        return "\(count) barred · \(store.settings.focusSchedule.mode.title)"
+    }
+
+    // MARK: - Clean Connected Tab Picker
+
+    private var tabPickerBar: some View {
+        HStack(spacing: 8) {
+            ForEach(SaneBarTab.allCases) { tab in
+                let active = selectedTab == tab
+                Button {
+                    withAnimation(.easeOut(duration: 0.18)) {
+                        selectedTab = tab
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: tab.icon)
+                            .font(.system(size: 13, weight: .semibold))
+                        Text(tab.rawValue)
+                            .font(.system(size: 14, weight: .bold))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .background(active ? SaneBarPalette.navy : Color.clear)
+                    .foregroundStyle(active ? SaneBarPalette.teal : SaneBarPalette.navy)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(8)
+        .background(SaneBarPalette.canvas)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(SaneBarPalette.border).frame(height: 1)
+        }
+    }
+
+    // MARK: - Tab 1: Sites & Focus Schedule
+
+    private var sitesTab: some View {
+        VStack(spacing: 18) {
+            if store.isKidsLocked {
+                HStack(spacing: 12) {
+                    Image(systemName: "lock.fill")
+                        .foregroundStyle(SaneBarPalette.teal)
+                    Text("Kids Lock is ON. Unlock with your 4-digit PIN to change switches.")
+                        .font(.system(size: 13.5, weight: .semibold))
+                        .foregroundStyle(Color.white)
+                    Spacer()
+                    Button("Unlock") {
+                        activePINMode = .unlock
+                    }
+                    .font(.system(size: 13, weight: .bold))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(SaneBarPalette.teal)
+                    .foregroundStyle(SaneBarPalette.navyDeep)
+                    .clipShape(Capsule())
+                    .buttonStyle(.plain)
+                }
+                .padding(14)
+                .background(SaneBarPalette.navyGradient)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+
+            // Focus Schedule Card
+            sectionCard(title: "Focus Schedule", icon: "clock.fill") {
+                HStack(spacing: 6) {
+                    ForEach(FocusScheduleMode.allCases) { mode in
+                        let selected = store.settings.focusSchedule.mode == mode
+                        Button {
+                            _ = store.mutate { $0.focusSchedule.mode = mode }
+                        } label: {
+                            Text(mode.title)
+                                .font(.system(size: 13.5, weight: selected ? .bold : .semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 8)
+                                .background(selected ? SaneBarPalette.navy : Color.clear)
+                                .foregroundStyle(selected ? SaneBarPalette.teal : SaneBarPalette.navy)
+                                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(store.isKidsLocked)
+                        .opacity(store.isKidsLocked ? 0.55 : 1)
+                    }
+                }
+                .padding(4)
+                .background(SaneBarPalette.surface)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(SaneBarPalette.border, lineWidth: 1)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                if store.settings.focusSchedule.mode != .always {
+                    HStack(spacing: 16) {
+                        hourStepper(
+                            label: "Start",
+                            hour: binding(\.focusSchedule.startHour)
+                        )
+                        hourStepper(
+                            label: "End",
+                            hour: binding(\.focusSchedule.endHour)
+                        )
+                    }
+                    .padding(.top, 8)
+                }
+
+                Text(store.settings.focusSchedule.humanSummary)
+                    .font(.system(size: 13))
+                    .foregroundStyle(SaneBarPalette.inkMuted)
+                    .padding(.top, 4)
+            }
+
+            // YouTube
+            siteSectionCard(
+                title: "YouTube",
+                subtitle: "Keep search, subscriptions, and full videos.",
+                icon: "play.rectangle.fill",
+                enabled: binding(\.sites.youtube.enabled)
+            ) {
+                toggleRow("Hide Shorts (shelf, tab, search)", icon: "rectangle.stack.badge.minus", isOn: binding(\.sites.youtube.hideShorts))
+                Divider()
+                toggleRow("Open /shorts links in normal player", icon: "arrow.uturn.right.circle", isOn: binding(\.sites.youtube.redirectShorts))
+                Divider()
+                toggleRow("Hide Home feed", icon: "square.grid.2x2", isOn: binding(\.sites.youtube.hideHomeFeed))
+                Divider()
+                toggleRow("Hide sidebar recommendations", icon: "sidebar.right", isOn: binding(\.sites.youtube.hideSidebar))
+                Divider()
+                toggleRow("Hide end screens", icon: "rectangle.on.rectangle.slash", isOn: binding(\.sites.youtube.hideEndScreens))
+                Divider()
+                toggleRow("Hide comments", icon: "text.bubble", isOn: binding(\.sites.youtube.hideComments))
+            }
+
+            // Instagram
+            siteSectionCard(
+                title: "Instagram",
+                subtitle: "Keep messages and family photos.",
+                icon: "camera.fill",
+                enabled: binding(\.sites.instagram.enabled)
+            ) {
+                toggleRow("Hide Reels", icon: "film.stack", isOn: binding(\.sites.instagram.hideReels))
+                Divider()
+                toggleRow("Hide Explore grid", icon: "safari", isOn: binding(\.sites.instagram.hideExplore))
+                Divider()
+                toggleRow("Hide suggested posts", icon: "sparkles", isOn: binding(\.sites.instagram.hideSuggested))
+            }
+
+            // Facebook, X, Reddit, LinkedIn
+            sectionCard(title: "Facebook, X, Reddit & LinkedIn", icon: "globe") {
+                toggleRow("Hide Facebook Reels", icon: "play.square.stack", isOn: binding(\.sites.facebook.hideReels))
+                Divider()
+                toggleRow("Hide X \"For you\" timeline", icon: "text.alignleft", isOn: binding(\.sites.x.hideForYou))
+                Divider()
+                toggleRow("Hide Reddit home feed", icon: "list.bullet.rectangle", isOn: binding(\.sites.reddit.hideHomeFeed))
+                Divider()
+                toggleRow("Hide LinkedIn home feed", icon: "briefcase", isOn: binding(\.sites.linkedin.hideHomeFeed))
+            }
+
+            Text("Syncs privately via iCloud · Zero tracking · Ruleset \(SaneBarSettings.rulesetVersion)")
+                .font(.system(size: 12.5, weight: .medium))
+                .foregroundStyle(SaneBarPalette.inkMuted)
+                .padding(.top, 4)
+        }
+    }
+
+    // MARK: - Tab 2: Kids Lock Security Sanctuary
+
+    private var kidsLockTab: some View {
+        VStack(spacing: 18) {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 12) {
+                    Image(systemName: store.isKidsLocked ? "lock.shield.fill" : "shield.lefthalf.filled")
+                        .font(.system(size: 30))
+                        .foregroundStyle(SaneBarPalette.teal)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(store.isKidsLocked ? "Kids Lock is Active" : "Kids Lock is Off")
+                            .font(.system(size: 20, weight: .heavy, design: .rounded))
+                            .foregroundStyle(Color.white)
+                        Text("Protect your toggles with a 4-digit PIN stored in your device Keychain.")
+                            .font(.system(size: 14))
+                            .foregroundStyle(Color.white)
+                    }
+                }
+
+                HStack(spacing: 12) {
+                    if store.isKidsLocked {
+                        Button("Unlock with PIN") {
+                            activePINMode = .unlock
+                        }
+                        .font(.system(size: 15, weight: .bold))
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 11)
+                        .background(SaneBarPalette.teal)
+                        .foregroundStyle(SaneBarPalette.navyDeep)
+                        .clipShape(Capsule())
+                        .buttonStyle(.plain)
+                    } else if store.hasConfiguredPIN {
+                        Button("Lock Now") {
+                            _ = store.lockWithExistingPIN()
+                        }
+                        .font(.system(size: 15, weight: .bold))
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 11)
+                        .background(SaneBarPalette.teal)
+                        .foregroundStyle(SaneBarPalette.navyDeep)
+                        .clipShape(Capsule())
+                        .buttonStyle(.plain)
+
+                        Button("Remove PIN") {
+                            activePINMode = .removePIN
+                        }
+                        .font(.system(size: 14, weight: .semibold))
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 11)
+                        .background(Color.white.opacity(0.12))
+                        .foregroundStyle(Color.white)
+                        .clipShape(Capsule())
+                        .buttonStyle(.plain)
+                    } else {
+                        Button("Set 4-Digit Kids Lock PIN") {
+                            activePINMode = .createNew
+                        }
+                        .font(.system(size: 15, weight: .bold))
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 11)
+                        .background(SaneBarPalette.teal)
+                        .foregroundStyle(SaneBarPalette.navyDeep)
+                        .clipShape(Capsule())
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(22)
+            .background(SaneBarPalette.navyGradient)
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+            // Honest 60-Second Screen Time Guide for iPhone & iPad
+            sectionCard(title: "60-Second iPhone & iPad Parent Guide", icon: "ipad.and.iphone") {
+                Text("Safari extensions work inside Safari, not inside the standalone YouTube or Instagram apps. Pair SaneBar with Apple Screen Time so kids always watch calmly in Safari:")
+                    .font(.system(size: 14))
+                    .foregroundStyle(SaneBarPalette.inkMuted)
+
+                guideStep(
+                    number: 1,
+                    title: "Remove the standalone YouTube app",
+                    detail: "Touch and hold the YouTube icon on your child's iPad or iPhone, then tap Remove App."
+                )
+                Divider()
+                guideStep(
+                    number: 2,
+                    title: "Lock App Store installs in Screen Time",
+                    detail: "Open Settings > Screen Time > Content & Privacy Restrictions > App Store Purchases > Installing Apps > Don't Allow."
+                )
+                Divider()
+                guideStep(
+                    number: 3,
+                    title: "Add youtube.com to the Home Screen",
+                    detail: "Open youtube.com in Safari, tap Share > Add to Home Screen, and turn Kids Lock ON above."
+                )
+            }
+        }
+    }
+
+    // MARK: - Tab 3: Setup, Sync & Privacy
+
+    private var setupTab: some View {
+        VStack(spacing: 18) {
+            sectionCard(title: "Enable SaneBar in Safari", icon: "safari.fill") {
+                #if os(macOS)
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(store.safariExtensionState == .enabled ? "Safari extension is enabled" : "Turn on SaneBar in Safari Settings")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(SaneBarPalette.navy)
+                        Text("Open Safari Extensions, check SaneBar, and click Always Allow on the 6 supported sites.")
+                            .font(.system(size: 13.5))
+                            .foregroundStyle(SaneBarPalette.inkMuted)
+                    }
+                    Spacer()
+                    Button("Open Safari Settings") {
+                        store.openSafariExtensionPreferences()
+                    }
+                    .font(.system(size: 13.5, weight: .bold))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background(SaneBarPalette.navy)
+                    .foregroundStyle(SaneBarPalette.teal)
+                    .clipShape(Capsule())
+                    .buttonStyle(.plain)
+                }
+                #else
+                guideStep(
+                    number: 1,
+                    title: "Open the Settings app",
+                    detail: "Tap Apps > Safari > Extensions > SaneBar."
+                )
+                Divider()
+                guideStep(
+                    number: 2,
+                    title: "Switch Allow Extension ON",
+                    detail: "Set youtube.com, instagram.com, facebook.com, x.com, reddit.com, and linkedin.com to Allow."
+                )
+                Divider()
+                guideStep(
+                    number: 3,
+                    title: "Open Safari and enjoy the calm",
+                    detail: "Your switches stay in sync automatically across your Mac, iPhone, and iPad."
+                )
+                #endif
+            }
+
+            sectionCard(title: "Private iCloud Sync", icon: "icloud.fill") {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Syncs only through your personal iCloud")
+                            .font(.system(size: 14.5, weight: .bold))
+                            .foregroundStyle(SaneBarPalette.navy)
+                        if let synced = store.lastSyncedAt {
+                            Text("Last synced \(synced.formatted(date: .omitted, time: .shortened))")
+                                .font(.system(size: 13))
+                                .foregroundStyle(SaneBarPalette.inkMuted)
+                        } else {
+                            Text("Ready across Mac, iPhone, and iPad")
+                                .font(.system(size: 13))
+                                .foregroundStyle(SaneBarPalette.inkMuted)
+                        }
+                    }
+                    Spacer()
+                    Button("Sync Now") {
+                        store.syncNow()
+                    }
+                    .font(.system(size: 13.5, weight: .bold))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(SaneBarPalette.navy)
+                    .foregroundStyle(SaneBarPalette.teal)
+                    .clipShape(Capsule())
+                    .buttonStyle(.plain)
+                }
+            }
+
+            sectionCard(title: "Privacy & About", icon: "checkmark.shield.fill") {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("SaneBar 3.0.0 · Ruleset \(SaneBarSettings.rulesetVersion)")
+                        .font(.system(size: 14.5, weight: .bold))
+                        .foregroundStyle(SaneBarPalette.navy)
+                    Text("One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, zero servers, zero analytics, 100% Transparent Code.")
+                        .font(.system(size: 13.5))
+                        .foregroundStyle(SaneBarPalette.inkMuted)
+                    HStack(spacing: 16) {
+                        Link("Guides & Help", destination: URL(string: "https://sanebar.com/articles.html")!)
+                            .font(.system(size: 13.5, weight: .bold))
+                            .foregroundStyle(SaneBarPalette.tealLink)
+                        Link("Email Support", destination: URL(string: "mailto:hi@saneapps.com")!)
+                            .font(.system(size: 13.5, weight: .bold))
+                            .foregroundStyle(SaneBarPalette.tealLink)
+                    }
+                    .padding(.top, 4)
+                }
+            }
+        }
+    }
+
+    // MARK: - Reusable Building Blocks
+
+    private func sectionCard<Content: View>(
+        title: String,
+        icon: String,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(SaneBarPalette.navy)
+                Text(title)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundStyle(SaneBarPalette.navy)
+            }
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(SaneBarPalette.canvas)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(SaneBarPalette.border, lineWidth: 1)
+        )
+    }
+
+    private func siteSectionCard<Content: View>(
+        title: String,
+        subtitle: String,
+        icon: String,
+        enabled: Binding<Bool>,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Toggle(isOn: enabled) {
+                HStack(spacing: 10) {
+                    Image(systemName: icon)
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(SaneBarPalette.navy)
+                        .frame(width: 24)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title)
+                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .foregroundStyle(SaneBarPalette.navy)
+                        Text(subtitle)
+                            .font(.system(size: 12.5))
+                            .foregroundStyle(SaneBarPalette.inkMuted)
+                    }
+                }
+            }
+            .toggleStyle(SaneBarSwitchStyle(locked: store.isKidsLocked))
+
+            if enabled.wrappedValue {
+                Divider()
+                VStack(spacing: 10) {
+                    content()
+                }
+                .opacity(store.isKidsLocked ? 0.65 : 1.0)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(SaneBarPalette.canvas)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(SaneBarPalette.border, lineWidth: 1)
+        )
+    }
+
+    private func toggleRow(_ label: String, icon: String, isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) {
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(SaneBarPalette.tealLink)
+                    .frame(width: 22)
+                Text(label)
+                    .font(.system(size: 14.5, weight: .medium))
+                    .foregroundStyle(SaneBarPalette.navy)
+            }
+        }
+        .toggleStyle(SaneBarSwitchStyle(locked: store.isKidsLocked))
+    }
+
+    private func hourStepper(label: String, hour: Binding<Int>) -> some View {
+        HStack(spacing: 8) {
+            Text(label)
+                .font(.system(size: 13.5, weight: .semibold))
+                .foregroundStyle(SaneBarPalette.inkMuted)
+            Spacer()
+            Stepper(
+                FocusSchedule.formatTime(hour.wrappedValue, 0),
+                value: hour,
+                in: 0...23
+            )
+            .font(.system(size: 13.5, weight: .bold))
+            .foregroundStyle(SaneBarPalette.navy)
+            .disabled(store.isKidsLocked)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(SaneBarPalette.surface)
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+
+    private func guideStep(number: Int, title: String, detail: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text("\(number)")
+                .font(.system(size: 13, weight: .heavy, design: .rounded))
+                .frame(width: 28, height: 28)
+                .background(SaneBarPalette.navy)
+                .foregroundStyle(SaneBarPalette.teal)
+                .clipShape(Circle())
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.system(size: 14.5, weight: .bold))
+                    .foregroundStyle(SaneBarPalette.navy)
+                Text(detail)
+                    .font(.system(size: 13.5))
+                    .foregroundStyle(SaneBarPalette.inkMuted)
+            }
+        }
+    }
+
+    private func binding<Value>(_ keyPath: WritableKeyPath<SaneBarSettings, Value>) -> Binding<Value> {
+        Binding(
+            get: { store.settings[keyPath: keyPath] },
+            set: { newValue in
+                store.mutate { settings in
+                    settings[keyPath: keyPath] = newValue
+                }
+            }
+        )
+    }
+}

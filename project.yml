@@ -3,69 +3,43 @@ options:
   bundleIdPrefix: com.sanebar
   deploymentTarget:
     macOS: 14.0
+    iOS: 18.0
   xcodeVersion: 16.0
 
 configs:
   Debug: debug
-  ProdDebug: debug
   Release: release
 
-packages:
-  KeyboardShortcuts:
-    url: https://github.com/sindresorhus/KeyboardShortcuts
-    from: 2.4.0
-  Sparkle:
-    url: https://github.com/sparkle-project/Sparkle
-    from: 2.8.0
-  SaneUI:
-    url: https://github.com/sane-apps/SaneUI.git
-    revision: 3850741e78a539cc130697bae7ffa5ac9741508a
 settings:
-  DEAD_CODE_STRIPPING: YES
-  SWIFT_EMIT_LOC_STRINGS: YES
-  ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
-  ENABLE_HARDENED_RUNTIME: YES
-  GENERATE_INFOPLIST_FILE: YES
-  # Recommended warnings
-  CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING: YES
-  CLANG_WARN_BOOL_CONVERSION: YES
-  CLANG_WARN_COMMA: YES
-  CLANG_WARN_CONSTANT_CONVERSION: YES
-  CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS: YES
-  CLANG_WARN_EMPTY_BODY: YES
-  CLANG_WARN_ENUM_CONVERSION: YES
-  CLANG_WARN_INFINITE_RECURSION: YES
-  CLANG_WARN_INT_CONVERSION: YES
-  CLANG_WARN_NON_LITERAL_NULL_CONVERSION: YES
-  CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF: YES
-  CLANG_WARN_OBJC_LITERAL_CONVERSION: YES
-  CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER: YES
-  CLANG_WARN_RANGE_LOOP_ANALYSIS: YES
-  CLANG_WARN_STRICT_PROTOTYPES: YES
-  CLANG_WARN_SUSPICIOUS_MOVE: YES
-  CLANG_WARN_UNREACHABLE_CODE: YES
-  CLANG_WARN__DUPLICATE_METHOD_MATCH: YES
-  ENABLE_STRICT_OBJC_MSGSEND: YES
-  GCC_NO_COMMON_BLOCKS: YES
-  GCC_WARN_64_TO_32_BIT_CONVERSION: YES
-  GCC_WARN_ABOUT_RETURN_TYPE: YES_ERROR
-  GCC_WARN_UNDECLARED_SELECTOR: YES
-  GCC_WARN_UNINITIALIZED_AUTOS: YES_AGGRESSIVE
-  GCC_WARN_UNUSED_FUNCTION: YES
-  GCC_WARN_UNUSED_VARIABLE: YES
-  SWIFT_STRICT_CONCURRENCY: complete
+  base:
+    SWIFT_VERSION: 6.0
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "3.0.0"
+    CURRENT_PROJECT_VERSION: "300"
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_PREVIEWS: NO
+    ENABLE_XOJIT_PREVIEWS: NO
 
 schemes:
   SaneBar:
     build:
       targets:
         SaneBar: all
+        SaneBarSafariExtensionMac: all
         SaneBarTests: [test]
     test:
       targets:
         - SaneBarTests
-    profile:
+    run:
+      config: Debug
+    archive:
       config: Release
+
+  SaneBariOS:
+    build:
+      targets:
+        SaneBariOS: all
+        SaneBarSafariExtensioniOS: all
     run:
       config: Debug
     archive:
@@ -75,104 +49,168 @@ targets:
   SaneBar:
     type: application
     platform: macOS
-    bundleId: com.sanebar.app
-    deploymentTarget:
-      macOS: 14.0
+    deploymentTarget: 14.0
     sources:
-      - main.swift
-      - SaneBarApp.swift
-      - path: Core
-        excludes:
-          - "**/CLAUDE.md"
-      - path: UI
-        excludes:
-          - "**/CLAUDE.md"
-      - Resources
-      - SaneBar/PrivacyInfo.xcprivacy
+      - path: App
+      - path: Shared
+      - path: Resources/Assets.xcassets
+      - path: SaneBar/PrivacyInfo.xcprivacy
     dependencies:
-      - package: KeyboardShortcuts
-      - package: Sparkle
-      - package: SaneUI
-    info:
-      path: SaneBar/Info.plist
-      properties:
-        NSAppleScriptEnabled: true
-        OSAScriptingDefinition: SaneBar.sdef
-        NSAppleEventsUsageDescription: "SaneBar needs to control other applications to manage your menu bar items."
-        NSAccessibilityUsageDescription: "SaneBar needs accessibility permissions to detect and manage menu bar items."
-        CFBundleShortVersionString: "$(MARKETING_VERSION)"
-        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        CFBundleURLTypes:
-          - CFBundleURLName: "com.sanebar.app"
-            CFBundleURLSchemes:
-              - "sanebar"
-        LSApplicationCategoryType: "public.app-category.utilities"
-        SUFeedURL: "https://sanebar.com/appcast.xml"
-        SUEnableSystemProfiling: false
-        SUEnableAutomaticChecks: true
-        SUPublicEDKey: "7Pl/8cwfb2vm4Dm65AByslkMCScLJ9tbGlwGGx81qYU="
+      - target: SaneBarSafariExtensionMac
+        embed: true
     settings:
       base:
+        INFOPLIST_FILE: SaneBar/Info-macOS.plist
         PRODUCT_NAME: SaneBar
         PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app
-        MARKETING_VERSION: "2.1.91"
-        CURRENT_PROJECT_VERSION: "2191"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ENABLE_PREVIEWS: NO
-        ENABLE_XOJIT_PREVIEWS: NO
         GENERATE_INFOPLIST_FILE: NO
-        SWIFT_VERSION: 6.0
-        MACOSX_DEPLOYMENT_TARGET: 14.0
-        ARCHS: arm64
-        VALID_ARCHS: arm64
         CODE_SIGN_STYLE: Manual
-        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: YES
       configs:
-        # Community builds: use Debug (ad-hoc signing, no team required).
-        # Every other config needs the original maintainer's Apple Developer team.
         Debug:
-          PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.dev
           DEVELOPMENT_TEAM: ""
           CODE_SIGN_IDENTITY: "-"
-          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
           CODE_SIGN_ENTITLEMENTS: ""
-        ProdDebug:
-          PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app
-          DEVELOPMENT_TEAM: M78L6FXD48
-          CODE_SIGN_IDENTITY: "Apple Development"
-          CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBar.entitlements
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG PRODDEBUG"
         Release:
-          PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app
           DEVELOPMENT_TEAM: M78L6FXD48
-          CODE_SIGN_IDENTITY: "Developer ID Application"
-          CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBar.entitlements
-    postCompileScripts:
-      - script: |
-          export PATH="/opt/homebrew/bin:$PATH"
-          if which swiftlint >/dev/null; then
-            swiftlint . || true
-          else
-            echo "warning: SwiftLint not installed"
-          fi
-        name: Run SwiftLint
-        basedOnDependencyAnalysis: false
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBarMac.entitlements
+
+  SaneBarSafariExtensionMac:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: 14.0
+    sources:
+      - path: SafariExtension/SafariWebExtensionHandler.swift
+      - path: Shared
+      - path: SafariExtension/Resources/manifest.json
+        buildPhase: resources
+      - path: SafariExtension/Resources/rules.json
+        buildPhase: resources
+      - path: SafariExtension/Resources/background.js
+        buildPhase: resources
+      - path: SafariExtension/Resources/content.js
+        buildPhase: resources
+      - path: SafariExtension/Resources/popup.html
+        buildPhase: resources
+      - path: SafariExtension/Resources/popup.css
+        buildPhase: resources
+      - path: SafariExtension/Resources/popup.js
+        buildPhase: resources
+      - path: SafariExtension/Resources/lib
+        type: folder
+        buildPhase: resources
+      - path: SafariExtension/Resources/images
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        INFOPLIST_FILE: SafariExtension/Info.plist
+        PRODUCT_NAME: SaneBarSafariExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.SafariExtension
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
+      configs:
+        Debug:
+          DEVELOPMENT_TEAM: ""
+          CODE_SIGN_IDENTITY: "-"
+          CODE_SIGN_ENTITLEMENTS: ""
+        Release:
+          DEVELOPMENT_TEAM: M78L6FXD48
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBarMac.entitlements
+
+  SaneBariOS:
+    type: application
+    platform: iOS
+    deploymentTarget: 18.0
+    sources:
+      - path: App
+      - path: Shared
+      - path: Resources/Assets.xcassets
+      - path: SaneBar/PrivacyInfo.xcprivacy
+    dependencies:
+      - target: SaneBarSafariExtensioniOS
+        embed: true
+    settings:
+      base:
+        INFOPLIST_FILE: SaneBar/Info-iOS.plist
+        PRODUCT_NAME: SaneBar
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.ios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+      configs:
+        Debug:
+          DEVELOPMENT_TEAM: ""
+          CODE_SIGN_IDENTITY: "-"
+          CODE_SIGN_ENTITLEMENTS: ""
+        Release:
+          DEVELOPMENT_TEAM: M78L6FXD48
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBariOS.entitlements
+
+  SaneBarSafariExtensioniOS:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: 18.0
+    sources:
+      - path: SafariExtension/SafariWebExtensionHandler.swift
+      - path: Shared
+      - path: SafariExtension/Resources/manifest.json
+        buildPhase: resources
+      - path: SafariExtension/Resources/rules.json
+        buildPhase: resources
+      - path: SafariExtension/Resources/background.js
+        buildPhase: resources
+      - path: SafariExtension/Resources/content.js
+        buildPhase: resources
+      - path: SafariExtension/Resources/popup.html
+        buildPhase: resources
+      - path: SafariExtension/Resources/popup.css
+        buildPhase: resources
+      - path: SafariExtension/Resources/popup.js
+        buildPhase: resources
+      - path: SafariExtension/Resources/lib
+        type: folder
+        buildPhase: resources
+      - path: SafariExtension/Resources/images
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        INFOPLIST_FILE: SafariExtension/Info-iOS.plist
+        PRODUCT_NAME: SaneBarSafariExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.ios.SafariExtension
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+      configs:
+        Debug:
+          DEVELOPMENT_TEAM: ""
+          CODE_SIGN_IDENTITY: "-"
+          CODE_SIGN_ENTITLEMENTS: ""
+        Release:
+          DEVELOPMENT_TEAM: M78L6FXD48
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBariOS.entitlements
 
   SaneBarTests:
     type: bundle.unit-test
     platform: macOS
-    bundleId: com.sanebar.appTests
-    deploymentTarget:
-      macOS: 14.0
-    testTarget: SaneBar
+    deploymentTarget: 14.0
     sources:
-      - path: Tests
-        excludes:
-          - "**/CLAUDE.md"
-    dependencies:
-      - target: SaneBar
+      - path: Tests/SaneBarUniversalTests.swift
+      - path: Shared
     settings:
       base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.Tests
+        GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Manual
       configs:
         Debug:
