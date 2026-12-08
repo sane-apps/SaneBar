@@ -23,4 +23,5 @@
 ## Full Compendium for LLMs
 - [Full Markdown Knowledge Base](https://sanebar.com/llms-full.txt): Complete self-contained text of all SaneBar facts, setup recipes, parent guides, and competitor comparisons.
 - [All Guides Index](https://sanebar.com/articles.html)
+- [Support & FAQ](https://sanebar.com/support)
 - [Privacy Policy](https://sanebar.com/privacy.html)

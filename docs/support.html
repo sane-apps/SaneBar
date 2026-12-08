@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaneBar Support &amp; FAQ | Safari Setup &amp; Help</title>
+  <meta name="description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, iCloud sync, troubleshooting, and direct email support.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Stephan Joseph, SaneApps">
+  <meta name="theme-color" content="#0C0D22">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://sanebar.com/support">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SaneBar">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://sanebar.com/support">
+  <meta property="og:title" content="SaneBar Support &amp; FAQ | Safari Setup &amp; Help">
+  <meta property="og:description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, iCloud sync, troubleshooting, and direct email support.">
+  <meta property="og:image" content="https://sanebar.com/images/og-image.png?v=20261208-v3">
+  <meta property="og:image:secure_url" content="https://sanebar.com/images/og-image.png?v=20261208-v3">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@saneapps">
+  <meta name="twitter:url" content="https://sanebar.com/support">
+  <meta name="twitter:title" content="SaneBar Support &amp; FAQ | Safari Setup &amp; Help">
+  <meta name="twitter:description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, iCloud sync, troubleshooting, and direct email support.">
+  <meta name="twitter:image" content="https://sanebar.com/images/og-image.png?v=20261208-v3">
+  <meta name="twitter:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "SaneBar Support & FAQ",
+    "description": "Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, iCloud sync, troubleshooting, and direct email support.",
+    "url": "https://sanebar.com/support",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "SaneBar",
+      "url": "https://sanebar.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SaneApps",
+      "url": "https://saneapps.com/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I enable SaneBar in Safari on Mac, iPhone, and iPad?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On Mac, open Safari, go to Safari > Settings > Extensions, check SaneBar, and click Always Allow on the six supported sites. On iPhone and iPad, open Settings > Apps > Safari > Extensions > SaneBar, switch Allow Extension ON, and set youtube.com, instagram.com, facebook.com, x.com, reddit.com, and linkedin.com to Allow."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do YouTube Shorts or Instagram Reels still appear inside the standalone iPhone app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple sandboxing restricts Safari Web Extensions to Safari tabs, so no extension can modify standalone third-party apps like the native YouTube or Instagram app. Use SaneBar in Safari, and on kids' devices pair it with Apple Screen Time to remove the standalone YouTube app and restrict App Store installs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Kids Lock PIN work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kids Lock protects SaneBar's switches inside the app and Safari extension popup behind a local 4-digit PIN stored as a salted SHA-256 hash in your device's Apple Keychain. Because Safari settings can still turn off extensions on a device, pair Kids Lock with Apple Screen Time restrictions on children's iPhones and iPads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if YouTube or Instagram changes its layout?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SaneBar keeps site selectors in a single versioned ruleset with automated tests. When a site changes its markup, email hi@saneapps.com or open a GitHub issue with the site and browser details, and updated rules ship as an App Store update."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F4F8FC;
+      --surface-pure: #FFFFFF;
+      --navy: #0F1733;
+      --navy-deep: #0C0D22;
+      --teal: #62F8FF;
+      --link: #0D4B7A;
+      --ink: #0F1733;
+      --ink-muted: #4A5770;
+      --border: #DCE5F0;
+      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--link); }
+
+    :focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.025em;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 40px 0 80px;
+    }
+
+    .hero-card {
+      background: linear-gradient(150deg, var(--navy-deep) 0%, #142047 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 36px 32px;
+      margin-bottom: 32px;
+    }
+
+    .hero-card .kicker {
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      max-width: 660px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .contact-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .contact-card p {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--teal);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-pure);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    section.block {
+      margin-top: 44px;
+    }
+
+    section.block > h2 {
+      margin: 0 0 14px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    section.block > p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface-pure);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+
+    .card ol,
+    .card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-muted);
+    }
+
+    .card li {
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card strong {
+      color: var(--navy);
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    .faq-list summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-list summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--navy);
+      flex-shrink: 0;
+      transition: transform 160ms var(--ease);
+    }
+
+    .faq-list details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-list details p,
+    .faq-list details ol {
+      margin: 12px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    .faq-list details ol {
+      padding-left: 20px;
+    }
+
+    .faq-list details li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      background: #EEF3F9;
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    .req-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .req-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .req-list strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .note-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-top: 36px;
+    }
+
+    .note-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .note-box p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 40px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .contact-grid,
+      .setup-grid,
+      .req-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 28px 22px;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a.hide-sm {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="SaneBar home">
+        <img src="/images/branding.png" alt="SaneBar logo" width="32" height="32">
+        <span>SaneBar</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/articles.html">Guides</a>
+        <a class="hide-sm" href="/privacy.html">Privacy</a>
+        <a href="mailto:hi@saneapps.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero-card">
+        <div class="kicker">Direct Developer Support</div>
+        <h1>SaneBar Support &amp; Help</h1>
+        <p>Need help setting up SaneBar in Safari on Mac, iPhone, or iPad, locking switches with Kids Lock, or reporting a site layout change? Email Stephan directly or check the setup steps and FAQ below.</p>
+      </section>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h2>Email Stephan Directly</h2>
+          <p>Questions about setup, troubleshooting, purchases, or privacy go straight to the developer.</p>
+          <a class="btn-primary" href="mailto:hi@saneapps.com">hi@saneapps.com</a>
+        </div>
+        <div class="contact-card">
+          <h2>Report a Site Layout Change or Bug</h2>
+          <p>Include your device (Mac, iPhone, or iPad), OS version, site URL, and which SaneBar toggles are on.</p>
+          <a class="btn-secondary" href="https://github.com/sane-apps/SaneBar/issues/new" target="_blank" rel="noopener noreferrer">Open a GitHub Issue</a>
+        </div>
+      </div>
+
+      <section class="block" id="setup">
+        <h2>Enable SaneBar in Safari</h2>
+        <p>SaneBar requests least-privilege access strictly for the six supported sites: <code>youtube.com</code>, <code>instagram.com</code>, <code>facebook.com</code>, <code>x.com</code> (and <code>twitter.com</code>), <code>reddit.com</code>, and <code>linkedin.com</code>.</p>
+        <div class="setup-grid">
+          <div class="card">
+            <h3>Mac (macOS 14+)</h3>
+            <ol>
+              <li>Open the <strong>SaneBar</strong> app and select the <strong>Setup</strong> tab, or open <strong>Safari &gt; Settings &gt; Extensions</strong>.</li>
+              <li>Check the box next to <strong>SaneBar</strong>.</li>
+              <li>Click <strong>Always Allow on Every Website</strong> for the six listed sites (or grant each site individually in Safari's toolbar popup).</li>
+              <li>Reload any open YouTube, Instagram, Facebook, X, Reddit, or LinkedIn tab.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>iPhone &amp; iPad (iOS 18+ / iPadOS 18+)</h3>
+            <ol>
+              <li>Open the Apple <strong>Settings</strong> app.</li>
+              <li>Go to <strong>Apps &gt; Safari &gt; Extensions &gt; SaneBar</strong>.</li>
+              <li>Switch <strong>Allow Extension</strong> ON.</li>
+              <li>Under Permissions, set each supported site you want filtered to <strong>Allow</strong>, then open Safari.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Why do Shorts or Reels still appear inside the standalone YouTube or Instagram app?</summary>
+            <p>Apple's iOS and iPadOS sandboxing restricts Safari Web Extensions to Safari tabs. No Safari extension can edit inside another company's native iOS app. On kids' iPhones and iPads, pair SaneBar with Apple Screen Time:</p>
+            <ol>
+              <li>Touch and hold the standalone YouTube app icon and tap <strong>Remove App</strong>.</li>
+              <li>Open <strong>Settings &gt; Screen Time &gt; Content &amp; Privacy Restrictions &gt; App Store Purchases &gt; Installing Apps &gt; Don't Allow</strong>.</li>
+              <li>Open <code>youtube.com</code> in Safari, tap <strong>Share &gt; Add to Home Screen</strong>, and turn on <strong>Kids Lock</strong> in SaneBar.</li>
+            </ol>
+          </details>
+
+          <details>
+            <summary>How does Kids Lock (4-digit PIN) work?</summary>
+            <p>Inside the SaneBar app, open the <strong>Kids Lock</strong> tab to set a 4-digit PIN. Your PIN is hashed with a unique random salt using SHA-256 and stored locally in your device's Apple Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>) — never in plaintext and never synced off the device. Repeated wrong PIN attempts trigger a progressive cooldown (starting at 30 seconds after 5 tries). Note: Safari's own system settings can still switch extensions off on an unlocked device, so pair Kids Lock with Apple Screen Time restrictions on children's devices.</p>
+          </details>
+
+          <details>
+            <summary>How do Focus Hours schedules work?</summary>
+            <p>In the <strong>Sites</strong> tab, choose <strong>Always On</strong> or schedule blocking for <strong>Daily</strong>, <strong>Weekdays</strong>, <strong>Weekends</strong>, or overnight windows (such as 9:00 PM to 7:00 AM). Outside your active window, Safari loads sites normally without changing your site switches.</p>
+          </details>
+
+          <details>
+            <summary>How does iCloud sync work across Mac, iPhone, and iPad?</summary>
+            <p>Your site switches and Focus Hours schedule can sync across your own Apple devices through Apple's private iCloud Key-Value Storage tied to your Apple Account. Make sure you are signed into the same Apple Account with iCloud enabled on each device. Kids Lock PINs stay local to each device by design. SaneApps runs no servers and cannot see your settings or browsing.</p>
+          </details>
+
+          <details>
+            <summary>How do I restore my App Store purchase on another Apple device?</summary>
+            <p>SaneBar is a single universal App Store purchase covering Mac, iPhone, and iPad with no subscription and no separate license key. Sign into the App Store with the same Apple Account on your other devices and download SaneBar again at no extra charge. If you run into an App Store billing issue, email <a href="mailto:hi@saneapps.com">hi@saneapps.com</a>.</p>
+          </details>
+
+          <details>
+            <summary>What if a feed or shelf reappears after YouTube or Instagram updates its site?</summary>
+            <p>SaneBar stores site selectors in a single versioned ruleset backed by automated tests. When a platform changes its HTML markup, please email <a href="mailto:hi@saneapps.com">hi@saneapps.com</a> or <a href="https://github.com/sane-apps/SaneBar/issues/new" target="_blank" rel="noopener noreferrer">file a GitHub issue</a> with the site name and what appeared. Updated rules ship as an App Store update.</p>
+          </details>
+
+          <details>
+            <summary>Does SaneBar collect browsing history or analytics?</summary>
+            <p>No. SaneBar has zero accounts, zero analytics, and zero SaneApps servers. Its source code is publicly auditable as 100% Transparent Code under the PolyForm Shield License 1.0.0. Read the full <a href="/privacy.html">Privacy Policy</a>.</p>
+          </details>
+
+          <details>
+            <summary>Where is the retired SaneBar macOS menu bar icon manager (v2.1.91)?</summary>
+            <p>The original free MIT macOS menu bar organizer (v2.1.91) is retired and preserved permanently on the <a href="https://github.com/sane-apps/SaneBar/tree/legacy-menubar" target="_blank" rel="noopener noreferrer">legacy-menubar branch</a> on GitHub. Its archived documentation remains online at <a href="/guides.html">sanebar.com/guides</a>.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="block" id="requirements">
+        <h2>System Requirements</h2>
+        <ul class="req-list">
+          <li><strong>Mac</strong>macOS 14 (Sonoma) or later with Safari</li>
+          <li><strong>iPhone</strong>iOS 18 or later with Safari</li>
+          <li><strong>iPad</strong>iPadOS 18 or later with Safari</li>
+        </ul>
+      </section>
+
+      <div class="note-box">
+        <h2>Helpful Guides</h2>
+        <p>Looking for walkthroughs on blocking YouTube Shorts, hiding Instagram Reels, or configuring a calm family iPad? Browse our <a href="/articles.html">Calm Browsing Guides</a> or return to <a href="/">sanebar.com</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>SaneBar by <a href="https://saneapps.com">SaneApps</a></div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/support">Support</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/articles.html">Guides</a>
+        <a href="/guides.html">Legacy Menu Bar Guides</a>
+        <a href="https://github.com/sane-apps/SaneBar" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
