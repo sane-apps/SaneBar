@@ -288,7 +288,7 @@ try {
   await popupCtx.close();
   extSrv.close();
 
-  // 8. Website live check (including scrolling SaneApps recommendations marquee on 1440px & 390px)
+  // 8. Website check on 1440px & 390px: pre-launch state (Stephan, Dec 8 1:35 PM): buy buttons say Coming soon, no price CTA, no old-app testimonials
   const docsSrv = makeStaticServer(DOCS_DIR);
   await new Promise((r) => docsSrv.listen(0, "127.0.0.1", r));
   const docsPort = docsSrv.address().port;
@@ -303,6 +303,8 @@ try {
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       brokenImgs: Array.from(document.images).filter((i) => !i.complete || i.naturalWidth === 0).length,
       marqueeCards: document.querySelectorAll(".voices-track > *").length,
+      buyLinks: document.querySelectorAll('a[href*="go.saneapps.com/buy"], a[href*="github.com/sponsors"]:not([data-cta="donate"])').length,
+      ctaTexts: Array.from(document.querySelectorAll("a.btn-primary, a.nav-cta")).map((a) => a.textContent.trim()),
       parentsPColor: (() => {
         const p = document.querySelector("#parents p");
         return p ? getComputedStyle(p).color : "";
@@ -312,7 +314,9 @@ try {
     assert(wErrors.length === 0, `Website ${vp.name} JS errors: ${wErrors.join("; ")}`);
     assert(metrics.overflow <= 0, `Website ${vp.name} horizontal overflow: ${metrics.overflow}`);
     assert(metrics.brokenImgs === 0, `Website ${vp.name} broken images: ${metrics.brokenImgs}`);
-    assert(metrics.marqueeCards >= 10, `Website ${vp.name} expected scrolling marquee cards, got ${metrics.marqueeCards}`);
+    assert(metrics.marqueeCards === 0, `Website ${vp.name} must not show old-app testimonials, got ${metrics.marqueeCards}`);
+    assert(metrics.buyLinks === 0, `Website ${vp.name} must have no purchase links before the App Store listing exists, got ${metrics.buyLinks}`);
+    assert(metrics.ctaTexts.length > 0 && metrics.ctaTexts.every((s) => s === "Coming soon"), `Website ${vp.name} CTAs must all say Coming soon, got ${JSON.stringify(metrics.ctaTexts)}`);
     assert(metrics.parentsPColor === "rgb(255, 255, 255)", `Website #parents text must be pure white, got ${metrics.parentsPColor}`);
     await wCtx.close();
   }

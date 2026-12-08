@@ -517,7 +517,7 @@
 		1E7BA196C688C93283F3B623 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = SaneBar/SaneBariOS.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SafariExtension/SaneBarSafariExtensioniOS.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Distribution";
 				CODE_SIGN_STYLE = Manual;
 				DEVELOPMENT_TEAM = M78L6FXD48;
@@ -525,7 +525,7 @@
 				INFOPLIST_FILE = "SafariExtension/Info-iOS.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.ios.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.SafariExtension;
 				PRODUCT_NAME = SaneBarSafariExtension;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -548,8 +548,9 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar;
 				PRODUCT_NAME = SaneBar;
+				SANEBAR_ICLOUD_ENABLED = NO;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -570,8 +571,9 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar;
 				PRODUCT_NAME = SaneBar;
+				SANEBAR_ICLOUD_ENABLED = YES;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -649,7 +651,7 @@
 		3B93D34EAF9E46B8784986B3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = SaneBar/SaneBarMac.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SafariExtension/SaneBarSafariExtensionMac.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Distribution";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -658,7 +660,7 @@
 				INFOPLIST_FILE = SafariExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.SafariExtension;
 				PRODUCT_NAME = SaneBarSafariExtension;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -743,8 +745,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar;
 				PRODUCT_NAME = SaneBar;
+				SANEBAR_ICLOUD_ENABLED = NO;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -760,7 +763,7 @@
 				INFOPLIST_FILE = "SafariExtension/Info-iOS.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.ios.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.SafariExtension;
 				PRODUCT_NAME = SaneBarSafariExtension;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -783,7 +786,7 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.Tests;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -803,7 +806,7 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.Tests;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -820,7 +823,7 @@
 				INFOPLIST_FILE = SafariExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.SafariExtension;
 				PRODUCT_NAME = SaneBarSafariExtension;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -843,8 +846,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar;
 				PRODUCT_NAME = SaneBar;
+				SANEBAR_ICLOUD_ENABLED = YES;
 				SDKROOT = macosx;
 			};
 			name = Release;

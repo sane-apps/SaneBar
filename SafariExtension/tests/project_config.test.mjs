@@ -1,0 +1,57 @@
+// Guards the project settings that unit tests cannot see: bundle IDs, iCloud flag, entitlements.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const read = (rel) => readFileSync(join(root, rel), "utf8");
+
+function targets(yml) {
+  const out = {};
+  const body = yml.slice(yml.indexOf("\ntargets:\n"));
+  let name = null;
+  for (const line of body.split("\n")) {
+    const head = line.match(/^  ([A-Za-z0-9]+):\s*$/);
+    if (head) { name = head[1]; out[name] = { ids: [], text: "" }; continue; }
+    if (!name) continue;
+    out[name].text += line + "\n";
+    const id = line.match(/PRODUCT_BUNDLE_IDENTIFIER:\s*(\S+)/);
+    if (id) out[name].ids.push(id[1]);
+  }
+  return out;
+}
+
+test("Mac and iPhone apps share one bundle ID, which is not the retired menu-bar app's", () => {
+  const t = targets(read("project.yml"));
+  assert.deepEqual(t.SaneBar.ids, ["com.saneapps.sanebar"]);
+  assert.deepEqual(t.SaneBariOS.ids, t.SaneBar.ids, "one App Store purchase needs one bundle ID on every platform");
+  assert.deepEqual(t.SaneBarSafariExtensionMac.ids, ["com.saneapps.sanebar.SafariExtension"]);
+  assert.deepEqual(t.SaneBarSafariExtensioniOS.ids, t.SaneBarSafariExtensionMac.ids);
+  assert.ok(!read("project.yml").includes("com.sanebar.app"), "com.sanebar.app belongs to the retired menu-bar app");
+});
+
+test("iCloud sync is on only in Release, and only the app carries the iCloud entitlement", () => {
+  const t = targets(read("project.yml"));
+  for (const name of ["SaneBar", "SaneBariOS"]) {
+    const text = t[name].text;
+    assert.match(text, /base:[\s\S]*?SANEBAR_ICLOUD_ENABLED: "NO"/, `${name} base`);
+    assert.match(text, /Release:[\s\S]*?SANEBAR_ICLOUD_ENABLED: "YES"/, `${name} Release`);
+  }
+  for (const plist of ["SaneBar/Info-macOS.plist", "SaneBar/Info-iOS.plist"]) {
+    assert.match(read(plist), /<key>SaneBarICloudEnabled<\/key>\s*<string>\$\(SANEBAR_ICLOUD_ENABLED\)<\/string>/, plist);
+  }
+  const kv = "com.apple.developer.ubiquity-kvstore-identifier";
+  const group = "group.com.saneapps.sanebar";
+  for (const ent of ["SaneBar/SaneBarMac.entitlements", "SaneBar/SaneBariOS.entitlements"]) {
+    assert.ok(read(ent).includes(kv), `${ent} needs the iCloud key-value entitlement`);
+    assert.ok(read(ent).includes(group), ent);
+  }
+  for (const ent of ["SafariExtension/SaneBarSafariExtensionMac.entitlements", "SafariExtension/SaneBarSafariExtensioniOS.entitlements"]) {
+    assert.ok(!read(ent).includes(kv), `${ent}: the extension never talks to iCloud`);
+    assert.ok(read(ent).includes(group), ent);
+  }
+  assert.ok(read("SaneBar/SaneBarMac.entitlements").includes("com.apple.security.app-sandbox"));
+  assert.ok(read("SafariExtension/SaneBarSafariExtensionMac.entitlements").includes("com.apple.security.app-sandbox"));
+});

@@ -15,26 +15,50 @@ public enum SettingsMutationResult: Equatable, Sendable {
     case blockedByKidsLock
 }
 
+/// The small part of iCloud key-value storage SaneBar uses.
+/// A protocol so tests can stand in for iCloud.
+public protocol CloudKeyValueStoring: AnyObject {
+    func data(forKey key: String) -> Data?
+    func set(_ data: Data?, forKey key: String)
+    func synchronize() -> Bool
+}
+
+extension NSUbiquitousKeyValueStore: CloudKeyValueStoring {}
+
 /// Shared persistence helper usable from both the main app and the Safari Web Extension handler.
 public struct SaneBarSharedStorage: Sendable {
-    public static let macExtensionBundleID = "com.sanebar.app.SafariExtension"
-    public static let iosExtensionBundleID = "com.sanebar.ios.SafariExtension"
+    /// One bundle ID for Mac, iPhone and iPad: a single App Store purchase covers all three only
+    /// when every platform shares it. The retired menu-bar app keeps `com.sanebar.app`.
+    public static let appBundleID = "com.saneapps.sanebar"
+    public static let extensionBundleID = "com.saneapps.sanebar.SafariExtension"
 
     public static func defaults() -> UserDefaults {
         UserDefaults(suiteName: SaneBarSettings.appGroupID) ?? .standard
     }
 
-    public static func load(from defaults: UserDefaults = defaults(), iCloud: NSUbiquitousKeyValueStore? = nil) -> SaneBarSettings {
+    /// Reads this device's settings and, when given, the iCloud copy.
+    ///
+    /// Kids Lock belongs to one device, because its PIN lives in that device's Keychain:
+    /// - a locked device keeps its own settings and ignores iCloud until a parent unlocks it,
+    ///   so nobody can loosen the rules from another device;
+    /// - the lock itself is never taken from iCloud, so a device cannot end up locked with no PIN.
+    public static func load(from defaults: UserDefaults = defaults(), iCloud: (any CloudKeyValueStoring)? = nil) -> SaneBarSettings {
         let local = defaults.data(forKey: SaneBarSettings.storageKey).flatMap(SaneBarSettings.decode(from:))
         let remote = iCloud?.data(forKey: SaneBarSettings.storageKey).flatMap(SaneBarSettings.decode(from:))
 
         switch (local, remote) {
         case let (l?, r?):
-            return r.updatedAt > l.updatedAt ? r : l
+            if l.kidsLock.enabled { return l }
+            guard r.updatedAt > l.updatedAt else { return l }
+            var adopted = r
+            adopted.kidsLock = l.kidsLock
+            return adopted
         case let (l?, nil):
             return l
         case let (nil, r?):
-            return r
+            var adopted = r
+            adopted.kidsLock = KidsLockSettings()
+            return adopted
         case (nil, nil):
             return .default
         }
@@ -44,15 +68,30 @@ public struct SaneBarSharedStorage: Sendable {
     public static func save(
         _ settings: SaneBarSettings,
         to defaults: UserDefaults = defaults(),
-        iCloud: NSUbiquitousKeyValueStore? = nil
+        iCloud: (any CloudKeyValueStoring)? = nil
     ) -> Bool {
         guard let data = try? settings.encodedJSONData() else { return false }
         defaults.set(data, forKey: SaneBarSettings.storageKey)
         if let iCloud {
-            iCloud.set(data, forKey: SaneBarSettings.storageKey)
-            iCloud.synchronize()
+            // The copy that leaves the device never carries the lock (see `load`).
+            var cloudCopy = settings
+            cloudCopy.kidsLock = KidsLockSettings()
+            if let cloudData = try? cloudCopy.encodedJSONData() {
+                iCloud.set(cloudData, forKey: SaneBarSettings.storageKey)
+                _ = iCloud.synchronize()
+            }
         }
         return true
+    }
+
+    /// Reads the build flag that says this build carries the iCloud key-value entitlement.
+    /// Info files hold it as text ("YES"/"NO") filled in from a build setting.
+    public static func infoFlagEnabled(_ value: Any?) -> Bool {
+        if let flag = value as? Bool { return flag }
+        if let text = value as? String {
+            return ["yes", "true", "1"].contains(text.lowercased())
+        }
+        return false
     }
 
     /// Fail-closed handler for Safari popup native messages.
@@ -60,7 +99,7 @@ public struct SaneBarSharedStorage: Sendable {
     public static func handleNativeMessage(
         _ message: [String: Any],
         defaults: UserDefaults = defaults(),
-        iCloud: NSUbiquitousKeyValueStore? = nil
+        iCloud: (any CloudKeyValueStoring)? = nil
     ) -> [String: Any] {
         let type = message["type"] as? String ?? ""
         let current = load(from: defaults, iCloud: iCloud)
@@ -112,37 +151,43 @@ public struct SaneBarSharedStorage: Sendable {
 public final class SaneBarStore {
     public private(set) var settings: SaneBarSettings
     public private(set) var safariExtensionState: SafariExtensionState = .unknown
+    /// Last time this device sent settings to iCloud or took them from it. Nil while sync is off.
     public private(set) var lastSyncedAt: Date?
     public var showingUnlockPrompt: Bool = false
 
     private let defaults: UserDefaults
-    private let iCloud: NSUbiquitousKeyValueStore?
+    private let iCloud: (any CloudKeyValueStoring)?
     private let pinManager: KidsLockPINManager
     private var cloudObserver: NSObjectProtocol?
 
+    /// True only in builds signed with the iCloud key-value entitlement (Release sets the flag).
+    /// Unsigned Debug builds must not touch `NSUbiquitousKeyValueStore.default`.
     public static var isICloudKVAvailable: Bool {
-        #if os(macOS)
-        // Unsigned/ad-hoc Debug builds without an iCloud KV entitlement must not touch NSUbiquitousKeyValueStore.default
-        guard FileManager.default.ubiquityIdentityToken != nil else { return false }
-        return Bundle.main.object(forInfoDictionaryKey: "SaneBarICloudEnabled") as? Bool == true
-        #else
-        return FileManager.default.ubiquityIdentityToken != nil
-            && Bundle.main.object(forInfoDictionaryKey: "SaneBarICloudEnabled") as? Bool == true
-        #endif
+        SaneBarSharedStorage.infoFlagEnabled(Bundle.main.object(forInfoDictionaryKey: "SaneBarICloudEnabled"))
+    }
+
+    /// Whether this build copies settings to and from iCloud. The screens read it so they
+    /// never promise sync in a build that cannot do it.
+    public var isCloudSyncOn: Bool {
+        iCloud != nil
     }
 
     public init(
         defaults: UserDefaults = SaneBarSharedStorage.defaults(),
         useICloud: Bool = SaneBarStore.isICloudKVAvailable,
+        cloudStore: (any CloudKeyValueStoring)? = nil,
         pinManager: KidsLockPINManager = KidsLockPINManager()
     ) {
         self.defaults = defaults
-        self.iCloud = useICloud ? NSUbiquitousKeyValueStore.default : nil
+        self.iCloud = cloudStore ?? (useICloud ? NSUbiquitousKeyValueStore.default : nil)
         self.pinManager = pinManager
         self.settings = SaneBarSharedStorage.load(from: defaults, iCloud: self.iCloud)
+        // The Safari extension reads only this device's shared storage, so anything
+        // taken from iCloud at launch has to be written there.
+        SaneBarSharedStorage.save(self.settings, to: defaults, iCloud: nil)
 
         if let cloud = self.iCloud {
-            cloud.synchronize()
+            _ = cloud.synchronize()
             self.cloudObserver = NotificationCenter.default.addObserver(
                 forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
                 object: cloud,
@@ -167,7 +212,10 @@ public final class SaneBarStore {
         let loaded = SaneBarSharedStorage.load(from: defaults, iCloud: iCloud)
         if loaded != settings {
             settings = loaded
-            lastSyncedAt = Date()
+            // Write what came from iCloud where the Safari extension can read it.
+            SaneBarSharedStorage.save(loaded, to: defaults, iCloud: nil)
+            if iCloud != nil { lastSyncedAt = Date() }
+            notifyExtension(of: loaded)
         }
     }
 
@@ -228,6 +276,7 @@ public final class SaneBarStore {
     }
 
     public func syncNow() {
+        guard iCloud != nil else { return }
         persist(settings)
         reloadFromStorage()
         lastSyncedAt = Date()
@@ -235,7 +284,7 @@ public final class SaneBarStore {
 
     public func refreshSafariExtensionState() {
         #if os(macOS)
-        Self.fetchSafariExtensionEnabled(identifier: SaneBarSharedStorage.macExtensionBundleID) { [weak self] isEnabled in
+        Self.fetchSafariExtensionEnabled(identifier: SaneBarSharedStorage.extensionBundleID) { [weak self] isEnabled in
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 if let isEnabled {
@@ -252,16 +301,20 @@ public final class SaneBarStore {
 
     public func openSafariExtensionPreferences() {
         #if os(macOS)
-        Self.openSafariPreferencesNonisolated(identifier: SaneBarSharedStorage.macExtensionBundleID)
+        Self.openSafariPreferencesNonisolated(identifier: SaneBarSharedStorage.extensionBundleID)
         #endif
     }
 
     private func persist(_ next: SaneBarSettings) {
         SaneBarSharedStorage.save(next, to: defaults, iCloud: iCloud)
-        lastSyncedAt = Date()
+        if iCloud != nil { lastSyncedAt = Date() }
+        notifyExtension(of: next)
+    }
+
+    private func notifyExtension(of next: SaneBarSettings) {
         #if os(macOS)
         Self.dispatchSettingsNonisolated(
-            identifier: SaneBarSharedStorage.macExtensionBundleID,
+            identifier: SaneBarSharedStorage.extensionBundleID,
             userInfo: ["settings": next.encodedDictionary()]
         )
         #endif

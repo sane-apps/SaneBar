@@ -23,11 +23,37 @@ final class InMemoryKeychain: KeychainStoring, @unchecked Sendable {
     }
 }
 
+/// Stands in for iCloud key-value storage.
+final class FakeCloudStore: CloudKeyValueStoring, @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: [String: Data] = [:]
+
+    func data(forKey key: String) -> Data? {
+        lock.lock(); defer { lock.unlock() }
+        return storage[key]
+    }
+
+    func set(_ data: Data?, forKey key: String) {
+        lock.lock(); defer { lock.unlock() }
+        storage[key] = data
+    }
+
+    func synchronize() -> Bool { true }
+
+    func settings() -> SaneBarSettings? {
+        data(forKey: SaneBarSettings.storageKey).flatMap(SaneBarSettings.decode(from:))
+    }
+
+    func put(_ settings: SaneBarSettings) {
+        set(try? settings.encodedJSONData(), forKey: SaneBarSettings.storageKey)
+    }
+}
+
 @Suite("SaneBar 3.0 Universal Core Tests")
 struct SaneBarUniversalTests {
 
     private func makeDefaults() -> UserDefaults {
-        let suite = "com.sanebar.test.\(UUID().uuidString)"
+        let suite = "com.saneapps.sanebar.test.\(UUID().uuidString)"
         let ud = UserDefaults(suiteName: suite)!
         ud.removePersistentDomain(forName: suite)
         return ud
@@ -252,6 +278,101 @@ struct SaneBarUniversalTests {
         #expect(blockedReply["locked"] as? Bool == true)
         #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).sites.youtube.hideShorts == true)
         #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).kidsLock.enabled == true)
+    }
+
+    @Test("One bundle ID serves every platform and is not the retired menu-bar app's")
+    func bundleIdentifiers() {
+        #expect(SaneBarSharedStorage.appBundleID == "com.saneapps.sanebar")
+        #expect(SaneBarSharedStorage.extensionBundleID == SaneBarSharedStorage.appBundleID + ".SafariExtension")
+        #expect(SaneBarSharedStorage.appBundleID != "com.sanebar.app")
+        #expect(SaneBarSettings.appGroupID == "group." + SaneBarSharedStorage.appBundleID)
+    }
+
+    @Test("iCloud build flag reads YES/NO text from the Info file and defaults to off")
+    func iCloudBuildFlag() {
+        #expect(SaneBarSharedStorage.infoFlagEnabled("YES") == true)
+        #expect(SaneBarSharedStorage.infoFlagEnabled("true") == true)
+        #expect(SaneBarSharedStorage.infoFlagEnabled(true) == true)
+        #expect(SaneBarSharedStorage.infoFlagEnabled("NO") == false)
+        #expect(SaneBarSharedStorage.infoFlagEnabled("$(SANEBAR_ICLOUD_ENABLED)") == false)
+        #expect(SaneBarSharedStorage.infoFlagEnabled(nil) == false)
+    }
+
+    @Test("Kids Lock stays on its own device: the iCloud copy never carries it and it is never taken from iCloud")
+    func kidsLockNeverTravelsThroughICloud() {
+        let defaults = makeDefaults()
+        let cloud = FakeCloudStore()
+
+        // A locked device sends its switches to iCloud without the lock.
+        var locked = SaneBarSettings(updatedAt: 100)
+        locked.kidsLock.enabled = true
+        locked.sites.reddit.hideHomeFeed = true
+        SaneBarSharedStorage.save(locked, to: defaults, iCloud: cloud)
+        #expect(cloud.settings()?.kidsLock.enabled == false)
+        #expect(cloud.settings()?.sites.reddit.hideHomeFeed == true)
+        #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).kidsLock.enabled == true)
+
+        // A second device with no PIN takes the switches from iCloud but is not locked,
+        // even if the iCloud copy claims to be locked.
+        var tampered = locked
+        tampered.updatedAt = 200
+        cloud.put(tampered)
+        let secondDevice = makeDefaults()
+        let fresh = SaneBarSharedStorage.load(from: secondDevice, iCloud: cloud)
+        #expect(fresh.sites.reddit.hideHomeFeed == true)
+        #expect(fresh.kidsLock.enabled == false)
+
+        var unlockedLocal = SaneBarSettings(updatedAt: 150)
+        SaneBarSharedStorage.save(unlockedLocal, to: secondDevice, iCloud: nil)
+        let merged = SaneBarSharedStorage.load(from: secondDevice, iCloud: cloud)
+        #expect(merged.updatedAt == 200)
+        #expect(merged.kidsLock.enabled == false)
+        unlockedLocal.updatedAt = 300
+        SaneBarSharedStorage.save(unlockedLocal, to: secondDevice, iCloud: nil)
+        #expect(SaneBarSharedStorage.load(from: secondDevice, iCloud: cloud).updatedAt == 300)
+    }
+
+    @Test("A locked device ignores newer iCloud changes until a parent unlocks it")
+    @MainActor
+    func lockedDeviceIgnoresICloud() {
+        let defaults = makeDefaults()
+        let cloud = FakeCloudStore()
+        let kc = InMemoryKeychain()
+        let store = SaneBarStore(defaults: defaults, useICloud: false, cloudStore: cloud, pinManager: KidsLockPINManager(keychain: kc))
+        #expect(store.isCloudSyncOn == true)
+        #expect(store.settings.sites.youtube.hideShorts == true)
+        #expect(store.enableKidsLock(withNewPIN: "7391") == true)
+
+        // Another device on the same iCloud account switches Shorts back on, later.
+        var loosened = store.settings
+        loosened.kidsLock.enabled = false
+        loosened.sites.youtube.hideShorts = false
+        loosened.updatedAt = store.settings.updatedAt + 1_000
+        cloud.put(loosened)
+
+        store.reloadFromStorage()
+        #expect(store.isKidsLocked == true)
+        #expect(store.settings.sites.youtube.hideShorts == true)
+        #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).sites.youtube.hideShorts == true)
+
+        // After the parent unlocks, the newer iCloud copy is taken and written where the
+        // Safari extension reads it.
+        #expect(store.unlockKidsLock(withPIN: "7391") == true)
+        cloud.put({ var later = loosened; later.updatedAt = Date().timeIntervalSince1970 + 1_000; return later }())
+        store.reloadFromStorage()
+        #expect(store.settings.sites.youtube.hideShorts == false)
+        #expect(store.isKidsLocked == false)
+        #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).sites.youtube.hideShorts == false)
+    }
+
+    @Test("With sync off the store reports it and records no sync time")
+    @MainActor
+    func syncOffIsReportedHonestly() {
+        let store = SaneBarStore(defaults: makeDefaults(), useICloud: false, pinManager: KidsLockPINManager(keychain: InMemoryKeychain()))
+        #expect(store.isCloudSyncOn == false)
+        #expect(store.mutate { $0.sites.reddit.hideHomeFeed = true } == .applied)
+        store.syncNow()
+        #expect(store.lastSyncedAt == nil)
     }
 
     @Test("Corrupted stored JSON falls back cleanly to SaneBarSettings.default")

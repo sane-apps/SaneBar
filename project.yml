@@ -1,6 +1,6 @@
 name: SaneBar
 options:
-  bundleIdPrefix: com.sanebar
+  bundleIdPrefix: com.saneapps
   deploymentTarget:
     macOS: 14.0
     iOS: 18.0
@@ -62,7 +62,8 @@ targets:
       base:
         INFOPLIST_FILE: SaneBar/Info-macOS.plist
         PRODUCT_NAME: SaneBar
-        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar
+        SANEBAR_ICLOUD_ENABLED: "NO"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Manual
@@ -75,6 +76,7 @@ targets:
           DEVELOPMENT_TEAM: M78L6FXD48
           CODE_SIGN_IDENTITY: "Apple Distribution"
           CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBarMac.entitlements
+          SANEBAR_ICLOUD_ENABLED: "YES"
 
   SaneBarSafariExtensionMac:
     type: app-extension
@@ -107,7 +109,7 @@ targets:
       base:
         INFOPLIST_FILE: SafariExtension/Info.plist
         PRODUCT_NAME: SaneBarSafariExtension
-        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.SafariExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar.SafariExtension
         SKIP_INSTALL: YES
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Manual
@@ -120,7 +122,7 @@ targets:
         Release:
           DEVELOPMENT_TEAM: M78L6FXD48
           CODE_SIGN_IDENTITY: "Apple Distribution"
-          CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBarMac.entitlements
+          CODE_SIGN_ENTITLEMENTS: SafariExtension/SaneBarSafariExtensionMac.entitlements
 
   SaneBariOS:
     type: application
@@ -138,7 +140,8 @@ targets:
       base:
         INFOPLIST_FILE: SaneBar/Info-iOS.plist
         PRODUCT_NAME: SaneBar
-        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar
+        SANEBAR_ICLOUD_ENABLED: "NO"
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
@@ -152,6 +155,7 @@ targets:
           DEVELOPMENT_TEAM: M78L6FXD48
           CODE_SIGN_IDENTITY: "Apple Distribution"
           CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBariOS.entitlements
+          SANEBAR_ICLOUD_ENABLED: "YES"
 
   SaneBarSafariExtensioniOS:
     type: app-extension
@@ -184,7 +188,7 @@ targets:
       base:
         INFOPLIST_FILE: SafariExtension/Info-iOS.plist
         PRODUCT_NAME: SaneBarSafariExtension
-        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.ios.SafariExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar.SafariExtension
         SKIP_INSTALL: YES
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: NO
@@ -198,7 +202,7 @@ targets:
         Release:
           DEVELOPMENT_TEAM: M78L6FXD48
           CODE_SIGN_IDENTITY: "Apple Distribution"
-          CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBariOS.entitlements
+          CODE_SIGN_ENTITLEMENTS: SafariExtension/SaneBarSafariExtensioniOS.entitlements
 
   SaneBarTests:
     type: bundle.unit-test
@@ -209,7 +213,7 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.Tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar.Tests
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Manual
       configs:
