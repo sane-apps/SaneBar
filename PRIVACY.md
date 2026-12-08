@@ -8,7 +8,7 @@ SaneBar is built to protect your attention without collecting your data.
 - **No SaneApps servers:** The extension and universal app run 100% on your device. SaneBar makes zero network requests to SaneApps or third-party servers.
 - **Least-privilege Safari permissions:** The Safari Web Extension requests access strictly to the six websites you choose to filter (`youtube.com`, `instagram.com`, `facebook.com`, `x.com`/`twitter.com`, `reddit.com`, and `linkedin.com`). It never asks for access to banking, email, shopping, or all-websites permissions.
 - **Local Keychain Kids Lock:** When you set a 4-digit Kids Lock PIN, SaneBar stores only a randomly salted SHA-256 hash inside your local Apple Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`). The PIN is never saved in plaintext and never leaves your device.
-- **Optional private iCloud sync:** Toggle preferences sync between your own Mac, iPhone, and iPad using Apple's private `NSUbiquitousKeyValueStore` tied to your Apple ID. SaneApps cannot read or access your iCloud data.
+- **Saved on your device:** Toggle preferences and the Focus Hours schedule are saved on your device. SaneBar does not send them to SaneApps servers.
 - **App Store privacy manifest:** Declared accurately in `SaneBar/PrivacyInfo.xcprivacy` (`NSPrivacyTracking = false`, zero collected data types, `UserDefaults` used strictly for app-group settings sharing with the bundled Safari extension).
 
 ## Safari Scope Note on iPhone & iPad

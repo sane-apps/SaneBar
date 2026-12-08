@@ -22,7 +22,7 @@ Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and L
 - **Facebook, X, Reddit, and LinkedIn:** Hide Facebook Reels, X's "For you" feed, Reddit's home feed, and LinkedIn's home feed.
 - **Kids Lock (PIN):** Lock switches behind a local Keychain-backed 4-digit PIN inside the SaneBar app, paired with a quick Apple Screen Time guide for parents on iPhone and iPad.
 - **Focus Hours:** Keep blocking Always On or limit it to daily, weekday, weekend, or overnight windows.
-- **Private iCloud Sync:** Sync toggles across your Mac, iPhone, and iPad through your own Apple iCloud account — zero SaneApps accounts or servers.
+- **Saved on Your Device:** Your toggles are saved on your device. Zero SaneApps accounts or servers.
 - **Versioned Ruleset:** Site selectors live in a versioned JSON ruleset (`SafariExtension/Resources/rules.json`) backed by automated tests so layout changes are fixed fast.
 
 ## Privacy & Architecture

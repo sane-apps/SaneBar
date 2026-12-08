@@ -6,7 +6,7 @@
 - **What it does:** Hides algorithmic feeds and short-form video shelves in Safari while keeping search, subscriptions, playlists, messages, and full videos intact.
 - **Sites supported:** YouTube (Shorts shelf, tab, search results, /shorts redirect to normal player, Home feed, sidebar recommendations, end screens, comments), Instagram (Reels, Explore, suggested posts), Facebook (Reels), X ("For you" timeline), Reddit (home feed), LinkedIn (feed).
 - **Availability:** Coming soon to the App Store as one universal purchase covering Mac, iPhone, and iPad. No subscription, no in-app upsells. Not purchasable yet.
-- **Family & focus features:** Local Keychain-backed 4-digit Kids Lock PIN, Focus Hours schedules, private Apple iCloud key-value sync (`NSUbiquitousKeyValueStore`), and a 60-second Apple Screen Time guide for hiding native YouTube/Instagram apps on kids' iPads and iPhones.
+- **Family & focus features:** Local Keychain-backed 4-digit Kids Lock PIN, Focus Hours schedules, and a 60-second Apple Screen Time guide for hiding native YouTube/Instagram apps on kids' iPads and iPhones.
 - **Important iOS limitation (stated honestly):** No Safari Web Extension can modify native third-party iOS apps. On iPhone and iPad, SaneBar works inside Safari; pairing it with Apple Screen Time to remove the standalone YouTube app ensures videos open cleanly in Safari.
 - **Maintenance:** Versioned JSON/CSS selector ruleset with automated tests; rule fixes ship as App Store updates when YouTube or Instagram changes page markup.
 - **Privacy & code:** No SaneApps servers, zero tracking, zero analytics, 100% Transparent Code (source-available under PolyForm Shield 1.0.0). Built by Stephan Joseph at SaneApps (hi@saneapps.com).
@@ -57,7 +57,7 @@ Here is the clean two-minute setup that works reliably for both adults and kids:
 
 
 Why Safari beats Chrome for blocking Shorts on Apple devices
-Chrome on iPhone and iPad does not support Chrome extensions at all. Safari is the only mainstream Apple browser that runs full Web Extensions across macOS, iOS, and iPadOS and syncs preferences privately through your own iCloud account.
+Chrome on iPhone and iPad does not support Chrome extensions at all. Safari is the only mainstream Apple browser that runs full Web Extensions across macOS, iOS, and iPadOS.
 
 Quick checklist
 
