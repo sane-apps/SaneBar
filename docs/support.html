@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SaneBar Support &amp; FAQ | Safari Setup &amp; Help</title>
-  <meta name="description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, iCloud sync, troubleshooting, and direct email support.">
+  <meta name="description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, troubleshooting, and direct email support.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Stephan Joseph, SaneApps">
   <meta name="theme-color" content="#0C0D22">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://sanebar.com/support">
   <meta property="og:title" content="SaneBar Support &amp; FAQ | Safari Setup &amp; Help">
-  <meta property="og:description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, iCloud sync, troubleshooting, and direct email support.">
+  <meta property="og:description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, troubleshooting, and direct email support.">
   <meta property="og:image" content="https://sanebar.com/images/og-image.png?v=20261208-v3">
   <meta property="og:image:secure_url" content="https://sanebar.com/images/og-image.png?v=20261208-v3">
   <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
   <meta name="twitter:site" content="@saneapps">
   <meta name="twitter:url" content="https://sanebar.com/support">
   <meta name="twitter:title" content="SaneBar Support &amp; FAQ | Safari Setup &amp; Help">
-  <meta name="twitter:description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, iCloud sync, troubleshooting, and direct email support.">
+  <meta name="twitter:description" content="Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, troubleshooting, and direct email support.">
   <meta name="twitter:image" content="https://sanebar.com/images/og-image.png?v=20261208-v3">
   <meta name="twitter:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
 
@@ -42,7 +42,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "SaneBar Support & FAQ",
-    "description": "Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, iCloud sync, troubleshooting, and direct email support.",
+    "description": "Get help with SaneBar for Safari on Mac, iPhone, and iPad. Setup steps, Kids Lock PIN, Focus Hours, troubleshooting, and direct email support.",
     "url": "https://sanebar.com/support",
     "isPartOf": {
       "@type": "WebSite",
@@ -592,7 +592,7 @@
 
           <details>
             <summary>How does Kids Lock (4-digit PIN) work?</summary>
-            <p>Inside the SaneBar app, open the <strong>Kids Lock</strong> tab to set a 4-digit PIN. Your PIN is hashed with a unique random salt using SHA-256 and stored locally in your device's Apple Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>) — never in plaintext and never synced off the device. Repeated wrong PIN attempts trigger a progressive cooldown (starting at 30 seconds after 5 tries). Note: Safari's own system settings can still switch extensions off on an unlocked device, so pair Kids Lock with Apple Screen Time restrictions on children's devices.</p>
+            <p>Inside the SaneBar app, open the <strong>Kids Lock</strong> tab to set a 4-digit PIN. Your PIN is hashed with a unique random salt using SHA-256 and stored locally in your device's Apple Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>) — never saved in plaintext, and it never leaves your device. Repeated wrong PIN attempts trigger a progressive cooldown (starting at 30 seconds after 5 tries). Note: Safari's own system settings can still switch extensions off on an unlocked device, so pair Kids Lock with Apple Screen Time restrictions on children's devices.</p>
           </details>
 
           <details>
@@ -601,8 +601,8 @@
           </details>
 
           <details>
-            <summary>How does iCloud sync work across Mac, iPhone, and iPad?</summary>
-            <p>Your site switches and Focus Hours schedule can sync across your own Apple devices through Apple's private iCloud Key-Value Storage tied to your Apple Account. Make sure you are signed into the same Apple Account with iCloud enabled on each device. Kids Lock PINs stay local to each device by design. SaneApps runs no servers and cannot see your settings or browsing.</p>
+            <summary>Where are my SaneBar settings stored?</summary>
+            <p>Your site switches and Focus Hours schedule are saved on your device. Kids Lock PINs stay local to each device in Apple Keychain. SaneApps runs no servers and cannot see your settings or browsing.</p>
           </details>
 
           <details>
