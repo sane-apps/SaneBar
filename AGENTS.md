@@ -24,4 +24,4 @@ This repository is public. Keep agent instructions public-safe and do not commit
 
 - Do not track `.build-logs`, `DerivedData`, `.claude`, `.agent`, `.gemini`, `SESSION_HANDOFF.md`, generated outputs, or local screenshots.
 - Keep dependency versions reproducible. Do not track internal packages from a moving branch when a revision or tag is available.
-- SaneBar is free and fully open source under the MIT License (relicensed June 2026 as part of the sunset). Use open-source/MIT wording; the old "source-available / PolyForm Shield" framing is retired.
+- SaneBar 3 (the Safari feed blocker on `main`) is source-available under the PolyForm Shield License 1.0.0. Say "100% Transparent Code" or name the licence; do not call it open source. The retired menu-bar app (branch `legacy-menubar`, tag `v2.1.91-menubar`) stays MIT.
