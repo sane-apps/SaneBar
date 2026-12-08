@@ -453,11 +453,34 @@
 
 
     .hero-sub {
-      max-width: 56ch;
       margin: 0 auto 24px;
       font-size: var(--text-body);
       color: var(--ink-muted);
       line-height: 1.55;
+    }
+
+    /* Hero sub: one sentence per line; from 695px up the two lines are matched in width */
+    .hero-sub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-sub-line {
+      display: block;
+    }
+    @media (min-width: 695px) {
+      .hero-sub-line {
+        white-space: nowrap;
+      }
+      .hero-sub-lead {
+        font-size: 23px;
+        letter-spacing: 0.028em;
+      }
+    }
+    @media (max-width: 694px) {
+      .hero-sub-line {
+        text-wrap: balance;
+      }
     }
 
     .hero-actions {
@@ -1453,7 +1476,7 @@
       <div class="container">
         <div class="hero-head">
           <h1>Bring <em><span class="sanity-ink">Sanity</span></em> to your browser.<br><span class="word-bar">Bar</span><span class="word-barred">distractions.</span></h1>
-          <p class="hero-sub">Open YouTube for one video, not forty minutes of Shorts. SaneBar hides Shorts, Reels, and endless feeds in Safari on Mac, iPhone, and iPad.</p>
+          <p class="hero-sub"><span class="hero-sub-line hero-sub-lead">Open YouTube for one video, not forty minutes of Shorts.</span> <span class="hero-sub-line">SaneBar hides Shorts, Reels, and endless feeds in Safari on Mac, iPhone, and iPad.</span></p>
           <div class="hero-actions">
             <a class="btn-primary" href="https://go.saneapps.com/buy/sanebar">Get SaneBar for $4.99</a>
             <p class="risk-note">Pay $4.99 once for Mac, iPhone, and iPad. No subscription. No account. Zero tracking.</p>
