@@ -15,7 +15,7 @@ settings:
     SWIFT_VERSION: 6.0
     SWIFT_STRICT_CONCURRENCY: complete
     MARKETING_VERSION: "3.0.0"
-    CURRENT_PROJECT_VERSION: "300"
+    CURRENT_PROJECT_VERSION: "3000"
     DEAD_CODE_STRIPPING: YES
     ENABLE_PREVIEWS: NO
     ENABLE_XOJIT_PREVIEWS: NO
@@ -62,7 +62,7 @@ targets:
       base:
         INFOPLIST_FILE: SaneBar/Info-macOS.plist
         PRODUCT_NAME: SaneBar
-        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app
         SANEBAR_ICLOUD_ENABLED: "NO"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
@@ -109,7 +109,7 @@ targets:
       base:
         INFOPLIST_FILE: SafariExtension/Info.plist
         PRODUCT_NAME: SaneBarSafariExtension
-        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar.SafariExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.SafariExtension
         SKIP_INSTALL: YES
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Manual
@@ -140,7 +140,7 @@ targets:
       base:
         INFOPLIST_FILE: SaneBar/Info-iOS.plist
         PRODUCT_NAME: SaneBar
-        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app
         SANEBAR_ICLOUD_ENABLED: "NO"
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -188,7 +188,7 @@ targets:
       base:
         INFOPLIST_FILE: SafariExtension/Info-iOS.plist
         PRODUCT_NAME: SaneBarSafariExtension
-        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar.SafariExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.SafariExtension
         SKIP_INSTALL: YES
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: NO
@@ -213,7 +213,7 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.saneapps.sanebar.Tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.Tests
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Manual
       configs:

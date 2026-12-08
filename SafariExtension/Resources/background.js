@@ -7,7 +7,7 @@ import "./lib/engine.js";
 const ext = typeof browser !== "undefined" ? browser : chrome;
 const Engine = globalThis.SaneBarEngine;
 const STORAGE_KEY = "sanebarSettings";
-const NATIVE_APP_ID = "com.saneapps.sanebar";
+const NATIVE_APP_ID = "com.sanebar.app";
 
 async function loadCachedSettings() {
   const stored = await ext.storage.local.get(STORAGE_KEY);

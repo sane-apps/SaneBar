@@ -1,8 +1,23 @@
 import SwiftUI
+#if os(macOS)
+import ServiceManagement
+#endif
 
 @main
 struct SaneBarUniversalApp: App {
     @State private var store = SaneBarStore()
+
+    init() {
+        #if os(macOS)
+        // The retired menu-bar app shared this bundle ID and could open itself at login.
+        // macOS keeps that setting by bundle ID, so remove it once: this app has nothing to do at login.
+        LegacyLoginItemCleanup.runOnce(
+            defaults: .standard,
+            isRegistered: { SMAppService.mainApp.status == .enabled },
+            unregister: { try SMAppService.mainApp.unregister() }
+        )
+        #endif
+    }
 
     var body: some Scene {
         WindowGroup("SaneBar") {

@@ -23,13 +23,16 @@ function targets(yml) {
   return out;
 }
 
-test("Mac and iPhone apps share one bundle ID, which is not the retired menu-bar app's", () => {
+test("Mac and iPhone apps share one bundle ID, the one on the App Store record", () => {
   const t = targets(read("project.yml"));
-  assert.deepEqual(t.SaneBar.ids, ["com.saneapps.sanebar"]);
+  assert.deepEqual(t.SaneBar.ids, ["com.sanebar.app"]);
   assert.deepEqual(t.SaneBariOS.ids, t.SaneBar.ids, "one App Store purchase needs one bundle ID on every platform");
-  assert.deepEqual(t.SaneBarSafariExtensionMac.ids, ["com.saneapps.sanebar.SafariExtension"]);
+  assert.deepEqual(t.SaneBarSafariExtensionMac.ids, ["com.sanebar.app.SafariExtension"]);
   assert.deepEqual(t.SaneBarSafariExtensioniOS.ids, t.SaneBarSafariExtensionMac.ids);
-  assert.ok(!read("project.yml").includes("com.sanebar.app"), "com.sanebar.app belongs to the retired menu-bar app");
+  assert.ok(!read("project.yml").includes("com.saneapps.sanebar"), "one ID only: com.sanebar.app");
+  // Mac build numbers must keep rising across every upload the record has ever had; the last menu-bar build was 2191.
+  const build = Number(read("project.yml").match(/CURRENT_PROJECT_VERSION:\s*"(\d+)"/)[1]);
+  assert.ok(build > 2191, `build number ${build} must be above 2191`);
 });
 
 test("iCloud sync is on only in Release, and only the app carries the iCloud entitlement", () => {
@@ -43,7 +46,7 @@ test("iCloud sync is on only in Release, and only the app carries the iCloud ent
     assert.match(read(plist), /<key>SaneBarICloudEnabled<\/key>\s*<string>\$\(SANEBAR_ICLOUD_ENABLED\)<\/string>/, plist);
   }
   const kv = "com.apple.developer.ubiquity-kvstore-identifier";
-  const group = "group.com.saneapps.sanebar";
+  const group = "group.com.sanebar.app";
   for (const ent of ["SaneBar/SaneBarMac.entitlements", "SaneBar/SaneBariOS.entitlements"]) {
     assert.ok(read(ent).includes(kv), `${ent} needs the iCloud key-value entitlement`);
     assert.ok(read(ent).includes(group), ent);

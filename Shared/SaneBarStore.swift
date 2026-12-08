@@ -28,9 +28,9 @@ extension NSUbiquitousKeyValueStore: CloudKeyValueStoring {}
 /// Shared persistence helper usable from both the main app and the Safari Web Extension handler.
 public struct SaneBarSharedStorage: Sendable {
     /// One bundle ID for Mac, iPhone and iPad: a single App Store purchase covers all three only
-    /// when every platform shares it. The retired menu-bar app keeps `com.sanebar.app`.
-    public static let appBundleID = "com.saneapps.sanebar"
-    public static let extensionBundleID = "com.saneapps.sanebar.SafariExtension"
+    /// when every platform shares it. It is the ID the SaneBar name has always had on the App Store record.
+    public static let appBundleID = "com.sanebar.app"
+    public static let extensionBundleID = "com.sanebar.app.SafariExtension"
 
     public static func defaults() -> UserDefaults {
         UserDefaults(suiteName: SaneBarSettings.appGroupID) ?? .standard

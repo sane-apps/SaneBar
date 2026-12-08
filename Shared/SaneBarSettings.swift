@@ -249,7 +249,7 @@ public struct SaneBarSettings: Codable, Equatable, Sendable {
 
     public static let currentSchemaVersion = 1
     public static let rulesetVersion = "2026.12.08.1"
-    public static let appGroupID = "group.com.saneapps.sanebar"
+    public static let appGroupID = "group.com.sanebar.app"
     public static let storageKey = "sanebarSettingsJSON"
 
     public init(

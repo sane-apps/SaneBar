@@ -54,7 +54,7 @@ public struct KidsLockPINManager: Sendable {
         let hashHex: String
     }
 
-    public static let service = "com.saneapps.sanebar.kidslock"
+    public static let service = "com.sanebar.app.kidslock"
     public static let account = "pin-hash-v1"
 
     private let keychain: any KeychainStoring

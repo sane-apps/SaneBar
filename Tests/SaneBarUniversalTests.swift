@@ -53,7 +53,7 @@ final class FakeCloudStore: CloudKeyValueStoring, @unchecked Sendable {
 struct SaneBarUniversalTests {
 
     private func makeDefaults() -> UserDefaults {
-        let suite = "com.saneapps.sanebar.test.\(UUID().uuidString)"
+        let suite = "com.sanebar.app.test.\(UUID().uuidString)"
         let ud = UserDefaults(suiteName: suite)!
         ud.removePersistentDomain(forName: suite)
         return ud
@@ -280,11 +280,35 @@ struct SaneBarUniversalTests {
         #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).kidsLock.enabled == true)
     }
 
-    @Test("One bundle ID serves every platform and is not the retired menu-bar app's")
+    @Test("The old menu-bar app's open-at-login setting is removed once, and retried if macOS refuses")
+    func legacyLoginItemCleanup() {
+        struct Refused: Error {}
+        let suite = "com.sanebar.app.test.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var calls = 0
+
+        // macOS refuses: nothing is marked done.
+        #expect(LegacyLoginItemCleanup.runOnce(defaults: defaults, isRegistered: { true }, unregister: { calls += 1; throw Refused() }) == false)
+        #expect(defaults.bool(forKey: LegacyLoginItemCleanup.doneKey) == false)
+
+        // Next launch it works, and is then never asked again.
+        #expect(LegacyLoginItemCleanup.runOnce(defaults: defaults, isRegistered: { true }, unregister: { calls += 1 }) == true)
+        #expect(LegacyLoginItemCleanup.runOnce(defaults: defaults, isRegistered: { true }, unregister: { calls += 1 }) == false)
+        #expect(calls == 2)
+
+        // A Mac that never had the old setting: nothing to remove, marked done without a system call.
+        let clean = UserDefaults(suiteName: suite + ".clean")!
+        defer { clean.removePersistentDomain(forName: suite + ".clean") }
+        #expect(LegacyLoginItemCleanup.runOnce(defaults: clean, isRegistered: { false }, unregister: { calls += 1 }) == false)
+        #expect(clean.bool(forKey: LegacyLoginItemCleanup.doneKey) == true)
+        #expect(calls == 2)
+    }
+
+    @Test("One bundle ID serves every platform")
     func bundleIdentifiers() {
-        #expect(SaneBarSharedStorage.appBundleID == "com.saneapps.sanebar")
+        #expect(SaneBarSharedStorage.appBundleID == "com.sanebar.app")
         #expect(SaneBarSharedStorage.extensionBundleID == SaneBarSharedStorage.appBundleID + ".SafariExtension")
-        #expect(SaneBarSharedStorage.appBundleID != "com.sanebar.app")
         #expect(SaneBarSettings.appGroupID == "group." + SaneBarSharedStorage.appBundleID)
     }
 

@@ -19,7 +19,9 @@
 		2D763502E4D095ADAD87E110 /* SaneBarUniversalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9F7B7D87E4974102F98580 /* SaneBarUniversalTests.swift */; };
 		2FB1A0AB398C35231BCAB985 /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
 		32652D5A953F566E3472BDB3 /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
+		370E8EB79ACEFCD90FEC0ACF /* LegacyLoginItemCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */; };
 		37F4EDD85F4FC4DFF497E9A4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0752D3D1CCD73101C00C78C2 /* Assets.xcassets */; };
+		3D6DE5B131B93B7B145C8242 /* LegacyLoginItemCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */; };
 		3E33D7012B82BEBB69D92E4E /* SaneBarSafariBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */; };
 		3F239C2CA8459294B6004862 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 2379A7A7D501E20C3C6A48B1 /* background.js */; };
 		40A1B261154755B54B73901D /* SaneBarSafariExtensioniOS.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5B6F016F5F65C4F455F5156D /* SaneBarSafariExtensioniOS.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -51,12 +53,15 @@
 		C775A78FF0750C1D689146F6 /* SaneBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A5579284326630D666C09 /* SaneBarStore.swift */; };
 		C7D75835BF6A5D53167E67CC /* PINPadSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5A7343D79B4D02FB9F596D /* PINPadSheet.swift */; };
 		CB203B0A7D421F7C5355DEE1 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DFC5A8E3208BB6DF9161BBE /* SafariWebExtensionHandler.swift */; };
+		CB83365EF8E001B3481F3411 /* LegacyLoginItemCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */; };
 		CC5112329CDA6CD18E2069F9 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 8B32B042EA1D3EEE884B1E9C /* manifest.json */; };
 		DB5EFE132858FA15EF5A1AFB /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 4C84DF40BC844330E3BC5B11 /* lib */; };
 		DBCF2DF3294C9154D1F03F56 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = F8969C8C3D83A79792265EF1 /* popup.html */; };
+		E0FDC20F87BDE69EE375F8FF /* LegacyLoginItemCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */; };
 		E4F8D8C593BDD608560A2364 /* SaneBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A5579284326630D666C09 /* SaneBarStore.swift */; };
 		E51631EA976A99B632B5331A /* KidsLockKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = E782406ADBB2BC950834D688 /* KidsLockKeychain.swift */; };
 		E5C5B345CA75F6C673C963C7 /* images in Resources */ = {isa = PBXBuildFile; fileRef = 0B4CC3E84F0167CDF3EA24C3 /* images */; };
+		EDD7A6FB30C8C87418BE671E /* LegacyLoginItemCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */; };
 		EE736CCA2D88DB1B98B8F714 /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
 		EF2D9CA2A2FCEDB4D7955D86 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DFC5A8E3208BB6DF9161BBE /* SafariWebExtensionHandler.swift */; };
 		F0C1B2582331559D6AF226FE /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = F17F5A78A727AFFA1486B6B9 /* popup.css */; };
@@ -118,6 +123,7 @@
 		6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SaneBarSafariBridge.m; sourceTree = "<group>"; };
 		6C5A7343D79B4D02FB9F596D /* PINPadSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINPadSheet.swift; sourceTree = "<group>"; };
 		6DFC5A8E3208BB6DF9161BBE /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyLoginItemCleanup.swift; sourceTree = "<group>"; };
 		8B32B042EA1D3EEE884B1E9C /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		A0B6DA8C70CBF5DCFA26DAAC /* SaneBarTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneBarTheme.swift; sourceTree = "<group>"; };
 		A9CCFA45B8E119ECE0BD0732 /* SaneBariOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SaneBariOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -140,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				E782406ADBB2BC950834D688 /* KidsLockKeychain.swift */,
+				783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */,
 				6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */,
 				C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */,
 				C99A5579284326630D666C09 /* SaneBarStore.swift */,
@@ -437,6 +444,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8EF54A609AA8DCE5A6D75BC8 /* KidsLockKeychain.swift in Sources */,
+				3D6DE5B131B93B7B145C8242 /* LegacyLoginItemCleanup.swift in Sources */,
 				EF2D9CA2A2FCEDB4D7955D86 /* SafariWebExtensionHandler.swift in Sources */,
 				4E5DC4FE88D428F9CBB06CAD /* SaneBarSafariBridge.m in Sources */,
 				87733FAF59AD036AA7AB1C0C /* SaneBarSettings.swift in Sources */,
@@ -449,6 +457,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6E8D8E4C6749B3C76D721F55 /* KidsLockKeychain.swift in Sources */,
+				370E8EB79ACEFCD90FEC0ACF /* LegacyLoginItemCleanup.swift in Sources */,
 				CB203B0A7D421F7C5355DEE1 /* SafariWebExtensionHandler.swift in Sources */,
 				C68697CBDE93A280260482DD /* SaneBarSafariBridge.m in Sources */,
 				A8B2B6F65DA6214298B3AA49 /* SaneBarSettings.swift in Sources */,
@@ -461,6 +470,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E51631EA976A99B632B5331A /* KidsLockKeychain.swift in Sources */,
+				EDD7A6FB30C8C87418BE671E /* LegacyLoginItemCleanup.swift in Sources */,
 				1E3FBD593E85C33C218DB168 /* SaneBarSafariBridge.m in Sources */,
 				32652D5A953F566E3472BDB3 /* SaneBarSettings.swift in Sources */,
 				6EB7446F127E9CC48E6F7635 /* SaneBarStore.swift in Sources */,
@@ -474,6 +484,7 @@
 			files = (
 				68F93430B0E8F63F1F912642 /* ContentView.swift in Sources */,
 				96ED452431E679B49D43A560 /* KidsLockKeychain.swift in Sources */,
+				CB83365EF8E001B3481F3411 /* LegacyLoginItemCleanup.swift in Sources */,
 				040A312CC9618D1A47275F3E /* PINPadSheet.swift in Sources */,
 				3E33D7012B82BEBB69D92E4E /* SaneBarSafariBridge.m in Sources */,
 				2FB1A0AB398C35231BCAB985 /* SaneBarSettings.swift in Sources */,
@@ -489,6 +500,7 @@
 			files = (
 				F893FDEB6842F9916789CCF8 /* ContentView.swift in Sources */,
 				8EA109F9222CA4852881D4EA /* KidsLockKeychain.swift in Sources */,
+				E0FDC20F87BDE69EE375F8FF /* LegacyLoginItemCleanup.swift in Sources */,
 				C7D75835BF6A5D53167E67CC /* PINPadSheet.swift in Sources */,
 				A7D7ED325A3BFF72C80A682B /* SaneBarSafariBridge.m in Sources */,
 				EE736CCA2D88DB1B98B8F714 /* SaneBarSettings.swift in Sources */,
@@ -525,7 +537,7 @@
 				INFOPLIST_FILE = "SafariExtension/Info-iOS.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.SafariExtension;
 				PRODUCT_NAME = SaneBarSafariExtension;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -548,7 +560,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app;
 				PRODUCT_NAME = SaneBar;
 				SANEBAR_ICLOUD_ENABLED = NO;
 				SDKROOT = iphoneos;
@@ -571,7 +583,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app;
 				PRODUCT_NAME = SaneBar;
 				SANEBAR_ICLOUD_ENABLED = YES;
 				SDKROOT = iphoneos;
@@ -613,7 +625,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 300;
+				CURRENT_PROJECT_VERSION = 3000;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_PREVIEWS = NO;
@@ -660,7 +672,7 @@
 				INFOPLIST_FILE = SafariExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.SafariExtension;
 				PRODUCT_NAME = SaneBarSafariExtension;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -701,7 +713,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 300;
+				CURRENT_PROJECT_VERSION = 3000;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -745,7 +757,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app;
 				PRODUCT_NAME = SaneBar;
 				SANEBAR_ICLOUD_ENABLED = NO;
 				SDKROOT = macosx;
@@ -763,7 +775,7 @@
 				INFOPLIST_FILE = "SafariExtension/Info-iOS.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.SafariExtension;
 				PRODUCT_NAME = SaneBarSafariExtension;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -786,7 +798,7 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.Tests;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -806,7 +818,7 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.Tests;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -823,7 +835,7 @@
 				INFOPLIST_FILE = SafariExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.SafariExtension;
 				PRODUCT_NAME = SaneBarSafariExtension;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -846,7 +858,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.saneapps.sanebar;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app;
 				PRODUCT_NAME = SaneBar;
 				SANEBAR_ICLOUD_ENABLED = YES;
 				SDKROOT = macosx;
