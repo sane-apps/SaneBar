@@ -8,8 +8,6 @@
   <url><loc>https://sanebar.com/why-short-form-feeds-are-hard-to-stop-scrolling.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://sanebar.com/how-to-hide-instagram-reels-facebook-reels-x-for-you.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://sanebar.com/safari-feed-blockers-one-time-vs-subscriptions.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://sanebar.com/llms.txt</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://sanebar.com/llms-full.txt</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sanebar.com/privacy.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://sanebar.com/guides.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://sanebar.com/how-to-hide-menu-bar-icons-mac.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
@@ -21,4 +19,9 @@
   <url><loc>https://sanebar.com/how-to-automate-menu-bar-icons-applescript.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://sanebar.com/how-to-customize-menu-bar-appearance-mac.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://sanebar.com/how-to-reorder-menu-bar-icons-mac.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url>
+    <loc>https://sanebar.com/thanks.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>
