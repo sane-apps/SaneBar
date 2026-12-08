@@ -1,0 +1,19 @@
+product: SaneBar
+updated: "2026-12-08"
+positioning:
+  one_liner: "Safari extension for Mac, iPhone and iPad that hides YouTube Shorts, Instagram Reels and endless feeds. One purchase, no subscription, no tracking."
+  status_note: "SaneBar 3.0 (universal Safari extension) is not on the App Store yet. sanebar.com shows Coming soon (f0f6427). The retired menu-bar SaneBar 2.1.91 stays on the legacy-menubar branch and its appcast."
+public_posting_policy:
+  approval_required: true
+  disclosure_required: "Always say 'I built SaneBar' when recommending it in public replies. State the Safari-only limit."
+launch_calendar:
+  timezone: "America/New_York"
+  classification: "pre_launch"
+  current_release_state:
+    status: "not_released"
+    evidence: "ASC API read 2026-12-08: no released version for SaneBar 3.0; go.saneapps.com/buy/sanebar still points to GitHub Sponsors."
+  blockers:
+    - "App Store submission and approval (target submit by 2026-12-17)"
+    - "go.saneapps.com/buy/sanebar repointed to the live App Store listing"
+    - "Release preflight on record"
+  plan: "/Users/stephansmac/SaneApps/outputs/marketing/sanebar-3-launch/PLAN.md"
