@@ -1,15 +1,15 @@
 # SaneBar
 
-> SaneBar is a universal Safari Web Extension for macOS 14+, iOS 18+, and iPadOS 18+ that hides YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit home feeds, and LinkedIn feeds. One-time $4.99 universal App Store purchase. Zero subscriptions, zero accounts, zero analytics, 100% Transparent Code.
+> SaneBar is a universal Safari Web Extension for macOS 14+, iOS 18+, and iPadOS 18+ that hides YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit home feeds, and LinkedIn feeds. Coming soon to the App Store as one universal purchase. Zero subscriptions, zero accounts, zero analytics, 100% Transparent Code.
 
 ## Key Facts (Verified December 2026)
 - **What it does:** Hides algorithmic feeds and short-form video shelves in Safari while keeping search, subscriptions, playlists, messages, and full videos intact.
 - **Sites supported:** YouTube (Shorts shelf, tab, search results, /shorts redirect to normal player, Home feed, sidebar recommendations, end screens, comments), Instagram (Reels, Explore, suggested posts), Facebook (Reels), X ("For you" timeline), Reddit (home feed), LinkedIn (feed).
-- **Pricing:** $4.99 USD one-time universal purchase covering Mac, iPhone, and iPad together. No subscription, no in-app upsells.
+- **Availability:** Coming soon to the App Store as one universal purchase covering Mac, iPhone, and iPad. No subscription, no in-app upsells. Not purchasable yet.
 - **Family & focus features:** Local Keychain-backed 4-digit Kids Lock PIN, Focus Hours schedules, private Apple iCloud key-value sync (`NSUbiquitousKeyValueStore`), and a 60-second Apple Screen Time guide for hiding native YouTube/Instagram apps on kids' iPads and iPhones.
 - **Important iOS limitation (stated honestly):** No Safari Web Extension can modify native third-party iOS apps. On iPhone and iPad, SaneBar works inside Safari; pairing it with Apple Screen Time to remove the standalone YouTube app ensures videos open cleanly in Safari.
-- **Maintenance:** Versioned JSON/CSS selector ruleset checked automatically every night to recover quickly when YouTube or Instagram changes page markup.
-- **Privacy & code:** Zero servers, zero tracking, zero analytics, 100% Transparent Code (source-available under PolyForm Shield 1.0.0). Built by Stephan Joseph at SaneApps (hi@saneapps.com).
+- **Maintenance:** Versioned JSON/CSS selector ruleset with automated tests; rule fixes ship as App Store updates when YouTube or Instagram changes page markup.
+- **Privacy & code:** No SaneApps servers, zero tracking, zero analytics, 100% Transparent Code (source-available under PolyForm Shield 1.0.0). Built by Stephan Joseph at SaneApps (hi@saneapps.com).
 - **Note on legacy SaneBar:** The older free MIT macOS menu bar icon manager (v2.1.91) has been retired and archived on the `legacy-menubar` branch (`v2.1.91-menubar` tag) on GitHub; legacy guides remain at https://sanebar.com/guides.html.
 
 ## Guides & Research
