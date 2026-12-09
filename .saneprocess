@@ -38,7 +38,10 @@ appstore:
   encryption_exempt: true
   privacy_manifest: true
   app_id: "6759464256"
-  platforms: [macos, ios]
+  # Mac goes to App Review first. iPhone and iPad follow in their own submission once their
+  # store screenshots exist; then set this back to [macos, ios] and restore the ios/ipad
+  # screenshot lines below (kept as comments).
+  platforms: [macos]
   scheme: SaneBar
   ios_scheme: SaneBariOS
   # SaneBar 3 is paid up front. There is no in-app purchase in the app.
@@ -154,12 +157,12 @@ appstore:
     families: {}
   screenshots:
     macos: outputs/appstore-screenshots/mac/*.png
-    ios: outputs/appstore-screenshots/iphone/*.png
-    ios_receipt: outputs/storefront/iphone-receipt.json
-    ipad: outputs/appstore-screenshots/ipad/*.png
-    ipad_receipt: outputs/storefront/ipad-receipt.json
-    ipad_gate_receipt: outputs/storefront/ipad-release-receipt.json
-    ipad_visual_verdict: outputs/storefront/ipad-visual-verdict.json
+    # ios: outputs/appstore-screenshots/iphone/*.png
+    # ios_receipt: outputs/storefront/iphone-receipt.json
+    # ipad: outputs/appstore-screenshots/ipad/*.png
+    # ipad_receipt: outputs/storefront/ipad-receipt.json
+    # ipad_gate_receipt: outputs/storefront/ipad-release-receipt.json
+    # ipad_visual_verdict: outputs/storefront/ipad-visual-verdict.json
 
 website: true
 website_domain: sanebar.com
