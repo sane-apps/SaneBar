@@ -2203,6 +2203,7 @@
         if (!s.sidebar) previewStage.classList.add("sidebar-hidden");
         if (!s.toggles.some(function (t) { return t.target === "redirect"; })) redirectChip.hidden = true;
         previewStage.classList.toggle("no-sidebar", !s.sidebar);
+        pinOverlay.classList.toggle("is-visible", kidsLocked);
 
         var total = s.toggles.length;
         var allHidden = hiddenCount === total;
