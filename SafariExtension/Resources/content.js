@@ -42,7 +42,7 @@
     if (!currentSiteId) return;
     if (maybeRedirect()) return;
 
-    const css = Engine.buildActiveCss(currentSiteId, currentSettings, currentRuleset, new Date());
+    const css = Engine.buildActiveCss(currentSiteId, currentSettings, currentRuleset, new Date(), location.pathname);
     const style = ensureStyleElement();
     if (style.textContent !== css) {
       style.textContent = css;

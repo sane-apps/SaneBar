@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "rulesetVersion": "2026.12.08.1",
-  "updatedAt": "2026-12-08T15:50:00Z",
+  "rulesetVersion": "2026.12.08.2",
+  "updatedAt": "2026-12-08T21:05:00Z",
   "sites": {
     "youtube": {
       "label": "YouTube",
@@ -94,7 +94,16 @@
             "a[href^='/reel/']",
             "main article:has(a[href^='/reel/'])",
             "div[role='tablist'] a[href$='/reels/']"
-          ]
+          ],
+          "pageHide": {
+            "pathPrefixes": ["/reels", "/reel"],
+            "selectors": [
+              "main",
+              "div[role='main']",
+              "video"
+            ],
+            "pauseVideos": true
+          }
         },
         "hideExplore": {
           "label": "Hide Explore",
@@ -102,7 +111,14 @@
           "selectors": [
             "a[href='/explore/']",
             "a[href^='/explore/']"
-          ]
+          ],
+          "pageHide": {
+            "pathPrefixes": ["/explore"],
+            "selectors": [
+              "main",
+              "div[role='main']"
+            ]
+          }
         },
         "hideSuggested": {
           "label": "Hide suggested posts",
@@ -128,6 +144,15 @@
             "div[aria-label='Reels']",
             "div[data-pagelet*='Reels']"
           ],
+          "pageHide": {
+            "pathPrefixes": ["/reel", "/reels"],
+            "selectors": [
+              "div[role='main']",
+              "main",
+              "video"
+            ],
+            "pauseVideos": true
+          },
           "textMarkers": ["Reels and short videos"]
         }
       }
@@ -155,7 +180,22 @@
           "label": "Hide Reddit home feed",
           "default": false,
           "selectors": [
-            "shreddit-feed",
+            "shreddit-app[pagetype='home'] shreddit-feed",
+            "shreddit-app[pagetype='popular'] shreddit-feed",
+            "shreddit-app[pagetype='all'] shreddit-feed",
+            "shreddit-app[routename='frontpage'] shreddit-feed",
+            "shreddit-app[routename='home'] shreddit-feed",
+            "shreddit-app[routename='popular'] shreddit-feed",
+            "shreddit-app[pagetype='home'] shreddit-ad-post",
+            "shreddit-app[pagetype='popular'] shreddit-ad-post",
+            "shreddit-app[pagetype='all'] shreddit-ad-post",
+            "shreddit-app[routename='frontpage'] shreddit-ad-post",
+            "shreddit-app[pagetype='home'] main#main-content shreddit-post",
+            "shreddit-app[pagetype='popular'] main#main-content shreddit-post",
+            "shreddit-app[pagetype='home'] shreddit-async-loader[bundlename*='feed']",
+            "shreddit-feed[reload-url*='home-feed']",
+            "shreddit-feed[reload-url*='popular-feed']",
+            "shreddit-feed[reload-url*='all-feed']",
             "faceplate-batch[src*='home-feed']",
             "body.listing-page:not(.comments-page) #siteTable"
           ]

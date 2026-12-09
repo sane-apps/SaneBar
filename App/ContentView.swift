@@ -92,14 +92,17 @@ struct ContentView: View {
             }
         }
         .sheet(item: $activePINMode) { mode in
-            PINPadSheet(mode: mode) { pin in
+            PINPadSheet(
+                mode: mode,
+                remainingPauseSeconds: { store.remainingPINPauseSeconds(at: $0) }
+            ) { pin in
                 switch mode {
                 case .createNew:
-                    return store.enableKidsLock(withNewPIN: pin)
+                    return store.enableKidsLock(withNewPIN: pin) ? .verified : .invalidOrNotConfigured
                 case .unlock:
-                    return store.unlockKidsLock(withPIN: pin)
+                    return store.attemptUnlockKidsLock(withPIN: pin)
                 case .removePIN:
-                    return store.removeKidsLockPIN(verifyingCurrentPIN: pin)
+                    return store.attemptRemoveKidsLockPIN(verifyingCurrentPIN: pin)
                 }
             }
         }
@@ -321,7 +324,7 @@ struct ContentView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
                 if store.settings.focusSchedule.mode != .always {
-                    HStack(spacing: 16) {
+                    VStack(spacing: 8) {
                         hourStepper(
                             label: "Start",
                             hour: binding(\.focusSchedule.startHour)
@@ -583,7 +586,7 @@ struct ContentView: View {
                     Text("SaneBar 3.0.0 · Ruleset \(SaneBarSettings.rulesetVersion)")
                         .font(.system(size: 14.5, weight: .bold))
                         .foregroundStyle(SaneBarPalette.navy)
-                    Text("One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, zero servers, zero analytics, 100% Transparent Code.")
+                    Text("One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code.")
                         .font(.system(size: 13.5))
                         .foregroundStyle(SaneBarPalette.inkMuted)
                     HStack(spacing: 16) {
@@ -689,18 +692,20 @@ struct ContentView: View {
 
     private func hourStepper(label: String, hour: Binding<Int>) -> some View {
         HStack(spacing: 8) {
-            Text(label)
-                .font(.system(size: 13.5, weight: .semibold))
-                .foregroundStyle(SaneBarPalette.inkMuted)
-            Spacer()
-            Stepper(
-                FocusSchedule.formatTime(hour.wrappedValue, 0),
-                value: hour,
-                in: 0...23
-            )
-            .font(.system(size: 13.5, weight: .bold))
-            .foregroundStyle(SaneBarPalette.navy)
-            .disabled(store.isKidsLocked)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(SaneBarPalette.inkMuted)
+                Text(FocusSchedule.formatTime(hour.wrappedValue, 0))
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(SaneBarPalette.navy)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+            }
+            Spacer(minLength: 4)
+            Stepper("", value: hour, in: 0...23)
+                .labelsHidden()
+                .disabled(store.isKidsLocked)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)

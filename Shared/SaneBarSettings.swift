@@ -268,6 +268,16 @@ public struct SaneBarSettings: Codable, Equatable, Sendable {
         self.updatedAt = updatedAt
     }
 
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.schemaVersion = try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? Self.currentSchemaVersion
+        self.globalEnabled = try c.decodeIfPresent(Bool.self, forKey: .globalEnabled) ?? true
+        self.kidsLock = try c.decodeIfPresent(KidsLockSettings.self, forKey: .kidsLock) ?? .init()
+        self.focusSchedule = try c.decodeIfPresent(FocusSchedule.self, forKey: .focusSchedule) ?? .init()
+        self.sites = try c.decodeIfPresent(SiteSettingsCollection.self, forKey: .sites) ?? .init()
+        self.updatedAt = try c.decodeIfPresent(TimeInterval.self, forKey: .updatedAt) ?? 0
+    }
+
     public static var `default`: SaneBarSettings {
         SaneBarSettings(updatedAt: 0)
     }

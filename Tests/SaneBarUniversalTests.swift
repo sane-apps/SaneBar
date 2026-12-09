@@ -49,6 +49,25 @@ final class FakeCloudStore: CloudKeyValueStoring, @unchecked Sendable {
     }
 }
 
+final class TestClock: @unchecked Sendable {
+    private let lock = NSLock()
+    private var current: Date
+
+    init(_ start: Date = Date(timeIntervalSince1970: 1_700_000_000)) {
+        self.current = start
+    }
+
+    var now: Date {
+        lock.lock(); defer { lock.unlock() }
+        return current
+    }
+
+    func advance(by seconds: TimeInterval) {
+        lock.lock(); defer { lock.unlock() }
+        current = current.addingTimeInterval(seconds)
+    }
+}
+
 @Suite("SaneBar 3.0 Universal Core Tests")
 struct SaneBarUniversalTests {
 
@@ -188,6 +207,95 @@ struct SaneBarUniversalTests {
         #expect(manager.clearPIN() == true)
         #expect(manager.hasPIN == false)
         #expect(manager.verifyPIN("4829") == false)
+    }
+
+    @Test("KidsLockPINManager pauses progressively after 5 wrong PINs, persists across relaunch, and resets on success")
+    func kidsLockPauseAfterWrongPINs() {
+        let kc = InMemoryKeychain()
+        let clock = TestClock()
+        let manager = KidsLockPINManager(keychain: kc, now: { clock.now })
+        #expect(manager.setPIN("4829") == true)
+
+        // First 4 wrong attempts do not pause yet
+        for attempt in 1...4 {
+            #expect(manager.verifyPINWithThrottle("0000") == .incorrect(failedAttempts: attempt, pauseSeconds: nil))
+            #expect(manager.remainingPauseSeconds() == 0)
+        }
+
+        // 5th wrong attempt triggers a 30-second pause
+        #expect(manager.verifyPINWithThrottle("0000") == .incorrect(failedAttempts: 5, pauseSeconds: 30))
+        #expect(manager.remainingPauseSeconds() == 30)
+
+        // During the pause, even the correct PIN is rejected fail-closed and wrong tries do not escalate count
+        clock.advance(by: 10)
+        #expect(manager.verifyPINWithThrottle("4829") == .paused(remainingSeconds: 20))
+        #expect(manager.verifyPIN("4829") == false)
+        #expect(manager.verifyPINWithThrottle("1111") == .paused(remainingSeconds: 20))
+        #expect(manager.failedAttemptCount == 5)
+
+        // A fresh manager instance (simulating app relaunch) still enforces the remaining pause
+        let relaunched = KidsLockPINManager(keychain: kc, now: { clock.now })
+        #expect(relaunched.remainingPauseSeconds() == 20)
+        #expect(relaunched.verifyPIN("4829") == false)
+
+        // After the 30s pause ends, further wrong tries escalate: 60s -> 300s -> 900s (capped)
+        clock.advance(by: 20)
+        #expect(manager.remainingPauseSeconds() == 0)
+        #expect(manager.verifyPINWithThrottle("0000") == .incorrect(failedAttempts: 6, pauseSeconds: 60))
+
+        clock.advance(by: 60)
+        #expect(manager.verifyPINWithThrottle("0000") == .incorrect(failedAttempts: 7, pauseSeconds: 300))
+
+        clock.advance(by: 300)
+        #expect(manager.verifyPINWithThrottle("0000") == .incorrect(failedAttempts: 8, pauseSeconds: 900))
+
+        clock.advance(by: 900)
+        #expect(manager.verifyPINWithThrottle("0000") == .incorrect(failedAttempts: 9, pauseSeconds: 900))
+
+        // Once the pause expires, the right PIN succeeds and resets failed attempts cleanly
+        clock.advance(by: 900)
+        #expect(manager.verifyPINWithThrottle("4829") == .verified)
+        #expect(manager.failedAttemptCount == 0)
+        #expect(manager.remainingPauseSeconds() == 0)
+        #expect(manager.verifyPINWithThrottle("0000") == .incorrect(failedAttempts: 1, pauseSeconds: nil))
+    }
+
+    @Test("SaneBarStore enforces Kids Lock pause on unlock and PIN removal, and formats countdowns")
+    @MainActor
+    func storeKidsLockPauseEnforcement() {
+        let defaults = makeDefaults()
+        let kc = InMemoryKeychain()
+        let clock = TestClock()
+        let pinManager = KidsLockPINManager(keychain: kc, now: { clock.now })
+        let store = SaneBarStore(defaults: defaults, useICloud: false, pinManager: pinManager)
+
+        #expect(store.enableKidsLock(withNewPIN: "7391") == true)
+        #expect(store.pinLockoutUntil == nil)
+
+        for attempt in 1...4 {
+            #expect(store.attemptUnlockKidsLock(withPIN: "1111") == .incorrect(failedAttempts: attempt, pauseSeconds: nil))
+        }
+        #expect(store.attemptUnlockKidsLock(withPIN: "1111") == .incorrect(failedAttempts: 5, pauseSeconds: 30))
+        #expect(store.pinLockoutUntil != nil)
+        #expect(store.remainingPINPauseSeconds(at: clock.now) == 30)
+
+        // Both unlock and PIN removal are rejected while paused
+        #expect(store.unlockKidsLock(withPIN: "7391") == false)
+        #expect(store.removeKidsLockPIN(verifyingCurrentPIN: "7391") == false)
+        #expect(store.isKidsLocked == true)
+
+        // After 30s, the right PIN unlocks and clears lockout state
+        clock.advance(by: 30)
+        #expect(store.attemptUnlockKidsLock(withPIN: "7391") == .verified)
+        #expect(store.isKidsLocked == false)
+        #expect(store.pinLockoutUntil == nil)
+
+        #expect(KidsLockPINManager.formatPauseDuration(1) == "1s")
+        #expect(KidsLockPINManager.formatPauseDuration(29.2) == "30s")
+        #expect(KidsLockPINManager.formatPauseDuration(60) == "1 minute")
+        #expect(KidsLockPINManager.formatPauseDuration(125) == "2m 5s")
+        #expect(KidsLockPINManager.formatPauseDuration(300) == "5 minutes")
+        #expect(KidsLockPINManager.formatPauseDuration(900) == "15 minutes")
     }
 
     @Test("SaneBarStore enforces fail-closed Kids Lock, unlock, re-lock, and PIN removal")
@@ -405,5 +513,25 @@ struct SaneBarUniversalTests {
         defaults.set(Data("{{{corrupt json".utf8), forKey: SaneBarSettings.storageKey)
         let loaded = SaneBarSharedStorage.load(from: defaults, iCloud: nil)
         #expect(loaded == SaneBarSettings.default)
+    }
+
+    @Test("Native bridge accepts popup setSettings payload even when updatedAt is omitted by JS")
+    func nativeBridgeAcceptsPopupPayloadWithoutUpdatedAt() {
+        let defaults = makeDefaults()
+        var jsShaped = SaneBarSettings.default.encodedDictionary()
+        jsShaped.removeValue(forKey: "updatedAt")
+        if var sites = jsShaped["sites"] as? [String: Any],
+           var reddit = sites["reddit"] as? [String: Any] {
+            reddit["hideHomeFeed"] = true
+            sites["reddit"] = reddit
+            jsShaped["sites"] = sites
+        }
+        let reply = SaneBarSharedStorage.handleNativeMessage(
+            ["type": "setSettings", "settings": jsShaped],
+            defaults: defaults,
+            iCloud: nil
+        )
+        #expect(reply["ok"] as? Bool == true)
+        #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).sites.reddit.hideHomeFeed == true)
     }
 }

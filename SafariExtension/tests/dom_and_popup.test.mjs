@@ -168,21 +168,36 @@ try {
     },
   });
 
-  // 5. Reddit DOM
+  // 5. Reddit DOM (home feed hidden, direct subreddit link stays visible)
   const redditSettings = Engine.normalizeSettings({
     sites: { reddit: { enabled: true, hideHomeFeed: true } },
   });
   await runSiteFixture(browser, {
-    name: "Reddit",
+    name: "Reddit Home",
     siteId: "reddit",
     settings: redditSettings,
     html: `<!doctype html><html><body>
       <div id="reddit-search" style="height:48px">Search Reddit</div>
-      <shreddit-feed id="shreddit-home" style="display:block;height:400px">Infinite feed</shreddit-feed>
+      <shreddit-app routename="frontpage" pagetype="popular">
+        <shreddit-feed id="shreddit-home" reload-url="/svc/shreddit/feeds/popular-feed?sort=BEST" style="display:block;height:400px">Infinite feed</shreddit-feed>
+      </shreddit-app>
     </body></html>`,
     checks: {
       searchVisible: { selector: "#reddit-search", expectHidden: false },
       homeFeedHidden: { selector: "#shreddit-home", expectHidden: true },
+    },
+  });
+  await runSiteFixture(browser, {
+    name: "Reddit Subreddit",
+    siteId: "reddit",
+    settings: redditSettings,
+    html: `<!doctype html><html><body>
+      <shreddit-app routename="subreddit" pagetype="community">
+        <shreddit-feed id="shreddit-sub" reload-url="/svc/shreddit/community-more-posts/hot/?name=mac" style="display:block;height:400px">Subreddit posts</shreddit-feed>
+      </shreddit-app>
+    </body></html>`,
+    checks: {
+      subredditFeedVisible: { selector: "#shreddit-sub", expectHidden: false },
     },
   });
 
@@ -298,6 +313,12 @@ try {
     const wErrors = [];
     wPage.on("pageerror", (e) => wErrors.push(e.message));
     await wPage.goto(`http://127.0.0.1:${docsPort}/index.html`, { waitUntil: "networkidle" });
+    // Scroll the whole page so loading="lazy" images below the fold actually load before the broken-image check.
+    await wPage.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
+      window.scrollTo(0, 0);
+    });
+    await wPage.waitForLoadState("networkidle");
     await wPage.waitForTimeout(300);
     const metrics = await wPage.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,

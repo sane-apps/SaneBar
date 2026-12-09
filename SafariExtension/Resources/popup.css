@@ -14,7 +14,8 @@
 
 body {
   margin: 0;
-  width: 316px;
+  min-width: 316px;
+  width: 100%;
   background: var(--bg);
   color: var(--navy);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
@@ -88,8 +89,8 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 10px 14px;
-  margin: 12px 14px;
+  padding: 8px 14px;
+  margin: 9px 14px;
 }
 
 .sb-schedule {
@@ -108,7 +109,7 @@ h1 {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 7px 0;
+  padding: 5.5px 0;
 }
 
 .sb-row + .sb-row {

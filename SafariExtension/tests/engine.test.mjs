@@ -168,3 +168,55 @@ test("applyDynamicDomRules hides X 'For you' tab and Instagram suggested posts a
   assert.equal(r2.hidden, 0);
   assert.equal(forYou.style.display, "");
 });
+
+test("pageHide rules hide Instagram Reels/Explore and Facebook Reels pages without affecting normal profiles or posts", () => {
+  const defaults = Engine.normalizeSettings(null);
+
+  // Instagram /reels/ and /reel/<id>/ hide main + video
+  const igReelsCss = Engine.buildActiveCss("instagram", defaults, ruleset, new Date(), "/reels/abc123/");
+  assert.ok(igReelsCss.includes("main,\n"), "Instagram /reels/ should hide main player");
+  assert.ok(igReelsCss.includes("video"), "Instagram /reels/ should hide video elements");
+
+  const igSingleReelCss = Engine.buildActiveCss("instagram", defaults, ruleset, new Date(), "/reel/xyz789/");
+  assert.ok(igSingleReelCss.includes("video"), "Instagram /reel/<id>/ should hide video elements");
+
+  // Instagram normal profile or photo post MUST NOT hide main or video
+  const igProfileCss = Engine.buildActiveCss("instagram", defaults, ruleset, new Date(), "/nasa/");
+  assert.ok(!igProfileCss.includes("\nmain,\n") && !igProfileCss.startsWith("main,"), "Instagram profile must stay visible");
+  assert.ok(!igProfileCss.includes("\nvideo"), "Instagram profile video must stay visible");
+
+  // Instagram /explore/ hides main when hideExplore=true, untouched when hideExplore=false
+  const igExploreCss = Engine.buildActiveCss("instagram", defaults, ruleset, new Date(), "/explore/");
+  assert.ok(igExploreCss.includes("main,\n"), "Instagram /explore/ should hide main grid");
+  const igExploreOff = Engine.normalizeSettings({ sites: { instagram: { hideExplore: false } } });
+  assert.ok(!Engine.buildActiveCss("instagram", igExploreOff, ruleset, new Date(), "/explore/").includes("main,\n"));
+
+  // Facebook /reel/ hides div[role='main'] + video, while /groups/ stays untouched
+  const fbReelCss = Engine.buildActiveCss("facebook", defaults, ruleset, new Date(), "/reel/123456/");
+  assert.ok(fbReelCss.includes("div[role='main']"), "Facebook /reel/ should hide main container");
+  assert.ok(fbReelCss.includes("video"), "Facebook /reel/ should hide video");
+  const fbGroupCss = Engine.buildActiveCss("facebook", defaults, ruleset, new Date(), "/groups/mac/");
+  assert.ok(!fbGroupCss.includes("div[role='main']"), "Facebook groups must stay visible");
+
+  // applyDynamicDomRules pauses & mutes Reels videos on /reels/
+  let paused = false;
+  const fakeVideo = { muted: false, pause() { paused = true; } };
+  const fakeIgDoc = {
+    location: { pathname: "/reels/abc123/" },
+    querySelectorAll(sel) {
+      if (sel === "video") return [fakeVideo];
+      return [];
+    }
+  };
+  Engine.applyDynamicDomRules(fakeIgDoc, "instagram", defaults, ruleset);
+  assert.equal(paused, true, "Reels video must be paused when hidden");
+  assert.equal(fakeVideo.muted, true, "Reels video must be muted when hidden");
+});
+
+test("Reddit hideHomeFeed covers shreddit-ad-post on home/popular/all without matching subreddit pages", () => {
+  const redditOn = Engine.normalizeSettings({ sites: { reddit: { hideHomeFeed: true } } });
+  const css = Engine.buildActiveCss("reddit", redditOn, ruleset, new Date(), "/");
+  assert.ok(css.includes("shreddit-app[pagetype='home'] shreddit-feed"));
+  assert.ok(css.includes("shreddit-app[pagetype='home'] shreddit-ad-post"));
+  assert.ok(!css.includes("pagetype='community'"));
+});

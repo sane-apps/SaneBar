@@ -32,12 +32,23 @@ enum PINPadMode: Identifiable {
 
 struct PINPadSheet: View {
     let mode: PINPadMode
-    let onComplete: (String) -> Bool
+    let remainingPauseSeconds: (Date) -> TimeInterval
+    let onComplete: (String) -> PINVerificationResult
 
     @Environment(\.dismiss) private var dismiss
     @State private var entry: String = ""
     @State private var firstEntry: String?
     @State private var errorMessage: String?
+
+    init(
+        mode: PINPadMode,
+        remainingPauseSeconds: @escaping (Date) -> TimeInterval = { _ in 0 },
+        onComplete: @escaping (String) -> PINVerificationResult
+    ) {
+        self.mode = mode
+        self.remainingPauseSeconds = remainingPauseSeconds
+        self.onComplete = onComplete
+    }
 
     private let rows: [[String]] = [
         ["1", "2", "3"],
@@ -47,76 +58,89 @@ struct PINPadSheet: View {
     ]
 
     var body: some View {
-        ZStack {
-            SaneBarPalette.navyGradient.ignoresSafeArea()
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let currentDate = max(context.date, Date())
+            let pauseRemaining = mode == .createNew ? 0 : remainingPauseSeconds(currentDate)
+            let isPaused = pauseRemaining > 0
 
-            VStack(spacing: 22) {
-                HStack {
-                    Spacer()
-                    Button("Cancel") { dismiss() }
-                        .foregroundStyle(SaneBarPalette.teal)
-                        .font(.system(size: 15, weight: .semibold))
-                        .buttonStyle(.plain)
-                }
+            ZStack {
+                SaneBarPalette.navyGradient.ignoresSafeArea()
 
-                VStack(spacing: 8) {
-                    Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 36))
-                        .foregroundStyle(SaneBarPalette.teal)
-
-                    Text(firstEntry == nil ? mode.title : "Confirm Your 4-Digit PIN")
-                        .font(.system(size: 21, weight: .bold, design: .rounded))
-                        .foregroundStyle(Color.white)
-                        .multilineTextAlignment(.center)
-
-                    Text(firstEntry == nil ? mode.subtitle : "Enter the same 4 digits one more time.")
-                        .font(.system(size: 14))
-                        .foregroundStyle(Color.white)
-                        .multilineTextAlignment(.center)
-                }
-
-                HStack(spacing: 18) {
-                    ForEach(0..<4, id: \.self) { index in
-                        Circle()
-                            .fill(index < entry.count ? SaneBarPalette.teal : Color.white.opacity(0.18))
-                            .frame(width: 16, height: 16)
-                            .overlay(
-                                Circle()
-                                    .stroke(SaneBarPalette.teal.opacity(0.6), lineWidth: 1.5)
-                            )
-                            .scaleEffect(index < entry.count ? 1.12 : 1.0)
-                            .animation(.spring(response: 0.2, dampingFraction: 0.7), value: entry.count)
+                VStack(spacing: 22) {
+                    HStack {
+                        Spacer()
+                        Button("Cancel") { dismiss() }
+                            .foregroundStyle(SaneBarPalette.teal)
+                            .font(.system(size: 15, weight: .semibold))
+                            .buttonStyle(.plain)
                     }
-                }
-                .padding(.vertical, 6)
 
-                if let errorMessage {
-                    Text(errorMessage)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(SaneBarPalette.teal)
-                        .transition(.opacity)
-                } else {
-                    Text(" ").font(.system(size: 13))
-                }
+                    VStack(spacing: 8) {
+                        Image(systemName: "lock.shield.fill")
+                            .font(.system(size: 36))
+                            .foregroundStyle(SaneBarPalette.teal)
 
-                VStack(spacing: 12) {
-                    ForEach(rows, id: \.self) { row in
-                        HStack(spacing: 18) {
-                            ForEach(row, id: \.self) { key in
-                                keyButton(key)
+                        Text(firstEntry == nil ? mode.title : "Confirm Your 4-Digit PIN")
+                            .font(.system(size: 21, weight: .bold, design: .rounded))
+                            .foregroundStyle(Color.white)
+                            .multilineTextAlignment(.center)
+
+                        Text(firstEntry == nil ? mode.subtitle : "Enter the same 4 digits one more time.")
+                            .font(.system(size: 14))
+                            .foregroundStyle(Color.white)
+                            .multilineTextAlignment(.center)
+                    }
+
+                    HStack(spacing: 18) {
+                        ForEach(0..<4, id: \.self) { index in
+                            Circle()
+                                .fill(index < entry.count ? SaneBarPalette.teal : Color.white.opacity(0.18))
+                                .frame(width: 16, height: 16)
+                                .overlay(
+                                    Circle()
+                                        .stroke(SaneBarPalette.teal.opacity(0.6), lineWidth: 1.5)
+                                )
+                                .scaleEffect(index < entry.count ? 1.12 : 1.0)
+                                .animation(.spring(response: 0.2, dampingFraction: 0.7), value: entry.count)
+                        }
+                    }
+                    .padding(.vertical, 6)
+
+                    if isPaused {
+                        Text("Too many wrong PINs. Try again in \(KidsLockPINManager.formatPauseDuration(pauseRemaining)).")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(SaneBarPalette.teal)
+                            .multilineTextAlignment(.center)
+                            .transition(.opacity)
+                    } else if let errorMessage {
+                        Text(errorMessage)
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(SaneBarPalette.teal)
+                            .multilineTextAlignment(.center)
+                            .transition(.opacity)
+                    } else {
+                        Text(" ").font(.system(size: 13))
+                    }
+
+                    VStack(spacing: 12) {
+                        ForEach(rows, id: \.self) { row in
+                            HStack(spacing: 18) {
+                                ForEach(row, id: \.self) { key in
+                                    keyButton(key, disabled: isPaused)
+                                }
                             }
                         }
                     }
+                    Spacer(minLength: 8)
                 }
-                Spacer(minLength: 8)
+                .padding(24)
             }
-            .padding(24)
         }
         .frame(minWidth: 340, minHeight: 470)
     }
 
     @ViewBuilder
-    private func keyButton(_ key: String) -> some View {
+    private func keyButton(_ key: String, disabled: Bool) -> some View {
         if key.isEmpty {
             Color.clear.frame(width: 68, height: 68)
         } else {
@@ -142,10 +166,15 @@ struct PINPadSheet: View {
                 .frame(width: 68, height: 68)
             }
             .buttonStyle(.plain)
+            .disabled(disabled)
+            .opacity(disabled ? 0.35 : 1.0)
         }
     }
 
     private func handleTap(_ key: String) {
+        if mode != .createNew, remainingPauseSeconds(Date()) > 0 {
+            return
+        }
         errorMessage = nil
         if key == "⌫" {
             if !entry.isEmpty { entry.removeLast() }
@@ -159,7 +188,7 @@ struct PINPadSheet: View {
         case .createNew:
             if let first = firstEntry {
                 if first == entry {
-                    if onComplete(entry) {
+                    if onComplete(entry) == .verified {
                         dismiss()
                     } else {
                         errorMessage = "Could not save PIN in Keychain. Try again."
@@ -177,9 +206,22 @@ struct PINPadSheet: View {
             }
 
         case .unlock, .removePIN:
-            if onComplete(entry) {
+            switch onComplete(entry) {
+            case .verified:
                 dismiss()
-            } else {
+            case .paused:
+                errorMessage = nil
+                entry = ""
+            case .incorrect(let failedAttempts, let pauseSeconds):
+                if pauseSeconds != nil {
+                    errorMessage = nil
+                } else {
+                    let remainingTries = max(1, KidsLockPINManager.maxAttemptsBeforePause - failedAttempts)
+                    let noun = remainingTries == 1 ? "try" : "tries"
+                    errorMessage = "Incorrect PIN. \(remainingTries) \(noun) left before a pause."
+                }
+                entry = ""
+            case .invalidOrNotConfigured:
                 errorMessage = "Incorrect PIN. Try again."
                 entry = ""
             }

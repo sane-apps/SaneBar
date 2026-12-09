@@ -58,3 +58,16 @@ test("iCloud sync is on only in Release, and only the app carries the iCloud ent
   assert.ok(read("SaneBar/SaneBarMac.entitlements").includes("com.apple.security.app-sandbox"));
   assert.ok(read("SafariExtension/SaneBarSafariExtensionMac.entitlements").includes("com.apple.security.app-sandbox"));
 });
+
+test("Public AGENTS.md and CLAUDE.md contain no private machine blocks and match SaneBar 3.0 licensing", () => {
+  for (const doc of ["AGENTS.md", "CLAUDE.md"]) {
+    const text = read(doc);
+    assert.ok(!text.includes("mac-only-mini"), `${doc} must not contain private fleet machine rules`);
+    assert.ok(!text.includes("sane-local"), `${doc} must not contain private host names`);
+    assert.ok(!text.includes("Beelink"), `${doc} must not contain private machine details`);
+    assert.ok(!text.includes("/Users/"), `${doc} must not contain local machine paths`);
+  }
+  const agents = read("AGENTS.md");
+  assert.ok(!agents.includes("SaneBar is sunset"), "AGENTS.md must not say SaneBar 3.0 is sunset");
+  assert.ok(agents.includes("PolyForm Shield License 1.0.0"), "AGENTS.md must match LICENSE (PolyForm Shield 1.0.0)");
+});

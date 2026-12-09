@@ -67,13 +67,20 @@ ext.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         // Popup can never toggle Kids Lock itself; only the native app with PIN can.
         next.kidsLock.enabled = current.kidsLock.enabled;
         const nativeReply = await pushToNativeApp(next);
-        if (nativeReply && nativeReply.ok === false && nativeReply.locked) {
+        if (nativeReply && nativeReply.ok === false) {
           const authoritative = Engine.normalizeSettings(nativeReply.settings || current);
           await ext.storage.local.set({ [STORAGE_KEY]: authoritative });
-          sendResponse({ ok: false, locked: true, error: nativeReply.error || "Kids Lock is active.", settings: authoritative });
+          sendResponse({
+            ok: false,
+            locked: Boolean(nativeReply.locked),
+            error: nativeReply.error || (nativeReply.locked ? "Kids Lock is active." : "Could not save settings."),
+            settings: authoritative
+          });
           return;
         }
-        const persisted = nativeReply && nativeReply.settings ? Engine.normalizeSettings(nativeReply.settings) : next;
+        const persisted = nativeReply && nativeReply.ok === true && nativeReply.settings
+          ? Engine.normalizeSettings(nativeReply.settings)
+          : next;
         await ext.storage.local.set({ [STORAGE_KEY]: persisted });
         sendResponse({ ok: true, settings: persisted });
       })

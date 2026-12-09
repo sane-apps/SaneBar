@@ -50,7 +50,8 @@
         enabled: true,
         hideHomeFeed: false
       }
-    }
+    },
+    updatedAt: 0
   });
 
   function clone(obj) {
@@ -96,6 +97,9 @@
         }
       }
     }
+    if (typeof raw.updatedAt === "number" && Number.isFinite(raw.updatedAt)) {
+      out.updatedAt = raw.updatedAt;
+    }
     return out;
   }
 
@@ -138,7 +142,18 @@
     return null;
   }
 
-  function buildActiveCss(siteId, rawSettings, ruleset, nowDate) {
+  function pathMatchesPrefixes(pathname, prefixes) {
+    if (!pathname || !Array.isArray(prefixes) || prefixes.length === 0) return false;
+    const lower = String(pathname).toLowerCase();
+    return prefixes.some((prefix) => {
+      if (typeof prefix !== "string" || !prefix) return false;
+      const p = prefix.toLowerCase();
+      const normalized = p.endsWith("/") && p.length > 1 ? p.slice(0, -1) : p;
+      return lower === normalized || lower.startsWith(normalized + "/") || lower.startsWith(normalized + "?");
+    });
+  }
+
+  function buildActiveCss(siteId, rawSettings, ruleset, nowDate, pathname) {
     const settings = normalizeSettings(rawSettings);
     if (!settings.globalEnabled) return "";
     if (!isFocusScheduleActive(settings.focusSchedule, nowDate)) return "";
@@ -150,8 +165,20 @@
     const siteDef = ruleset.sites[siteId];
     const selectors = [];
     for (const [ruleKey, ruleDef] of Object.entries(siteDef.rules || {})) {
-      if (siteSettings[ruleKey] && Array.isArray(ruleDef.selectors)) {
+      if (!siteSettings[ruleKey]) continue;
+      if (Array.isArray(ruleDef.selectors)) {
         for (const sel of ruleDef.selectors) {
+          if (typeof sel === "string" && sel.trim().length > 0) {
+            selectors.push(sel.trim());
+          }
+        }
+      }
+      if (
+        ruleDef.pageHide &&
+        pathMatchesPrefixes(pathname, ruleDef.pageHide.pathPrefixes) &&
+        Array.isArray(ruleDef.pageHide.selectors)
+      ) {
+        for (const sel of ruleDef.pageHide.selectors) {
           if (typeof sel === "string" && sel.trim().length > 0) {
             selectors.push(sel.trim());
           }
@@ -271,6 +298,30 @@
       }
     }
 
+    // Pause & mute hidden Reels video players so audio does not keep playing invisibly
+    const pathname = (doc.location && doc.location.pathname) || "";
+    if (pathname) {
+      for (const [ruleKey, ruleDef] of Object.entries(siteDef.rules || {})) {
+        if (
+          !siteSettings[ruleKey] ||
+          !ruleDef.pageHide ||
+          !ruleDef.pageHide.pauseVideos ||
+          !pathMatchesPrefixes(pathname, ruleDef.pageHide.pathPrefixes)
+        ) {
+          continue;
+        }
+        const videos = doc.querySelectorAll("video");
+        for (const video of videos) {
+          try {
+            if (typeof video.pause === "function") video.pause();
+            video.muted = true;
+          } catch {
+            // Ignore detached media elements
+          }
+        }
+      }
+    }
+
     return { hidden, restored };
   }
 
@@ -279,6 +330,7 @@
     normalizeSettings,
     isFocusScheduleActive,
     matchSiteForHost,
+    pathMatchesPrefixes,
     buildActiveCss,
     getRedirectUrl,
     canMutateSettings,

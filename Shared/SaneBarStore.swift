@@ -153,6 +153,8 @@ public final class SaneBarStore {
     public private(set) var safariExtensionState: SafariExtensionState = .unknown
     /// Last time this device sent settings to iCloud or took them from it. Nil while sync is off.
     public private(set) var lastSyncedAt: Date?
+    /// Non-nil while Kids Lock PIN entry is paused after repeated wrong PINs.
+    public private(set) var pinLockoutUntil: Date?
     public var showingUnlockPrompt: Bool = false
 
     private let defaults: UserDefaults
@@ -181,6 +183,7 @@ public final class SaneBarStore {
         self.defaults = defaults
         self.iCloud = cloudStore ?? (useICloud ? NSUbiquitousKeyValueStore.default : nil)
         self.pinManager = pinManager
+        self.pinLockoutUntil = pinManager.lockoutUntil
         self.settings = SaneBarSharedStorage.load(from: defaults, iCloud: self.iCloud)
         // The Safari extension reads only this device's shared storage, so anything
         // taken from iCloud at launch has to be written there.
@@ -206,6 +209,10 @@ public final class SaneBarStore {
 
     public var hasConfiguredPIN: Bool {
         pinManager.hasPIN
+    }
+
+    public func remainingPINPauseSeconds(at date: Date = Date()) -> TimeInterval {
+        pinManager.remainingPauseSeconds(at: date)
     }
 
     public func reloadFromStorage() {
@@ -235,6 +242,7 @@ public final class SaneBarStore {
 
     public func enableKidsLock(withNewPIN pin: String) -> Bool {
         guard pinManager.setPIN(pin) else { return false }
+        pinLockoutUntil = nil
         var next = settings
         next.kidsLock.enabled = true
         next.updatedAt = Date().timeIntervalSince1970
@@ -253,26 +261,39 @@ public final class SaneBarStore {
         return true
     }
 
-    public func unlockKidsLock(withPIN pin: String) -> Bool {
-        guard pinManager.verifyPIN(pin) else { return false }
+    public func attemptUnlockKidsLock(withPIN pin: String) -> PINVerificationResult {
+        let result = pinManager.verifyPINWithThrottle(pin)
+        pinLockoutUntil = pinManager.lockoutUntil
+        guard result == .verified else { return result }
         var next = settings
         next.kidsLock.enabled = false
         next.updatedAt = Date().timeIntervalSince1970
         settings = next
         persist(next)
         showingUnlockPrompt = false
-        return true
+        return .verified
     }
 
-    public func removeKidsLockPIN(verifyingCurrentPIN pin: String) -> Bool {
-        guard pinManager.verifyPIN(pin) else { return false }
+    public func unlockKidsLock(withPIN pin: String) -> Bool {
+        attemptUnlockKidsLock(withPIN: pin) == .verified
+    }
+
+    public func attemptRemoveKidsLockPIN(verifyingCurrentPIN pin: String) -> PINVerificationResult {
+        let result = pinManager.verifyPINWithThrottle(pin)
+        pinLockoutUntil = pinManager.lockoutUntil
+        guard result == .verified else { return result }
         _ = pinManager.clearPIN()
+        pinLockoutUntil = nil
         var next = settings
         next.kidsLock.enabled = false
         next.updatedAt = Date().timeIntervalSince1970
         settings = next
         persist(next)
-        return true
+        return .verified
+    }
+
+    public func removeKidsLockPIN(verifyingCurrentPIN pin: String) -> Bool {
+        attemptRemoveKidsLockPIN(verifyingCurrentPIN: pin) == .verified
     }
 
     public func syncNow() {
