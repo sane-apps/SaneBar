@@ -102,10 +102,12 @@ struct ContentView: View {
             DebugTabBridge.installOnce()
             #endif
             store.refreshSafariExtensionState()
+            #if DEBUG
             if let requested = ProcessInfo.processInfo.environment["SANEBAR_START_TAB"],
                let tab = SaneBarTab(rawValue: requested) {
                 selectedTab = tab
             }
+            #endif
         }
         .sheet(item: $activePINMode) { mode in
             PINPadSheet(

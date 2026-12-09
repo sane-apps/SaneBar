@@ -33,6 +33,7 @@ public struct OnboardingSite: Equatable, Sendable {
 ///   -SANEBAR_FORCE_ONBOARDING 1       show the guide even if it was already finished
 ///   -SANEBAR_ONBOARDING_STEP N        open at step N (0 based)
 ///   -SANEBAR_FAKE_EXTENSION_ENABLED 1 pretend Safari reports the extension as on
+/// Debug builds only: a Release build ignores every one of them, so the shipped app has no hidden switches.
 public struct OnboardingLaunchOptions: Equatable, Sendable {
     public var forceShow = false
     public var startStep: OnboardingStep = .welcome
@@ -41,6 +42,7 @@ public struct OnboardingLaunchOptions: Equatable, Sendable {
     public init() {}
 
     public init(arguments: [String]) {
+        #if DEBUG
         func value(_ key: String) -> String? {
             guard let i = arguments.firstIndex(of: key), arguments.indices.contains(i + 1) else { return nil }
             return arguments[i + 1]
@@ -52,6 +54,7 @@ public struct OnboardingLaunchOptions: Equatable, Sendable {
             startStep = step
             forceShow = true
         }
+        #endif
     }
 }
 

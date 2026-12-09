@@ -229,7 +229,7 @@ struct OnboardingView: View {
             hero("lock.shield.fill")
             title("About Safari's warning")
             body("Safari says SaneBar can \"read and alter webpages and see browsing history\". That is Safari's standard wording for any extension that works on websites.")
-            body("SaneBar reads nothing and sends nothing. No servers, no analytics, no account. It only hides parts of pages.")
+            body("SaneBar never sends anything off your device. No servers, no analytics, no account. It only hides parts of pages.")
             Link("Read our privacy promise", destination: URL(string: "https://sanebar.com/privacy")!)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(SaneBarPalette.teal)

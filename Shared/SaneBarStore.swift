@@ -188,8 +188,9 @@ public final class SaneBarStore {
     private let pinManager: KidsLockPINManager
     private var cloudObserver: NSObjectProtocol?
 
-    /// True only in builds signed with the iCloud key-value entitlement (Release sets the flag).
-    /// Unsigned Debug builds must not touch `NSUbiquitousKeyValueStore.default`.
+    /// True only in a build whose Info file sets `SaneBarICloudEnabled` and that is signed with the
+    /// iCloud key-value entitlement. No shipped configuration does either today: settings stay on the device.
+    /// A build without the entitlement must not touch `NSUbiquitousKeyValueStore.default`.
     public static var isICloudKVAvailable: Bool {
         SaneBarSharedStorage.infoFlagEnabled(Bundle.main.object(forInfoDictionaryKey: "SaneBarICloudEnabled"))
     }
