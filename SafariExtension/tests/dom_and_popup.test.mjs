@@ -1,10 +1,141 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import http from "node:http";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("/opt/homebrew/lib/node_modules/playwright");
+
+// Playwright and the browser are machine-specific. Resolve them from
+// PLAYWRIGHT_MODULE / BROWSER_PATH, then from PATH, then from a macOS
+// Applications scan. Fail with an explicit message when nothing is found.
+function findOnPath(names) {
+  const dirs = (process.env.PATH || "").split(path.delimiter).filter(Boolean);
+  const seen = new Set();
+  for (const dir of dirs) {
+    if (seen.has(dir)) continue;
+    seen.add(dir);
+    for (const name of names) {
+      const full = path.join(dir, name);
+      try {
+        const st = fs.statSync(full);
+        if (st.isFile() && (st.mode & 0o111)) return full;
+      } catch {
+        // not on this directory
+      }
+    }
+  }
+  return null;
+}
+
+function loadChromium() {
+  const tried = [];
+  const candidates = [];
+  const fromEnv = (process.env.PLAYWRIGHT_MODULE || "").trim();
+  if (fromEnv) candidates.push(fromEnv);
+  candidates.push("playwright");
+  const npm = findOnPath(["npm"]);
+  if (npm) {
+    try {
+      const root = execFileSync(npm, ["root", "-g"], {
+        encoding: "utf8",
+        timeout: 20000,
+        stdio: ["ignore", "pipe", "pipe"],
+      }).trim();
+      if (root) candidates.push(path.join(root, "playwright"));
+    } catch (err) {
+      const detail = (err.stderr || err.message || "").toString().trim();
+      tried.push(`npm root -g: ${detail}`);
+    }
+  } else {
+    tried.push("npm is not on PATH");
+  }
+  for (const candidate of candidates) {
+    try {
+      const mod = require(candidate);
+      if (!mod || !mod.chromium || typeof mod.chromium.launch !== "function") {
+        throw new Error("module has no chromium.launch");
+      }
+      return mod.chromium;
+    } catch (err) {
+      tried.push(`${candidate}: ${err.message}`);
+    }
+  }
+  throw new Error(
+    "playwright not found. Set PLAYWRIGHT_MODULE to the playwright package path, or install playwright where Node can resolve it.\n"
+    + tried.join("\n")
+  );
+}
+
+function darwinBrowser() {
+  if (process.platform !== "darwin") return null;
+  const roots = ["/Applications", path.join(os.homedir(), "Applications")];
+  const preferred = [
+    "Google Chrome.app",
+    "Chromium.app",
+    "Google Chrome for Testing.app",
+    "Brave Browser.app",
+    "Microsoft Edge.app",
+  ];
+  for (const root of roots) {
+    let entries = [];
+    try {
+      entries = fs.readdirSync(root);
+    } catch {
+      continue;
+    }
+    const ranked = preferred.filter((name) => entries.includes(name));
+    for (const name of entries) {
+      if (/\.app$/i.test(name) && /chrome|chromium|brave|edge/i.test(name) && !ranked.includes(name)) {
+        ranked.push(name);
+      }
+    }
+    for (const app of ranked) {
+      const macos = path.join(root, app, "Contents", "MacOS");
+      let bins = [];
+      try {
+        bins = fs.readdirSync(macos);
+      } catch {
+        continue;
+      }
+      const mains = bins.filter((bin) => !/helper|crashpad|gpu/i.test(bin));
+      for (const bin of mains.length ? mains : bins) {
+        const full = path.join(macos, bin);
+        try {
+          const st = fs.statSync(full);
+          if (st.isFile() && (st.mode & 0o111)) return full;
+        } catch {
+          // skip unreadable entries
+        }
+      }
+    }
+  }
+  return null;
+}
+
+function resolveBrowserPath() {
+  const fromEnv = (process.env.BROWSER_PATH || "").trim();
+  if (fromEnv) {
+    if (!fs.existsSync(fromEnv)) {
+      throw new Error(`BROWSER_PATH is set but does not exist: ${fromEnv}`);
+    }
+    return fromEnv;
+  }
+  const onPath = findOnPath([
+    "chromium",
+    "chromium-browser",
+    "google-chrome",
+    "google-chrome-stable",
+    "chrome",
+    "brave-browser",
+    "brave",
+  ]);
+  if (onPath) return onPath;
+  return darwinBrowser();
+}
+
+const chromium = loadChromium();
 const Engine = require("../Resources/lib/engine.js");
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
@@ -57,10 +188,17 @@ async function runSiteFixture(browser, { name, siteId, html, settings, checks })
   }
 }
 
+const browserPath = resolveBrowserPath();
+if (!browserPath) {
+  throw new Error(
+    "No Chrome, Chromium, or Brave binary found. Set BROWSER_PATH, or put chromium/google-chrome/brave on PATH."
+  );
+}
 const browser = await chromium.launch({
-  executablePath: "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+  executablePath: browserPath,
   headless: true,
 });
+console.log(`Browser: ${browserPath}`);
 
 try {
   // 0. Engine vs rules.json default parity check
@@ -313,16 +451,23 @@ try {
     const wErrors = [];
     wPage.on("pageerror", (e) => wErrors.push(e.message));
     await wPage.goto(`http://127.0.0.1:${docsPort}/index.html`, { waitUntil: "networkidle" });
-    // Scroll the whole page so loading="lazy" images below the fold actually load before the broken-image check.
+    // Bring each image into view and wait until it has decoded. A fast scroll
+    // back to the top cancels loading="lazy" images that have not finished,
+    // which showed up as one broken image at the 390px width.
     await wPage.evaluate(async () => {
-      for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (const img of Array.from(document.images)) {
+        img.scrollIntoView({ block: "center" });
+        const start = Date.now();
+        while ((!img.complete || img.naturalWidth === 0) && Date.now() - start < 4000) await sleep(50);
+      }
       window.scrollTo(0, 0);
     });
     await wPage.waitForLoadState("networkidle");
     await wPage.waitForTimeout(300);
     const metrics = await wPage.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      brokenImgs: Array.from(document.images).filter((i) => !i.complete || i.naturalWidth === 0).length,
+      brokenImgs: Array.from(document.images).filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.currentSrc || i.src),
       marqueeCards: document.querySelectorAll(".voices-track > *").length,
       buyLinks: document.querySelectorAll('a[href*="go.saneapps.com/buy"], a[href*="github.com/sponsors"]:not([data-cta="donate"])').length,
       ctaTexts: Array.from(document.querySelectorAll("a.btn-primary, a.nav-cta")).map((a) => a.textContent.trim()),
@@ -334,7 +479,7 @@ try {
     console.log(`Website ${vp.name}:`, JSON.stringify(metrics));
     assert(wErrors.length === 0, `Website ${vp.name} JS errors: ${wErrors.join("; ")}`);
     assert(metrics.overflow <= 0, `Website ${vp.name} horizontal overflow: ${metrics.overflow}`);
-    assert(metrics.brokenImgs === 0, `Website ${vp.name} broken images: ${metrics.brokenImgs}`);
+    assert(metrics.brokenImgs.length === 0, `Website ${vp.name} broken images: ${JSON.stringify(metrics.brokenImgs)}`);
     assert(metrics.marqueeCards === 0, `Website ${vp.name} must not show old-app testimonials, got ${metrics.marqueeCards}`);
     assert(metrics.buyLinks === 0, `Website ${vp.name} must have no purchase links before the App Store listing exists, got ${metrics.buyLinks}`);
     assert(metrics.ctaTexts.length > 0 && metrics.ctaTexts.every((s) => s === "Coming soon"), `Website ${vp.name} CTAs must all say Coming soon, got ${JSON.stringify(metrics.ctaTexts)}`);
