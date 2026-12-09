@@ -567,4 +567,39 @@ struct SaneBarUniversalTests {
         let appSide = SaneBarSharedStorage.load(from: makeDefaults(), iCloud: nil, fileURL: file)
         #expect(appSide.sites.reddit.hideHomeFeed == false)
     }
+
+    @Test("Onboarding steps run welcome, sites, turn on, privacy, all set and navigation stops at the ends")
+    func onboardingStepOrder() {
+        #expect(OnboardingStep.allCases == [.welcome, .sites, .turnOn, .privacy, .allSet])
+        #expect(OnboardingStep.welcome.previous == nil)
+        #expect(OnboardingStep.welcome.next == .sites)
+        #expect(OnboardingStep.allSet.next == nil)
+        #expect(OnboardingStep.allSet.isLast)
+        #expect(OnboardingSite.all.map(\.name) == ["YouTube", "Instagram", "Facebook", "X", "Reddit", "LinkedIn"])
+    }
+
+    @Test("Onboarding shows once, can be forced, and never mentions iCloud")
+    func onboardingShowsOnce() {
+        let defaults = makeDefaults()
+        #expect(OnboardingProgress.shouldShow(defaults: defaults) == true)
+        OnboardingProgress.markCompleted(defaults: defaults)
+        #expect(OnboardingProgress.shouldShow(defaults: defaults) == false)
+        var forced = OnboardingLaunchOptions()
+        forced.forceShow = true
+        #expect(OnboardingProgress.shouldShow(defaults: defaults, options: forced) == true)
+        let copy = OnboardingSite.all.map { $0.name + $0.hides }.joined()
+        #expect(!copy.lowercased().contains("icloud"))
+    }
+
+    @Test("Onboarding launch arguments force the guide, pick a step, and fake the extension state")
+    func onboardingLaunchArguments() {
+        let none = OnboardingLaunchOptions(arguments: ["SaneBar"])
+        #expect(none == OnboardingLaunchOptions())
+        let forced = OnboardingLaunchOptions(arguments: ["SaneBar", "-SANEBAR_FORCE_ONBOARDING", "1"])
+        #expect(forced.forceShow && forced.startStep == .welcome && !forced.fakeExtensionEnabled)
+        let step = OnboardingLaunchOptions(arguments: ["SaneBar", "-SANEBAR_ONBOARDING_STEP", "4", "-SANEBAR_FAKE_EXTENSION_ENABLED", "1"])
+        #expect(step.forceShow && step.startStep == .allSet && step.fakeExtensionEnabled)
+        let bad = OnboardingLaunchOptions(arguments: ["SaneBar", "-SANEBAR_ONBOARDING_STEP", "99"])
+        #expect(bad.startStep == .welcome && !bad.forceShow)
+    }
 }

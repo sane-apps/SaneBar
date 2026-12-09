@@ -54,6 +54,16 @@ struct ContentView: View {
     @Bindable var store: SaneBarStore
     @State private var selectedTab: SaneBarTab = .sites
     @State private var activePINMode: PINPadMode?
+    private let onboardingOptions = OnboardingLaunchOptions(arguments: ProcessInfo.processInfo.arguments)
+    @State private var showingOnboarding: Bool
+
+    init(store: SaneBarStore) {
+        self.store = store
+        let options = OnboardingLaunchOptions(arguments: ProcessInfo.processInfo.arguments)
+        _showingOnboarding = State(initialValue: OnboardingProgress.shouldShow(
+            defaults: SaneBarSharedStorage.defaults(), options: options
+        ))
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -78,6 +88,12 @@ struct ContentView: View {
             .background(SaneBarPalette.surface)
         }
         .background(SaneBarPalette.canvas)
+        .overlay {
+            if showingOnboarding {
+                OnboardingView(store: store, options: onboardingOptions) { showingOnboarding = false }
+                    .transition(.opacity)
+            }
+        }
         #if os(macOS)
         .preferredColorScheme(.light)
         #endif
@@ -541,6 +557,12 @@ struct ContentView: View {
                     detail: "Your switches are saved on this device and take effect in Safari right away."
                 )
                 #endif
+            }
+
+            sectionCard(title: "Setup Guide", icon: "sparkles") {
+                Button("Show setup guide") { showingOnboarding = true }
+                    .font(.system(size: 14.5, weight: .bold))
+                    .accessibilityIdentifier("setup.showGuide")
             }
 
             sectionCard(title: "Saved on This Device", icon: "internaldrive.fill") {
