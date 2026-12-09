@@ -232,7 +232,7 @@ struct ContentView: View {
             Circle()
                 .fill(store.settings.globalEnabled ? SaneBarPalette.teal : Color.orange)
                 .frame(width: 8, height: 8)
-            Text(store.isKidsLocked ? "PIN Locked" : (store.settings.globalEnabled ? "Active" : "Paused"))
+            Text(store.isKidsLocked ? "Status: PIN Locked" : (store.settings.globalEnabled ? "Status: Active" : "Status: Paused"))
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(SaneBarPalette.teal)
         }
@@ -248,7 +248,7 @@ struct ContentView: View {
         }
         let count = store.settings.activeRuleCount
         let noun = count == 1 ? "distraction" : "distractions"
-        return "\(count) barred · \(store.settings.focusSchedule.mode.title)"
+        return "\(count) barred · Schedule: \(store.settings.focusSchedule.mode.title)"
     }
 
     // MARK: - Clean Connected Tab Picker

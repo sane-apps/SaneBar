@@ -66,6 +66,7 @@ h1 {
   background: rgba(98, 248, 255, 0.16);
   color: var(--teal);
   border: 1px solid rgba(98, 248, 255, 0.45);
+  white-space: nowrap;
 }
 
 .sb-pill.paused {

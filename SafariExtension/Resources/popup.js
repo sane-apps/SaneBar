@@ -16,15 +16,15 @@
   let activeSiteId = null;
 
   function formatSchedule(sched) {
-    if (!sched || sched.mode === "always") return "Always On";
+    if (!sched || sched.mode === "always") return "Schedule: Always On";
     const pad = (n) => String(n).padStart(2, "0");
     const label = sched.mode.charAt(0).toUpperCase() + sched.mode.slice(1);
-    return `${label} ${pad(sched.startHour)}:${pad(sched.startMinute)}–${pad(sched.endHour)}:${pad(sched.endMinute)}`;
+    return `Schedule: ${label} ${pad(sched.startHour)}:${pad(sched.startMinute)}–${pad(sched.endHour)}:${pad(sched.endMinute)}`;
   }
 
   function render() {
     const active = settings.globalEnabled && Engine.isFocusScheduleActive(settings.focusSchedule, new Date());
-    statusPillEl.textContent = active ? "Active" : "Paused";
+    statusPillEl.textContent = settings.kidsLock.enabled ? "Status: PIN Locked" : (active ? "Status: Active" : "Status: Paused");
     statusPillEl.classList.toggle("paused", !active);
     kidsBannerEl.hidden = !settings.kidsLock.enabled;
     scheduleEl.textContent = formatSchedule(settings.focusSchedule);
