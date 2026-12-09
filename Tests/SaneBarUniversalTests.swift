@@ -102,7 +102,7 @@ struct SaneBarUniversalTests {
         #expect(yt["enabled"] as? Bool == true)
         #expect(yt["hideShorts"] as? Bool == true)
         #expect(yt["redirectShorts"] as? Bool == true)
-        #expect(yt["hideHomeFeed"] as? Bool == true)
+        #expect(yt["hideHomeFeed"] as? Bool == false)
         #expect(yt["hideSidebar"] as? Bool == false)
         #expect(yt["hideEndScreens"] as? Bool == false)
         #expect(yt["hideComments"] as? Bool == false)
@@ -131,17 +131,17 @@ struct SaneBarUniversalTests {
 
         let roundTripped = try #require(SaneBarSettings.decode(from: data))
         #expect(roundTripped == defaults)
-        #expect(defaults.activeRuleCount == 7)
+        #expect(defaults.activeRuleCount == 6)
     }
 
     @Test("Site activeRuleCount drops to zero when site or global toggle is disabled")
     func siteActiveRuleCounts() {
         var s = SaneBarSettings.default
-        #expect(s.activeRuleCount == 7)
+        #expect(s.activeRuleCount == 6)
 
         s.sites.reddit.hideHomeFeed = true
         s.sites.linkedin.hideHomeFeed = true
-        #expect(s.activeRuleCount == 9)
+        #expect(s.activeRuleCount == 8)
 
         s.sites.youtube.enabled = false
         #expect(s.sites.youtube.activeRuleCount == 0)

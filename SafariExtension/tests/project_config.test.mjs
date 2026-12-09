@@ -35,7 +35,7 @@ test("Mac and iPhone apps share one bundle ID, the one on the App Store record",
   assert.ok(build > 2191, `build number ${build} must be above 2191`);
 });
 
-test("iCloud sync is on only in Release, and only the app carries the iCloud entitlement", () => {
+test("iCloud sync is off in every configuration and no target carries the iCloud entitlement", () => {
   const t = targets(read("project.yml"));
   for (const name of ["SaneBar", "SaneBariOS"]) {
     const text = t[name].text;
@@ -48,7 +48,7 @@ test("iCloud sync is on only in Release, and only the app carries the iCloud ent
   const kv = "com.apple.developer.ubiquity-kvstore-identifier";
   const group = "group.com.sanebar.app";
   for (const ent of ["SaneBar/SaneBarMac.entitlements", "SaneBar/SaneBariOS.entitlements"]) {
-    assert.ok(read(ent).includes(kv), `${ent} needs the iCloud key-value entitlement`);
+    assert.ok(!read(ent).includes(kv), `${ent}: iCloud key-value entitlement stays out while sync is off`);
     assert.ok(read(ent).includes(group), ent);
   }
   for (const ent of ["SafariExtension/SaneBarSafariExtensionMac.entitlements", "SafariExtension/SaneBarSafariExtensioniOS.entitlements"]) {

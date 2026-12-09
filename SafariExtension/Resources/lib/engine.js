@@ -23,7 +23,7 @@
         enabled: true,
         hideShorts: true,
         redirectShorts: true,
-        hideHomeFeed: true,
+        hideHomeFeed: false,
         hideSidebar: false,
         hideEndScreens: false,
         hideComments: false

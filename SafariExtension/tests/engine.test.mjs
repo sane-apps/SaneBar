@@ -100,10 +100,14 @@ test("buildActiveCss emits exact scoped rules for enabled toggles and empty stri
   const ytCss = Engine.buildActiveCss("youtube", defaults, ruleset);
   assert.ok(ytCss.includes("ytd-reel-shelf-renderer"));
   assert.ok(ytCss.includes("ytm-pivot-bar-item-renderer:has(.pivot-shorts)"));
-  assert.ok(ytCss.includes("ytd-browse[page-subtype='home'] #contents"));
-  // Comments & sidebar default OFF
+  // Home feed, comments & sidebar default OFF: the Home grid keeps its regular videos
+  assert.ok(!ytCss.includes("ytd-browse[page-subtype='home'] #contents"));
   assert.ok(!ytCss.includes("ytd-comments#comments"));
   assert.ok(!ytCss.includes("ytd-watch-flexy #related"));
+
+  // Enable Home feed hiding
+  const withHome = Engine.normalizeSettings({ sites: { youtube: { hideHomeFeed: true } } });
+  assert.ok(Engine.buildActiveCss("youtube", withHome, ruleset).includes("ytd-browse[page-subtype='home'] #contents"));
 
   // Enable comments
   const withComments = Engine.normalizeSettings({ sites: { youtube: { hideComments: true } } });
@@ -240,4 +244,16 @@ test("reddit hideHomeFeed stays default-off and covers the logged-out home DOM (
   // Off by default: no CSS when the toggle is not on.
   const off = Engine.buildActiveCss("reddit", { globalEnabled: true, sites: { reddit: { enabled: true } } }, ruleset, new Date(2026, 11, 9, 10, 0), "/");
   assert.equal(off, "");
+});
+
+test("LinkedIn hideHomeFeed covers the current signed-in feed list (data-testid=mainFeed) and stays default-off", () => {
+  const rule = ruleset.sites.linkedin.rules.hideHomeFeed;
+  assert.equal(rule.default, false);
+  // Observed on the live signed-in linkedin.com/feed/ markup on 2026-12-09: the post list is
+  // div[role=list][data-testid=mainFeed][componentkey^=container-update-list_mainFeed].
+  assert.ok(rule.selectors.includes("[data-testid='mainFeed']"));
+  assert.ok(rule.selectors.includes("[componentkey^='container-update-list_mainFeed']"));
+  const on = Engine.normalizeSettings({ sites: { linkedin: { hideHomeFeed: true } } });
+  assert.ok(Engine.buildActiveCss("linkedin", on, ruleset).includes("[data-testid='mainFeed']"));
+  assert.equal(Engine.buildActiveCss("linkedin", Engine.normalizeSettings(null), ruleset).includes("mainFeed"), false);
 });

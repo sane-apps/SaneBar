@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rulesetVersion": "2026.12.09.1",
+  "rulesetVersion": "2026.12.09.2",
   "updatedAt": "2026-12-08T21:05:00Z",
   "sites": {
     "youtube": {
@@ -41,7 +41,7 @@
         },
         "hideHomeFeed": {
           "label": "Hide Home feed",
-          "default": true,
+          "default": false,
           "selectors": [
             "ytd-browse[page-subtype='home'] #contents",
             "ytd-browse[page-subtype='home'] ytd-rich-grid-renderer",
@@ -215,7 +215,10 @@
             "main.scaffold-layout__main .scaffold-finite-scroll",
             "main.scaffold-layout__main .feed-shared-update-v2",
             "div[data-finite-scroll-hotkey-context='FEED']",
-            "#feed-container"
+            "#feed-container",
+            "[data-testid='mainFeed']",
+            "[componentkey^='container-update-list_mainFeed']",
+            "div[data-sdui-screen*='flagshipnav.feed'] [role='list'][data-component-type='LazyColumn']"
           ]
         }
       }

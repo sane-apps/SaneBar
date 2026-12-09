@@ -104,7 +104,7 @@ public struct YouTubeSiteSettings: Codable, Equatable, Sendable {
         enabled: Bool = true,
         hideShorts: Bool = true,
         redirectShorts: Bool = true,
-        hideHomeFeed: Bool = true,
+        hideHomeFeed: Bool = false,
         hideSidebar: Bool = false,
         hideEndScreens: Bool = false,
         hideComments: Bool = false
@@ -248,7 +248,7 @@ public struct SaneBarSettings: Codable, Equatable, Sendable {
     public var updatedAt: TimeInterval
 
     public static let currentSchemaVersion = 1
-    public static let rulesetVersion = "2026.12.09.1"
+    public static let rulesetVersion = "2026.12.09.2"
     public static let appGroupID = "group.com.sanebar.app"
     public static let storageKey = "sanebarSettingsJSON"
 
