@@ -604,6 +604,51 @@
       }
     }
 
+    /* Six site tabs: wrap instead of overflowing on narrow screens */
+    .site-tabs {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+      border-radius: 22px;
+    }
+    .toggle-list-global {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .toggle-list.is-locked {
+      opacity: 0.55;
+    }
+    .redirect-chip {
+      align-self: flex-start;
+      margin: 14px 0 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+    }
+    .redirect-chip.is-barred {
+      color: var(--navy);
+      background: var(--accent);
+      border-style: solid;
+      border-color: var(--accent);
+    }
+    .preview-stage.no-sidebar,
+    .preview-stage.no-sidebar.sidebar-hidden {
+      grid-template-columns: 1fr;
+    }
+    .preview-stage.no-sidebar .sidebar-col {
+      display: none;
+    }
+    @media (max-width: 680px) {
+      .site-tab {
+        padding: 6px 10px;
+      }
+    }
+
     .hero-actions {
       display: flex;
       flex-direction: column;
@@ -1628,7 +1673,10 @@
             <div class="site-tabs" role="tablist" aria-label="Choose a website to preview">
               <button class="site-tab" role="tab" aria-selected="true" data-site="youtube" type="button">YouTube</button>
               <button class="site-tab" role="tab" aria-selected="false" data-site="instagram" type="button">Instagram</button>
-              <button class="site-tab" role="tab" aria-selected="false" data-site="feeds" type="button">X &amp; Feeds</button>
+              <button class="site-tab" role="tab" aria-selected="false" data-site="facebook" type="button">Facebook</button>
+              <button class="site-tab" role="tab" aria-selected="false" data-site="x" type="button">X</button>
+              <button class="site-tab" role="tab" aria-selected="false" data-site="reddit" type="button">Reddit</button>
+              <button class="site-tab" role="tab" aria-selected="false" data-site="linkedin" type="button">LinkedIn</button>
             </div>
             <div class="safari-url" id="preview-url">youtube.com in Safari</div>
           </div>
@@ -1637,22 +1685,8 @@
             <div class="controls-pane">
               <div>
                 <p class="controls-title">Try SaneBar controls</p>
-                <div class="toggle-list">
-                  <label class="toggle-row">
-                    <span id="lbl-shorts">Hide YouTube Shorts</span>
-                    <input type="checkbox" id="opt-shorts" checked>
-                    <span class="switch" aria-hidden="true"></span>
-                  </label>
-                  <label class="toggle-row">
-                    <span id="lbl-feed">Hide YouTube home feed</span>
-                    <input type="checkbox" id="opt-feed" checked>
-                    <span class="switch" aria-hidden="true"></span>
-                  </label>
-                  <label class="toggle-row">
-                    <span id="lbl-sidebar">Hide sidebar recommendations</span>
-                    <input type="checkbox" id="opt-sidebar" checked>
-                    <span class="switch" aria-hidden="true"></span>
-                  </label>
+                <div class="toggle-list" id="site-toggle-list"></div>
+                <div class="toggle-list toggle-list-global">
                   <label class="toggle-row">
                     <span>Kids PIN Lock (4-digit)</span>
                     <input type="checkbox" id="opt-kids">
@@ -1680,6 +1714,25 @@
                     </div>
                     <div class="video-bar" aria-hidden="true">
                       <div class="video-bar-fill"></div>
+                    </div>
+                    <p class="redirect-chip" id="redirect-chip" hidden></p>
+                  </div>
+
+                  <div class="distraction-block is-hidden" id="block-endscreens">
+                    <p class="distraction-label">End screens (suggested videos over the ending)</p>
+                    <div class="shorts-row">
+                      <div class="short-tile">Watch next</div>
+                      <div class="short-tile">Recommended</div>
+                      <div class="short-tile">More like this</div>
+                    </div>
+                  </div>
+
+                  <div class="distraction-block is-hidden" id="block-comments">
+                    <p class="distraction-label">Comments</p>
+                    <div class="shorts-row">
+                      <div class="short-tile">Hot take thread</div>
+                      <div class="short-tile">Argument reply</div>
+                      <div class="short-tile">Off-topic rant</div>
                     </div>
                   </div>
 
@@ -1968,113 +2021,225 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
 
+      // Per-site toggles mirror SafariExtension/Resources/rules.json labels; defaults mirror
+      // DEFAULT_SETTINGS in SafariExtension/Resources/lib/engine.js.
       var SITES = {
         youtube: {
           url: "youtube.com in Safari",
           query: "Search: \"how to bake sourdough bread\"",
           title: "Weekend Sourdough for Beginners (11 min)",
           meta: "Only the video you came to watch. No autoplay trap underneath.",
-          shortsLabel: "Hide YouTube Shorts",
-          feedLabel: "Hide YouTube home feed",
-          sidebarLabel: "Hide sidebar recommendations",
-          shortsHeading: "Shorts shelf (autoplay loop)",
-          feedHeading: "Recommended infinite feed"
+          kept: "Your search bar, subscriptions, and full videos stay intact.",
+          sidebar: true,
+          toggles: [
+            { key: "hideShorts", label: "Hide Shorts (shelf, tab, search)", on: true, target: "block-shorts", heading: "Shorts shelf (autoplay loop)", tiles: ["30s clickbait clip", "Loud reaction clip", "Endless swipe #42"] },
+            { key: "redirectShorts", label: "Open /shorts links in normal player", on: true, target: "redirect" },
+            { key: "hideHomeFeed", label: "Hide Home feed", on: true, target: "block-feed", heading: "Recommended infinite feed", tiles: ["Outrage headline", "Unrelated rabbit hole", "Keep scrolling..."] },
+            { key: "hideSidebar", label: "Hide sidebar recommendations", on: false, target: "sidebar" },
+            { key: "hideEndScreens", label: "Hide end screens", on: false, target: "block-endscreens" },
+            { key: "hideComments", label: "Hide comments", on: false, target: "block-comments" }
+          ]
         },
         instagram: {
           url: "instagram.com in Safari",
           query: "Following: friends and family",
           title: "Photos from people you actually follow",
           meta: "Catch up with family photos, then close the tab without hitting Reels.",
-          shortsLabel: "Hide Instagram Reels",
-          feedLabel: "Hide Explore & suggested posts",
-          sidebarLabel: "Hide suggested accounts",
-          shortsHeading: "Reels autoplay shelf",
-          feedHeading: "Explore & suggested accounts"
+          kept: "Messages and photos from people you follow stay intact.",
+          sidebar: false,
+          toggles: [
+            { key: "hideReels", label: "Hide Reels", on: true, target: "block-shorts", heading: "Reels shelf (autoplay)", tiles: ["Trending Reel", "Suggested Reel", "Endless Reel"] },
+            { key: "hideExplore", label: "Hide Explore", on: true, target: "block-feed", heading: "Explore grid", tiles: ["Viral clip", "Random trend", "Suggested Reel"] },
+            { key: "hideSuggested", label: "Hide suggested posts", on: false, target: "block-comments", heading: "Suggested posts", tiles: ["Suggested for you", "Popular account", "Because you liked..."] }
+          ]
         },
-        feeds: {
-          url: "x.com, reddit.com, linkedin.com in Safari",
-          query: "Lists & direct links only",
-          title: "Read the link you opened, nothing else",
-          meta: "Check a message or thread without getting pulled into algorithmic timelines.",
-          shortsLabel: "Hide Facebook Reels",
-          feedLabel: "Hide X \"For you\" & Reddit home",
-          sidebarLabel: "Hide Trending sidebar",
-          shortsHeading: "Facebook Reels strip",
-          feedHeading: "Algorithmic \"For you\" timeline"
+        facebook: {
+          url: "facebook.com in Safari",
+          query: "Friends and family posts",
+          title: "Posts from friends and family",
+          meta: "See what the people you know shared, then close the tab.",
+          kept: "Posts from friends and family stay intact.",
+          sidebar: false,
+          toggles: [
+            { key: "hideReels", label: "Hide Facebook Reels", on: true, target: "block-shorts", heading: "Facebook Reels strip", tiles: ["Suggested Reel", "Trending Reel", "Endless Reel"] }
+          ]
+        },
+        x: {
+          url: "x.com in Safari",
+          query: "A post you opened from a link",
+          title: "The post you came to read",
+          meta: "Read it, then close the tab without an algorithmic timeline underneath.",
+          kept: "The posts and threads you opened stay intact.",
+          sidebar: false,
+          toggles: [
+            { key: "hideForYou", label: "Hide X 'For you' feed", on: true, target: "block-feed", heading: "Algorithmic \"For you\" timeline", tiles: ["Outrage headline", "Viral argument", "Keep scrolling..."] }
+          ]
+        },
+        reddit: {
+          url: "reddit.com in Safari",
+          query: "A thread you opened from search",
+          title: "The thread you came to read",
+          meta: "Read the answers you searched for, then close the tab.",
+          kept: "The threads you searched for stay intact.",
+          sidebar: false,
+          toggles: [
+            { key: "hideHomeFeed", label: "Hide Reddit home feed", on: false, target: "block-feed", heading: "Reddit home feed", tiles: ["Trending post", "Unrelated subreddit", "Keep scrolling..."] }
+          ]
+        },
+        linkedin: {
+          url: "linkedin.com in Safari",
+          query: "A profile or post you opened",
+          title: "The profile or post you came to see",
+          meta: "Check it, then close the tab without an endless feed.",
+          kept: "The profiles and posts you opened stay intact.",
+          sidebar: false,
+          toggles: [
+            { key: "hideHomeFeed", label: "Hide LinkedIn home feed", on: false, target: "block-feed", heading: "LinkedIn home feed", tiles: ["Suggested post", "Promoted post", "Keep scrolling..."] }
+          ]
         }
       };
 
-      var tabs = document.querySelectorAll(".site-tab");
-      var optShorts = document.getElementById("opt-shorts");
-      var optFeed = document.getElementById("opt-feed");
-      var optSidebar = document.getElementById("opt-sidebar");
-      var optKids = document.getElementById("opt-kids");
+      var BLOCKS = ["block-shorts", "block-feed", "block-endscreens", "block-comments"];
+      var currentSite = "youtube";
+      var state = {};
+      Object.keys(SITES).forEach(function (k) {
+        state[k] = {};
+        SITES[k].toggles.forEach(function (t) { state[k][t.key] = t.on; });
+      });
 
-      var blockShorts = document.getElementById("block-shorts");
-      var blockFeed = document.getElementById("block-feed");
+      var tabs = document.querySelectorAll(".site-tab");
+      var toggleList = document.getElementById("site-toggle-list");
+      var optKids = document.getElementById("opt-kids");
       var previewStage = document.getElementById("preview-stage");
       var calmBanner = document.getElementById("calm-banner");
       var pinOverlay = document.getElementById("pin-overlay");
       var previewStatus = document.getElementById("preview-status");
       var summary = document.getElementById("controls-summary");
+      var redirectChip = document.getElementById("redirect-chip");
+
+      function setTiles(blockId, tiles) {
+        var block = document.getElementById(blockId);
+        var row = block.querySelector(".shorts-row");
+        row.innerHTML = "";
+        tiles.forEach(function (t) {
+          var d = document.createElement("div");
+          d.className = "short-tile";
+          d.textContent = t;
+          row.appendChild(d);
+        });
+      }
+
+      function renderToggles() {
+        toggleList.innerHTML = "";
+        SITES[currentSite].toggles.forEach(function (t) {
+          var label = document.createElement("label");
+          label.className = "toggle-row";
+          var span = document.createElement("span");
+          span.textContent = t.label;
+          var input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = state[currentSite][t.key];
+          input.dataset.key = t.key;
+          var sw = document.createElement("span");
+          sw.className = "switch";
+          sw.setAttribute("aria-hidden", "true");
+          input.addEventListener("change", function () {
+            state[currentSite][t.key] = input.checked;
+            renderPreview();
+          });
+          label.appendChild(span);
+          label.appendChild(input);
+          label.appendChild(sw);
+          toggleList.appendChild(label);
+        });
+      }
 
       function applySite(siteKey) {
+        currentSite = siteKey;
         var s = SITES[siteKey];
         document.getElementById("preview-url").textContent = s.url;
         document.getElementById("search-query").textContent = s.query;
         document.getElementById("main-title").textContent = s.title;
         document.getElementById("main-meta").textContent = s.meta;
-        document.getElementById("lbl-shorts").textContent = s.shortsLabel;
-        document.getElementById("lbl-feed").textContent = s.feedLabel;
-        document.getElementById("lbl-sidebar").textContent = s.sidebarLabel;
-        document.getElementById("shorts-heading").textContent = s.shortsHeading;
-        document.getElementById("feed-heading").textContent = s.feedHeading;
-        tabs.forEach(function (t) {
-          t.setAttribute("aria-selected", t.dataset.site === siteKey ? "true" : "false");
+        s.toggles.forEach(function (t) {
+          if (BLOCKS.indexOf(t.target) !== -1) {
+            if (t.heading) document.getElementById(t.target).querySelector(".distraction-label").textContent = t.heading;
+            if (t.tiles) setTiles(t.target, t.tiles);
+          }
         });
+        tabs.forEach(function (t) {
+          var sel = t.dataset.site === siteKey;
+          t.setAttribute("aria-selected", sel ? "true" : "false");
+          t.tabIndex = sel ? 0 : -1;
+        });
+        renderToggles();
+        renderPreview();
       }
 
       function renderPreview() {
-        var hideShorts = optShorts.checked;
-        var hideFeed = optFeed.checked;
-        var hideSidebar = optSidebar.checked;
+        var s = SITES[currentSite];
+        var st = state[currentSite];
         var kidsLocked = optKids.checked;
+        var used = {};
+        var hiddenCount = 0;
 
-        blockShorts.classList.toggle("is-hidden", hideShorts);
-        blockFeed.classList.toggle("is-hidden", hideFeed);
-        previewStage.classList.toggle("sidebar-hidden", hideSidebar);
-        pinOverlay.classList.toggle("is-visible", kidsLocked);
+        s.toggles.forEach(function (t) {
+          var on = st[t.key];
+          if (on) hiddenCount++;
+          if (BLOCKS.indexOf(t.target) !== -1) {
+            used[t.target] = true;
+            document.getElementById(t.target).classList.toggle("is-hidden", on);
+          } else if (t.target === "sidebar") {
+            previewStage.classList.toggle("sidebar-hidden", on);
+          } else if (t.target === "redirect") {
+            redirectChip.hidden = false;
+            redirectChip.classList.toggle("is-barred", on);
+            redirectChip.textContent = on ? "/shorts link: opens in the normal player" : "/shorts link: opens in the Shorts player";
+          }
+        });
+        BLOCKS.forEach(function (b) {
+          if (!used[b]) document.getElementById(b).classList.add("is-hidden");
+        });
+        if (!s.sidebar) previewStage.classList.add("sidebar-hidden");
+        if (!s.toggles.some(function (t) { return t.target === "redirect"; })) redirectChip.hidden = true;
+        previewStage.classList.toggle("no-sidebar", !s.sidebar);
 
-        var hiddenCount = (hideShorts ? 1 : 0) + (hideFeed ? 1 : 0) + (hideSidebar ? 1 : 0);
-        calmBanner.classList.toggle("is-visible", hiddenCount === 3);
+        var total = s.toggles.length;
+        var allHidden = hiddenCount === total;
+        calmBanner.classList.toggle("is-visible", allHidden);
+        toggleList.classList.toggle("is-locked", kidsLocked);
+        Array.prototype.forEach.call(toggleList.querySelectorAll("input"), function (i) { i.disabled = kidsLocked; });
 
         if (kidsLocked) {
           previewStatus.textContent = "PIN locked";
           summary.textContent = "Kids Lock active. Toggles cannot be changed without your 4-digit PIN.";
-        } else if (hiddenCount === 3) {
+        } else if (allHidden) {
           previewStatus.textContent = "Safari is calm";
-          summary.textContent = "3 distractions hidden. Your search bar, subscriptions, and full videos stay intact.";
+          summary.textContent = total + (total === 1 ? " distraction hidden. " : " distractions hidden. ") + s.kept;
         } else if (hiddenCount === 0) {
           previewStatus.textContent = "Unfiltered feed";
           summary.textContent = "All distractions visible. Flip any switch above to see SaneBar clear the page.";
         } else {
-          previewStatus.textContent = hiddenCount + " of 3 barred";
-          summary.textContent = hiddenCount + " distractions hidden. Toggle the rest to clear the page completely.";
+          previewStatus.textContent = hiddenCount + " of " + total + " barred";
+          summary.textContent = hiddenCount + " of " + total + " distractions hidden. Toggle the rest to clear the page completely.";
         }
       }
 
-      tabs.forEach(function (tab) {
+      tabs.forEach(function (tab, idx) {
         tab.addEventListener("click", function () {
           applySite(tab.dataset.site);
         });
+        tab.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          var next = (idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+          tabs[next].focus();
+          applySite(tabs[next].dataset.site);
+        });
       });
 
-      [optShorts, optFeed, optSidebar, optKids].forEach(function (el) {
-        el.addEventListener("change", renderPreview);
-      });
+      optKids.addEventListener("change", renderPreview);
 
       applySite("youtube");
-      renderPreview();
     })();
   </script>
   <script>
