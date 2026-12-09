@@ -14,7 +14,8 @@ public final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandli
         let replyPayload = SaneBarSharedStorage.handleNativeMessage(
             message,
             defaults: SaneBarSharedStorage.defaults(),
-            iCloud: nil
+            iCloud: nil,
+            fileURL: SaneBarSharedStorage.groupSettingsFileURL()
         )
 
         let response = NSExtensionItem()

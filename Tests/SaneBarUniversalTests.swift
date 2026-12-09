@@ -534,4 +534,37 @@ struct SaneBarUniversalTests {
         #expect(reply["ok"] as? Bool == true)
         #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).sites.reddit.hideHomeFeed == true)
     }
+
+    @Test("App toggle reaches the extension handler through the shared file even when the defaults suites differ")
+    @MainActor
+    func appToggleReachesExtensionAcrossSeparateDefaults() throws {
+        let file = FileManager.default.temporaryDirectory
+            .appendingPathComponent("sanebar-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: file) }
+
+        // App side: its own defaults instance.
+        let appStore = SaneBarStore(
+            defaults: makeDefaults(), settingsFile: file, useICloud: false,
+            pinManager: KidsLockPINManager(keychain: InMemoryKeychain())
+        )
+        appStore.mutate { $0.sites.reddit.hideHomeFeed = true }
+
+        // Extension side: a different, empty defaults instance, as when cfprefsd keeps suites apart.
+        let reply = SaneBarSharedStorage.handleNativeMessage(
+            ["type": "getSettings"], defaults: makeDefaults(), iCloud: nil, fileURL: file
+        )
+        let raw = try #require(reply["settings"] as? [String: Any])
+        let seen = try #require(SaneBarSettings.decode(from: raw))
+        #expect(seen.sites.reddit.hideHomeFeed == true)
+
+        // Reverse: popup toggle (setSettings) reaches the app through the same file.
+        var popup = seen
+        popup.sites.reddit.hideHomeFeed = false
+        _ = SaneBarSharedStorage.handleNativeMessage(
+            ["type": "setSettings", "settings": popup.encodedDictionary()],
+            defaults: makeDefaults(), iCloud: nil, fileURL: file
+        )
+        let appSide = SaneBarSharedStorage.load(from: makeDefaults(), iCloud: nil, fileURL: file)
+        #expect(appSide.sites.reddit.hideHomeFeed == false)
+    }
 }
