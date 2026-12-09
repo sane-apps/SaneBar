@@ -42,6 +42,121 @@ appstore:
   use_sparkle: false   # App Store build ships without Sparkle; updates come from the App Store
   encryption_exempt: true
   privacy_manifest: true
+  app_id: "6759464256"
+  platforms: [macos, ios]
+  scheme: SaneBar
+  ios_scheme: SaneBariOS
+  # SaneBar 3 is paid up front. There is no in-app purchase in the app.
+  iap_policy: none
+  iap:
+    submission: omit
+  retired_product_ids:
+    - com.sanebar.app.pro.unlock
+  name: "SaneBar: Calm Safari Feeds"
+  category: public.app-category.productivity
+  age_rating: "4+"
+  age_rating_declaration:
+    parentalControls: true
+    sharedLocation: false
+    datingAndRelationships: false
+  copyright: "2026 SaneApps"
+  content_rights_declaration: DOES_NOT_USE_THIRD_PARTY_CONTENT
+  export_compliance:
+    uses_non_exempt_encryption: false
+    exemption_reason: "SaneBar uses no encryption beyond what Apple's operating systems provide."
+  privacy_policy_url: "https://sanebar.com/privacy"
+  support_url: "https://sanebar.com/support"
+  marketing_url: "https://sanebar.com"
+  metadata:
+    macos:
+      subtitle: "Calm feeds in Safari"
+      promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on Mac, iPhone and iPad. No subscription, no account, no tracking."
+      description: |-
+        Open YouTube for one video, not forty minutes of Shorts.
+
+        SaneBar is a Safari extension for Mac, iPhone and iPad. It hides YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" tab, and the Reddit and LinkedIn home feeds in Safari. Search, subscriptions, playlists and messages stay.
+
+        - YouTube: hide Shorts from Home, search and tabs, and open any /shorts link in the normal player. You can also hide the home feed, sidebar recommendations, end screens and comments.
+        - Instagram: hide Reels and Explore, and suggested posts.
+        - Facebook: hide Reels.
+        - X: hide the "For you" feed.
+        - Reddit: hide the home feed.
+        - LinkedIn: hide the home feed.
+        - Kids Lock: a 4-digit PIN stored in your Keychain locks SaneBar's settings. Pair it with Screen Time so the extension stays on.
+        - Focus Hours: choose the hours when feeds disappear.
+        - No SaneApps account.
+        - One purchase for Mac, iPhone and iPad.
+
+        PRIVACY
+        No analytics, no tracking, no SaneApps servers. Source-available under PolyForm Shield 1.0.0.
+
+        HONEST LIMIT
+        SaneBar works inside Safari. iOS does not let extensions change other apps, so SaneBar cannot hide Shorts in the native YouTube app. A built-in Screen Time guide shows how to hide that app on a child's device.
+
+        ABOUT THE NAME
+        This SaneBar is the Safari extension. The older SaneBar, a menu bar manager for the Mac, is a different app.
+      keywords: "feed,blocker,focus,kids,parental,screen time,doomscroll,distraction,extension,algorithm,scrolling"
+      whats_new: "SaneBar is now a Safari extension for Mac, iPhone and iPad that hides YouTube Shorts, Instagram Reels and endless feeds. No subscription, no account, no tracking."
+      support_url: "https://sanebar.com/support"
+      marketing_url: "https://sanebar.com"
+    ios:
+      subtitle: "Calm feeds in Safari"
+      promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on Mac, iPhone and iPad. No subscription, no account, no tracking."
+      description: |-
+        Open YouTube for one video, not forty minutes of Shorts.
+
+        SaneBar is a Safari extension for Mac, iPhone and iPad. It hides YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" tab, and the Reddit and LinkedIn home feeds in Safari. Search, subscriptions, playlists and messages stay.
+
+        - YouTube: hide Shorts from Home, search and tabs, and open any /shorts link in the normal player. You can also hide the home feed, sidebar recommendations, end screens and comments.
+        - Instagram: hide Reels and Explore, and suggested posts.
+        - Facebook: hide Reels.
+        - X: hide the "For you" feed.
+        - Reddit: hide the home feed.
+        - LinkedIn: hide the home feed.
+        - Kids Lock: a 4-digit PIN stored in your Keychain locks SaneBar's settings. Pair it with Screen Time so the extension stays on.
+        - Focus Hours: choose the hours when feeds disappear.
+        - No SaneApps account.
+        - One purchase for Mac, iPhone and iPad.
+
+        PRIVACY
+        No analytics, no tracking, no SaneApps servers. Source-available under PolyForm Shield 1.0.0.
+
+        HONEST LIMIT
+        SaneBar works inside Safari. iOS does not let extensions change other apps, so SaneBar cannot hide Shorts in the native YouTube app. A built-in Screen Time guide shows how to hide that app on a child's device.
+
+        ABOUT THE NAME
+        This SaneBar is the Safari extension. The older SaneBar, a utility for the Mac, is a different app.
+      keywords: "feed,blocker,focus,kids,parental,screen time,doomscroll,distraction,extension,algorithm,scrolling"
+      whats_new: "SaneBar is now a Safari extension for Mac, iPhone and iPad that hides YouTube Shorts, Instagram Reels and endless feeds. No subscription, no account, no tracking."
+      support_url: "https://sanebar.com/support"
+      marketing_url: "https://sanebar.com"
+  review_notes: |-
+    SaneBar is a Safari web extension for Mac, iPhone and iPad, delivered in this container app. It is one paid purchase ($4.99) with no account, no in-app purchase and no subscription. Every feature is included. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Hours).
+
+    This version replaces an earlier SaneBar Mac submission (2.1.24) on this record that was never released. The in-app purchase record left over from that submission ("SaneBar Pro Unlock") is retired: it is not offered, not in this build and not part of this submission.
+
+    No login, demo account or external service is needed. SaneBar does zero tracking: the extension does not collect data or contact any SaneApps server. It asks Safari only for these site hosts, and nothing broader: youtube.com, instagram.com, facebook.com, x.com, twitter.com, reddit.com and linkedin.com. The Kids Lock PIN is stored only as a salted hash in this device's Keychain.
+
+    How to test
+    First launch shows a short setup guide that walks through turning on the extension; every screen has a Skip button. Mac: open SaneBar, follow the on-screen step to open Safari > Settings > Extensions and tick SaneBar, and allow it on all websites. iPhone/iPad: open SaneBar, then Settings > Apps > Safari > Extensions > SaneBar > On, and allow all websites.
+    1. In Safari, open youtube.com: the Shorts shelf and the Shorts tab are hidden. Regular videos still play.
+    2. In the SaneBar app, Sites tab, turn on "Hide Reddit home feed", then open reddit.com: the home feed is hidden, and posts opened by direct link still show.
+    3. Instagram Reels, Facebook Reels, X "For you" and LinkedIn feed hiding work the same way on those sites after sign-in with any account. Steps 1 and 2 (YouTube and Reddit) need no sign-in and are enough to see the core behavior.
+    4. In Safari, open the SaneBar toolbar button: the current site's switches are listed. Turn one off and reload to see the feed return.
+    5. Kids Lock: there is no default PIN. In the app, set any 4-digit PIN (for example 1234), then open Safari. The switches can't be changed without the PIN. After 5 consecutive wrong PINs, entry pauses for 30 seconds; further wrong PINs extend the pause to 1 minute, then 5 minutes, then 15 minutes.
+    6. Focus Hours: in the app, set a schedule that includes the current time. Feeds stay hidden during those hours.
+
+    Other notes
+    - The sanebar:// URL scheme only switches the app between its tabs.
+    - On first launch on a Mac, the app removes a leftover "open at login" setting from the retired menu-bar app that used the same bundle ID.
+    - Settings stay on the device (shared between the app and its Safari extension on the same device). Nothing is sent to SaneApps. iCloud sync is not in this build.
+
+    Tested on: Mac mini M1, macOS 27.2.1, Safari 27.2; iPhone and iPad, iOS/iPadOS 27.0; build 3.0.0 (3001).
+    Works the same in all regions.
+  screenshots:
+    macos: outputs/appstore-screenshots/mac/*.png
+    ios: outputs/appstore-screenshots/iphone/*.png
+    ipad: outputs/appstore-screenshots/ipad/*.png
 
 website: true
 website_domain: sanebar.com
