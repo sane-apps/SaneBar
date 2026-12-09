@@ -482,6 +482,44 @@
       }
     }
 
+    /* Demo video section, just below the hero: 16x9 on desktop, 9x16 on mobile */
+    .demo-video {
+      padding: 8px 0 72px;
+    }
+    .demo-video-frame {
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--navy-deep);
+      border: 1px solid var(--border);
+      box-shadow: 0 26px 64px -28px rgba(19, 33, 46, 0.22), 0 2px 6px rgba(19, 33, 46, 0.04);
+    }
+    .demo-video-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .demo-video-wide {
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+    }
+    .demo-video-tall {
+      display: none;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+    }
+    @media (max-width: 694px) {
+      .demo-video {
+        padding: 0 0 56px;
+      }
+      .demo-video-wide {
+        display: none;
+      }
+      .demo-video-tall {
+        display: block;
+      }
+    }
+
     .hero-actions {
       display: flex;
       flex-direction: column;
@@ -1589,6 +1627,21 @@
     </section>
 
     <div id="features" aria-hidden="true"></div>
+
+  <section class="demo-video" id="demo" aria-label="SaneBar demo video">
+      <div class="container">
+        <div class="demo-video-frame demo-video-wide">
+          <video controls playsinline preload="metadata" poster="/videos/sanebar-demo-poster-16x9.webp" width="1920" height="1080">
+            <source src="/videos/sanebar-demo-16x9.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="demo-video-frame demo-video-tall">
+          <video controls playsinline preload="metadata" poster="/videos/sanebar-demo-poster-9x16.webp" width="1080" height="1920">
+            <source src="/videos/sanebar-demo-9x16.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
   <section class="band" id="how-it-works">
       <div class="container story-grid">
         <div>
