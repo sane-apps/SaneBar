@@ -1,0 +1,677 @@
+---
+version: 1
+app: SaneBar
+evidence_policy: >-
+  This file lists what a SaneBar 3 customer can press and what must happen. It records no results. Scripts/customer_ui_action_sweep.rb
+  drives the real app and Safari on the Mac mini, and its receipt counts a step only when the driver log shows it.
+runner: Scripts/customer_ui_action_sweep.rb
+actions:
+- id: main-switch
+  title: Main switch pauses and resumes protection
+  surfaces:
+  - SaneBar Mac app window
+  - Header
+  steps:
+  - Open the Sites tab.
+  - Click the main switch once.
+  - Click the main switch again.
+  assertions:
+  - The switch moves on each click.
+  - 'The header status reads Status: Paused when off and Status: Active when on.'
+  - The subtitle says All rules paused while off.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - layout_visual_regression
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - The main switch is on before the action (the sweep turns it on first if it was off and restores it at the end).
+  user_inputs:
+  - Click the main switch twice.
+  expected_outputs:
+  - 'The main switch changes position and the status line reads Status: Paused.'
+  - 'The second click turns protection back on and the status line reads Status: Active.'
+- id: focus-schedule-modes
+  title: Focus Schedule modes switch and show their hours
+  surfaces:
+  - SaneBar Mac app window
+  - Sites tab
+  - Focus Schedule card
+  steps:
+  - Open the Sites tab.
+  - Click Daily in Focus Schedule.
+  - Click Weekdays.
+  - Click Weekends.
+  - Click Always On.
+  - Click the mode that was selected before the test.
+  assertions:
+  - Each mode shows its own summary text.
+  - Hour rows show only for the timed modes.
+  - The mode in use before the test is selected again.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - persistence_or_relaunch_reset
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+  user_inputs:
+  - Click Daily, Weekdays, Weekends and Always On in Focus Schedule.
+  expected_outputs:
+  - The schedule summary under the buttons matches the chosen mode.
+  - Start and End hour rows appear for Daily, Weekdays and Weekends and disappear for Always On.
+  - The original mode is selected again at the end.
+- id: sites-youtube-switches
+  title: YouTube switch group in the Sites tab
+  surfaces:
+  - SaneBar Mac app window
+  - Sites tab
+  - YouTube card
+  steps:
+  - Open the Sites tab.
+  - Flip each YouTube switch to the other position.
+  - Flip each YouTube switch back.
+  - Turn the YouTube section off, then on again.
+  assertions:
+  - All six YouTube switches move both ways.
+  - The barred count follows.
+  - The section switch hides and shows its rows.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - state_count_drift
+  - layout_visual_regression
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - The YouTube section is on (otherwise its rows are hidden and the action fails with that reason).
+  user_inputs:
+  - Click each YouTube switch, then click it again.
+  - Turn the YouTube section off and on.
+  expected_outputs:
+  - Each YouTube switch changes position when clicked.
+  - The barred count in the header follows the switches.
+  - Each YouTube switch returns to its original position.
+  - Turning the YouTube section off hides its switches; turning it on shows them again with their settings kept.
+- id: sites-instagram-switches
+  title: Instagram switch group in the Sites tab
+  surfaces:
+  - SaneBar Mac app window
+  - Sites tab
+  - Instagram card
+  steps:
+  - Open the Sites tab.
+  - Flip each Instagram switch to the other position.
+  - Flip each Instagram switch back.
+  - Turn the Instagram section off, then on again.
+  assertions:
+  - All three Instagram switches move both ways.
+  - The barred count follows.
+  - The section switch hides and shows its rows.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - state_count_drift
+  - layout_visual_regression
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - The Instagram section is on (otherwise its rows are hidden and the action fails with that reason).
+  user_inputs:
+  - Click each Instagram switch, then click it again.
+  - Turn the Instagram section off and on.
+  expected_outputs:
+  - Each Instagram switch changes position when clicked.
+  - The barred count in the header follows the switches.
+  - Each Instagram switch returns to its original position.
+  - Turning the Instagram section off hides its switches; turning it on shows them again with their settings kept.
+- id: sites-facebook-x-reddit-linkedin-switches
+  title: Facebook, X, Reddit and LinkedIn switch group in the Sites tab
+  surfaces:
+  - SaneBar Mac app window
+  - Sites tab
+  - Facebook, X, Reddit & LinkedIn card
+  steps:
+  - Open the Sites tab.
+  - Flip the Facebook, X, Reddit and LinkedIn switches to the other position.
+  - Flip them back.
+  assertions:
+  - All four switches move both ways.
+  - The barred count follows.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - state_count_drift
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+  user_inputs:
+  - Click each of the four switches, then click it again.
+  expected_outputs:
+  - Each switch changes position when clicked.
+  - The barred count in the header follows the switches.
+  - Each switch returns to its original position.
+- id: relaunch-keeps-switches
+  title: A switch change survives quitting and reopening the app
+  surfaces:
+  - SaneBar Mac app window
+  - Sites tab
+  steps:
+  - Flip Hide Reddit home feed in the Sites tab.
+  - Quit SaneBar and open it again.
+  - Check the Hide Reddit home feed switch.
+  - Put the switch back.
+  assertions:
+  - The changed switch keeps its new position after a relaunch.
+  - The sweep puts it back afterwards.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - persistence_or_relaunch_reset
+  - data_loss_or_unexpected_mutation
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+  user_inputs:
+  - Click Hide Reddit home feed.
+  - Quit SaneBar and open it again.
+  - Click Hide Reddit home feed again.
+  expected_outputs:
+  - The switch changes position.
+  - After the relaunch the switch keeps the new position.
+  - The switch returns to its original position.
+- id: setup-tab
+  title: Setup tab shows Safari setup, the guide button, storage and privacy
+  surfaces:
+  - SaneBar Mac app window
+  - Setup tab
+  steps:
+  - Open the Setup tab.
+  - Read the Safari, setup guide, storage and privacy sections.
+  assertions:
+  - Open Safari Settings, Show setup guide, the version line and both links are present.
+  - The Guides & Help and Email Support links are checked for presence only; clicking them leaves the app.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - permission_recovery_dead_end
+  - layout_visual_regression
+  - docs_promise_drift
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+  user_inputs:
+  - Click the Setup tab.
+  expected_outputs:
+  - The Safari section shows an Open Safari Settings button.
+  - The Show setup guide button is present.
+  - The storage and privacy sections show the version, Guides & Help and Email Support.
+- id: guide-welcome-skip
+  title: Setup guide opens on its welcome screen, and Skip closes it
+  surfaces:
+  - SaneBar Mac app window
+  - Setup guide, screen 1
+  steps:
+  - Open the Setup tab and click Show setup guide.
+  - Read the first screen.
+  - Click Skip.
+  assertions:
+  - The welcome text shows.
+  - Skip and Let's go show; Back does not.
+  - Skip closes the guide from the welcome screen.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - layout_visual_regression
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - The guide is closed at the start (the probe closes it if it was open at launch).
+  user_inputs:
+  - Click Setup, then Show setup guide.
+  - Click Skip.
+  expected_outputs:
+  - The guide opens on its welcome screen.
+  - The welcome screen has Skip and Let's go, and no Back button.
+  - Skip closes the guide at once.
+- id: guide-sites-screen
+  title: Setup guide screen 2 (the six sites) and the Back button
+  surfaces:
+  - SaneBar Mac app window
+  - Setup guide, screens 1 and 2
+  steps:
+  - Click Show setup guide again, then Let's go.
+  - Read the second screen.
+  - Click Back.
+  - Click Let's go again.
+  assertions:
+  - The Six sites. Calmer. screen shows with Back and Next.
+  - Back goes to the previous screen and the guide can move forward again.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - layout_visual_regression
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+  user_inputs:
+  - Click Show setup guide.
+  - Click Let's go.
+  - Click Back.
+  - Click Let's go.
+  expected_outputs:
+  - The second screen, Six sites. Calmer., appears.
+  - Back and Next buttons are shown.
+  - Back returns to the welcome screen.
+  - Let's go moves forward again.
+- id: guide-turn-on-screen
+  title: 'Setup guide screen 3: Open Safari Settings'
+  surfaces:
+  - SaneBar Mac app window
+  - Setup guide, screen 3
+  - Safari Settings, Extensions pane
+  steps:
+  - Click Next.
+  - Click Open Safari Settings.
+  - Close Safari Settings and return to SaneBar.
+  assertions:
+  - Open Safari Settings opens Safari's Extensions pane listing SaneBar.
+  - Closing it returns to the same guide screen.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - permission_recovery_dead_end
+  - external_integration_stub
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - Safari is installed; the sweep closes the Settings window it opens with Command-W.
+  user_inputs:
+  - Click Next.
+  - Click Open Safari Settings.
+  expected_outputs:
+  - The third screen, Turn it on, offers Open Safari Settings.
+  - Open Safari Settings opens Safari's Extensions settings with SaneBar listed.
+  - SaneBar comes back on the same guide screen.
+- id: guide-privacy-screen
+  title: 'Setup guide screen 4: Safari''s warning and the privacy promise'
+  surfaces:
+  - SaneBar Mac app window
+  - Setup guide, screen 4
+  steps:
+  - Click Next.
+  - Read the fourth screen.
+  assertions:
+  - The About Safari's warning screen and the privacy link show. The link is not clicked (it opens a web page).
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - docs_promise_drift
+  - layout_visual_regression
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+  user_inputs:
+  - Click Next.
+  expected_outputs:
+  - The fourth screen explains Safari's permission warning.
+  - A link to the privacy promise is shown.
+- id: guide-all-set-done
+  title: Setup guide screen 5 and Done
+  surfaces:
+  - SaneBar Mac app window
+  - Setup guide, screen 5
+  steps:
+  - Click Next.
+  - Click Done.
+  assertions:
+  - The last screen matches what Safari reports about the extension (You're all set or Waiting for Safari).
+  - Done closes the guide.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - permission_recovery_dead_end
+  - activation_noop
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+  user_inputs:
+  - Click Next.
+  - Click Done.
+  expected_outputs:
+  - The last screen says You're all set when Safari reports the extension on, and Waiting for Safari when it is off.
+  - The last screen has Done and no Skip.
+  - Done closes the guide and shows the Setup tab again.
+- id: safari-popup-switches
+  title: Safari toolbar popup lists and changes the current site's switches
+  surfaces:
+  - Safari toolbar
+  - SaneBar popup on youtube.com
+  steps:
+  - Open youtube.com in a new Safari tab.
+  - Click the SaneBar button in the Safari toolbar.
+  - Flip Hide comments in the popup.
+  - Close the popup and open it again.
+  - Flip Hide comments back.
+  assertions:
+  - The popup names YouTube as the current site and lists its six switches.
+  - A switch changed in the popup is still changed after the popup is reopened.
+  - The sweep puts it back.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: runtime_visual
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - external_integration_stub
+  - persistence_or_relaunch_reset
+  - activation_noop
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - SaneBar is ticked in Safari > Settings > Extensions and its button is in the Safari toolbar.
+    - The YouTube section is on (the probe reads Hide comments from it).
+    - The sweep opens youtube.com in a new tab and closes that tab at the end.
+  user_inputs:
+  - Click the SaneBar toolbar button on youtube.com.
+  - Click Hide comments in the popup, reopen the popup, click it again.
+  expected_outputs:
+  - The SaneBar popup opens and names the current site.
+  - The popup lists the YouTube switches and no Kids Lock banner.
+  - The switch changes position in the popup.
+  - After closing and reopening the popup the switch keeps the new position.
+  - The switch returns to its original position.
+- id: kids-lock-set-pin
+  title: 'Kids Lock: set a 4-digit PIN'
+  surfaces:
+  - SaneBar Mac app window
+  - Kids Lock tab
+  - PIN pad sheet
+  steps:
+  - Open the Kids Lock tab and click Set 4-Digit Kids Lock PIN.
+  - Enter a 4-digit PIN on the keypad.
+  - Enter the same PIN again.
+  assertions:
+  - The PIN pad asks twice.
+  - Kids Lock turns on at once.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - data_loss_or_unexpected_mutation
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - No Kids Lock PIN is set when the sweep starts (the probe stops the run otherwise).
+    - The PIN is entered on the on-screen keypad (the sheet has no text field).
+  user_inputs:
+  - Click Set 4-Digit Kids Lock PIN.
+  - Enter the test PIN 2580 twice on the keypad.
+  expected_outputs:
+  - The PIN pad asks for the PIN and then for the same PIN again.
+  - >-
+    Kids Lock turns on: the tab says Kids Lock is Active, the status line says Status: PIN Locked, and Unlock with PIN appears.
+- id: kids-lock-switches-locked
+  title: 'Kids Lock: switches, main switch and schedule are locked'
+  surfaces:
+  - SaneBar Mac app window
+  - Sites tab while locked
+  - PIN pad sheet
+  steps:
+  - Open the Sites tab while Kids Lock is on.
+  - Click Hide Reddit home feed.
+  - Click the main switch.
+  - Click a different Focus Schedule mode.
+  assertions:
+  - A locked switch and the main switch do not move and ask for the PIN.
+  - Schedule buttons are disabled.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - data_loss_or_unexpected_mutation
+  - activation_noop
+  - docs_promise_drift
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - Kids Lock was turned on by kids-lock-set-pin.
+  user_inputs:
+  - Click Hide Reddit home feed.
+  - Click the main switch.
+  - Click a Focus Schedule mode.
+  - Click Cancel on the PIN pad.
+  expected_outputs:
+  - The Sites tab shows the Kids Lock is ON banner.
+  - Clicking a switch while locked does not change it.
+  - Clicking a switch while locked asks for the PIN.
+  - Focus Schedule buttons are disabled and the schedule does not change.
+- id: safari-popup-kids-lock
+  title: 'Kids Lock: the Safari popup is read-only'
+  surfaces:
+  - Safari toolbar
+  - SaneBar popup on youtube.com while locked
+  steps:
+  - With Kids Lock on, open the SaneBar popup in Safari.
+  - Click Hide comments in the popup.
+  - Close the popup.
+  assertions:
+  - 'The popup shows the Kids Lock banner and Status: PIN Locked.'
+  - A popup switch does not move.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - data_loss_or_unexpected_mutation
+  - external_integration_stub
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - SaneBar is ticked in Safari > Settings > Extensions and its button is in the Safari toolbar.
+    - Kids Lock was turned on by kids-lock-set-pin.
+  user_inputs:
+  - Click the SaneBar toolbar button.
+  - Click Hide comments in the popup.
+  expected_outputs:
+  - 'The popup shows the Kids Lock banner and Status: PIN Locked.'
+  - The popup switches cannot be changed while Kids Lock is on.
+- id: kids-lock-wrong-pin-pause
+  title: 'Kids Lock: five wrong PINs pause PIN entry'
+  surfaces:
+  - SaneBar Mac app window
+  - Kids Lock tab
+  - PIN pad sheet
+  steps:
+  - Open the Kids Lock tab and click Unlock with PIN.
+  - Enter a wrong PIN four times.
+  - Enter a wrong PIN a fifth time.
+  assertions:
+  - Wrong PINs count down the tries left.
+  - The fifth wrong PIN starts a 30-second pause and disables the keypad.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - docs_promise_drift
+  - data_loss_or_unexpected_mutation
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - Kids Lock is on with the test PIN.
+  user_inputs:
+  - Click Unlock with PIN.
+  - Enter the wrong PIN 1111 five times.
+  expected_outputs:
+  - The PIN pad opens for unlocking.
+  - Each wrong PIN shows how many tries are left before a pause.
+  - The fifth wrong PIN pauses PIN entry for 30 seconds with Too many wrong PINs.
+- id: kids-lock-unlock
+  title: 'Kids Lock: unlock with the correct PIN after the pause'
+  surfaces:
+  - SaneBar Mac app window
+  - Kids Lock tab
+  - PIN pad sheet
+  steps:
+  - Wait for the pause to end.
+  - Enter the correct PIN.
+  assertions:
+  - The pause ends by itself.
+  - The correct PIN turns Kids Lock off.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - permission_recovery_dead_end
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - PIN entry is paused after five wrong PINs.
+  user_inputs:
+  - Wait 31 seconds.
+  - Enter the test PIN 2580.
+  expected_outputs:
+  - The pause ends on its own.
+  - >-
+    The correct PIN unlocks: the tab says Kids Lock is Off, Remove PIN appears, and the status line no longer says PIN Locked.
+- id: kids-lock-remove-pin
+  title: 'Kids Lock: remove the PIN'
+  surfaces:
+  - SaneBar Mac app window
+  - Kids Lock tab
+  - PIN pad sheet
+  steps:
+  - Click Remove PIN.
+  - Enter the PIN.
+  assertions:
+  - Remove PIN asks for the current PIN and clears it.
+  evidence:
+  - One driver screenshot taken during this action (unique file per action)
+  - Driver log lines for every click and check in this action
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - activation_noop
+  - data_loss_or_unexpected_mutation
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
+    - Kids Lock is off with the test PIN still saved.
+  user_inputs:
+  - Click Remove PIN.
+  - Enter the test PIN 2580.
+  expected_outputs:
+  - The PIN pad asks for the current PIN.
+  - 'The PIN is removed: Set 4-Digit Kids Lock PIN appears again and Remove PIN is gone.'
