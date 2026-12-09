@@ -1,6 +1,6 @@
 import Foundation
 import Observation
-#if os(macOS)
+#if os(macOS) || os(iOS)
 import SafariServices
 #endif
 
@@ -347,10 +347,39 @@ public final class SaneBarStore {
                 }
             }
         }
+        #elseif os(iOS)
+        // iOS 26.2 and later can report the extension's switch. Earlier systems cannot, so the
+        // screens fall back to asking the person.
+        if #available(iOS 26.2, *) {
+            Self.fetchSafariExtensionEnabledOnIOS(identifier: SaneBarSharedStorage.extensionBundleID) { [weak self] isEnabled in
+                Task { @MainActor [weak self] in
+                    guard let self else { return }
+                    if let isEnabled {
+                        self.safariExtensionState = isEnabled ? .enabled : .disabled
+                    } else {
+                        self.safariExtensionState = .unknown
+                    }
+                }
+            }
+        } else {
+            safariExtensionState = .unknown
+        }
         #else
         safariExtensionState = .unknown
         #endif
     }
+
+    #if os(iOS)
+    @available(iOS 26.2, *)
+    private nonisolated static func fetchSafariExtensionEnabledOnIOS(
+        identifier: String,
+        completion: @escaping @Sendable (Bool?) -> Void
+    ) {
+        SFSafariExtensionManager.getStateOfExtension(withIdentifier: identifier) { state, _ in
+            completion(state?.isEnabled)
+        }
+    }
+    #endif
 
     public func openSafariExtensionPreferences() {
         #if os(macOS)

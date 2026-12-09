@@ -27,6 +27,8 @@ enum SaneBarPalette {
 /// Tactile Deep Logo Navy + glowing #62F8FF thumb switch (echoes the SaneBar logo & web workbench).
 struct SaneBarSwitchStyle: ToggleStyle {
     var locked: Bool = false
+    /// 1 on Mac and iPhone; larger on iPad so the control matches iPad type.
+    var scale: CGFloat = 1
 
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 12) {
@@ -40,7 +42,7 @@ struct SaneBarSwitchStyle: ToggleStyle {
                 ZStack(alignment: configuration.isOn ? .trailing : .leading) {
                     Capsule()
                         .fill(configuration.isOn ? SaneBarPalette.navy : SaneBarPalette.switchOff)
-                        .frame(width: 50, height: 30)
+                        .frame(width: 50 * scale, height: 30 * scale)
                         .overlay(
                             Capsule()
                                 .stroke(
@@ -51,7 +53,7 @@ struct SaneBarSwitchStyle: ToggleStyle {
 
                     Circle()
                         .fill(configuration.isOn ? SaneBarPalette.teal : Color.white)
-                        .frame(width: 24, height: 24)
+                        .frame(width: 24 * scale, height: 24 * scale)
                         .shadow(
                             color: configuration.isOn
                                 ? SaneBarPalette.teal.opacity(0.55)
@@ -62,12 +64,17 @@ struct SaneBarSwitchStyle: ToggleStyle {
                         .overlay {
                             if locked {
                                 Image(systemName: "lock.fill")
-                                    .font(.system(size: 10, weight: .bold))
+                                    .font(.system(size: 10 * scale, weight: .bold))
                                     .foregroundStyle(SaneBarPalette.navyDeep)
                             }
                         }
-                        .padding(3)
+                        .padding(3 * scale)
                 }
+                #if os(iOS)
+                // The drawn switch is 30 points tall; a finger needs 44.
+                .frame(minWidth: 56, minHeight: 44)
+                .contentShape(Rectangle())
+                #endif
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(.isButton)

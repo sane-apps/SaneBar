@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
 
 enum SaneBarTab: String, CaseIterable, Identifiable {
     case sites = "Sites"
@@ -52,10 +55,19 @@ private enum DebugTabBridge {
 
 struct ContentView: View {
     @Bindable var store: SaneBarStore
-    @State private var selectedTab: SaneBarTab = .sites
-    @State private var activePINMode: PINPadMode?
-    private let onboardingOptions = OnboardingLaunchOptions(arguments: ProcessInfo.processInfo.arguments)
-    @State private var showingOnboarding: Bool
+    @State var selectedTab: SaneBarTab = .sites
+    @State var activePINMode: PINPadMode?
+    let onboardingOptions = OnboardingLaunchOptions(arguments: ProcessInfo.processInfo.arguments)
+    @State var showingOnboarding: Bool
+    /// iPhone and iPad only: the site whose switches the iPad shows first, the site rows the iPhone
+    /// has opened, and whether the iPad's built-in PIN pad is asking for the PIN in order to remove it.
+    #if os(iOS)
+    @State var selectedSite: SaneBarSite = .youtube
+    @State var expandedSites: Set<SaneBarSite> = []
+    @State var padRemovingPIN = false
+    #endif
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
+    @Environment(\.scenePhase) var scenePhase
 
     init(store: SaneBarStore) {
         self.store = store
@@ -66,27 +78,7 @@ struct ContentView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            topStatusHero
-            tabPickerBar
-            ScrollView {
-                VStack(spacing: 20) {
-                    switch selectedTab {
-                    case .sites:
-                        sitesTab
-                    case .kidsLock:
-                        kidsLockTab
-                    case .setup:
-                        setupTab
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 20)
-                .frame(maxWidth: 760)
-                .frame(maxWidth: .infinity)
-            }
-            .background(SaneBarPalette.surface)
-        }
+        rootLayout
         .background(SaneBarPalette.canvas)
         .overlay {
             if showingOnboarding {
@@ -94,8 +86,17 @@ struct ContentView: View {
                     .transition(.opacity)
             }
         }
-        #if os(macOS)
+        // Every surface uses the fixed light palette, so system controls (steppers, the iPhone tab bar)
+        // must not switch to their dark look underneath it.
         .preferredColorScheme(.light)
+        #if os(iOS)
+        .onChange(of: scenePhase) { _, phase in
+            // Coming back from Settings or Safari: pick up the extension's switch and any change made in the popup.
+            if phase == .active {
+                store.refreshSafariExtensionState()
+                store.reloadFromStorage()
+            }
+        }
         #endif
         .onAppear {
             #if DEBUG
@@ -114,15 +115,12 @@ struct ContentView: View {
                 mode: mode,
                 remainingPauseSeconds: { store.remainingPINPauseSeconds(at: $0) }
             ) { pin in
-                switch mode {
-                case .createNew:
-                    return store.enableKidsLock(withNewPIN: pin) ? .verified : .invalidOrNotConfigured
-                case .unlock:
-                    return store.attemptUnlockKidsLock(withPIN: pin)
-                case .removePIN:
-                    return store.attemptRemoveKidsLockPIN(verifyingCurrentPIN: pin)
-                }
+                handlePIN(pin, for: mode)
             }
+            #if os(iOS)
+            .presentationDetents([.large])
+            .presentationDragIndicator(.visible)
+            #endif
         }
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: DebugTabBridge.notification)) { note in
@@ -150,9 +148,74 @@ struct ContentView: View {
         }
     }
 
+    // MARK: - One layout per device
+
+    /// Mac: one window column. iPhone: header plus the standard bottom tab bar.
+    /// iPad at full width: sidebar and detail. An iPad in a narrow Split View gets the iPhone layout.
+    @ViewBuilder var rootLayout: some View {
+        #if os(iOS)
+        if isPad { padLayout } else { phoneLayout }
+        #else
+        macLayout
+        #endif
+    }
+
+    var macLayout: some View {
+        VStack(spacing: 0) {
+            topStatusHero
+            tabPickerBar
+            ScrollView {
+                VStack(spacing: 20) {
+                    switch selectedTab {
+                    case .sites:
+                        sitesTab
+                    case .kidsLock:
+                        kidsLockTab
+                    case .setup:
+                        setupTab
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 20)
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
+            }
+            .background(SaneBarPalette.surface)
+        }
+    }
+
+    /// True only on an iPad that has room for two panes.
+    var isPad: Bool {
+        #if os(iOS)
+        return UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
+        #else
+        return false
+        #endif
+    }
+
+    /// Type size for this device: unchanged on Mac and iPhone, a fifth larger on iPad.
+    func fs(_ size: CGFloat) -> CGFloat {
+        isPad ? (size * 1.2).rounded() : size
+    }
+
+    var switchStyle: SaneBarSwitchStyle {
+        SaneBarSwitchStyle(locked: store.isKidsLocked, scale: isPad ? 1.2 : 1)
+    }
+
+    func handlePIN(_ pin: String, for mode: PINPadMode) -> PINVerificationResult {
+        switch mode {
+        case .createNew:
+            return store.enableKidsLock(withNewPIN: pin) ? .verified : .invalidOrNotConfigured
+        case .unlock:
+            return store.attemptUnlockKidsLock(withPIN: pin)
+        case .removePIN:
+            return store.attemptRemoveKidsLockPIN(verifyingCurrentPIN: pin)
+        }
+    }
+
     // MARK: - Top Protective Status Bar (always clear at a glance)
 
-    private var topStatusHero: some View {
+    var topStatusHero: some View {
         VStack(spacing: 14) {
             HStack(spacing: 12) {
                 SaneBarLogoMark(size: 42)
@@ -160,7 +223,7 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
                         Text("SaneBar")
-                            .font(.system(size: 21, weight: .heavy, design: .rounded))
+                            .font(.system(size: fs(21), weight: .heavy, design: .rounded))
                             .foregroundStyle(Color.white)
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
@@ -169,7 +232,7 @@ struct ContentView: View {
                             .fixedSize(horizontal: true, vertical: false)
                     }
                     Text(statusSubtitle)
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: fs(13), weight: .medium))
                         .foregroundStyle(Color.white)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
@@ -181,7 +244,7 @@ struct ContentView: View {
                     EmptyView()
                 }
                 .labelsHidden()
-                .toggleStyle(SaneBarSwitchStyle(locked: store.isKidsLocked))
+                .toggleStyle(switchStyle)
                 .accessibilityLabel("Master SaneBar Protection")
             }
 
@@ -190,14 +253,14 @@ struct ContentView: View {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(SaneBarPalette.teal)
                     Text("Safari extension is turned off. Enable it once to bar Shorts and Reels.")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: fs(13), weight: .medium))
                         .foregroundStyle(Color.white)
                     Spacer()
                     #if os(macOS)
                     Button("Enable in Safari") {
                         store.openSafariExtensionPreferences()
                     }
-                    .font(.system(size: 13, weight: .bold))
+                    .font(.system(size: fs(13), weight: .bold))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 7)
                     .background(SaneBarPalette.teal)
@@ -208,7 +271,7 @@ struct ContentView: View {
                     Button("See 3 Steps") {
                         selectedTab = .setup
                     }
-                    .font(.system(size: 13, weight: .bold))
+                    .font(.system(size: fs(13), weight: .bold))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 7)
                     .background(SaneBarPalette.teal)
@@ -227,13 +290,13 @@ struct ContentView: View {
         .background(SaneBarPalette.navyGradient)
     }
 
-    private var statusIndicator: some View {
+    var statusIndicator: some View {
         HStack(spacing: 5) {
             Circle()
                 .fill(store.settings.globalEnabled ? SaneBarPalette.teal : Color.orange)
                 .frame(width: 8, height: 8)
             Text(store.isKidsLocked ? "Status: PIN Locked" : (store.settings.globalEnabled ? "Status: Active" : "Status: Paused"))
-                .font(.system(size: 12, weight: .bold))
+                .font(.system(size: fs(12), weight: .bold))
                 .foregroundStyle(SaneBarPalette.teal)
         }
         .padding(.horizontal, 10)
@@ -242,7 +305,7 @@ struct ContentView: View {
         .clipShape(Capsule())
     }
 
-    private var statusSubtitle: String {
+    var statusSubtitle: String {
         if !store.settings.globalEnabled {
             return "All rules paused. Flip the switch to bar distractions."
         }
@@ -253,7 +316,7 @@ struct ContentView: View {
 
     // MARK: - Clean Connected Tab Picker
 
-    private var tabPickerBar: some View {
+    var tabPickerBar: some View {
         HStack(spacing: 8) {
             ForEach(SaneBarTab.allCases) { tab in
                 let active = selectedTab == tab
@@ -264,9 +327,9 @@ struct ContentView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: tab.icon)
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: fs(13), weight: .semibold))
                         Text(tab.rawValue)
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.system(size: fs(14), weight: .bold))
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
@@ -286,30 +349,10 @@ struct ContentView: View {
 
     // MARK: - Tab 1: Sites & Focus Schedule
 
-    private var sitesTab: some View {
+    var sitesTab: some View {
         VStack(spacing: 18) {
             if store.isKidsLocked {
-                HStack(spacing: 12) {
-                    Image(systemName: "lock.fill")
-                        .foregroundStyle(SaneBarPalette.teal)
-                    Text("Kids Lock is ON. Unlock with your 4-digit PIN to change switches.")
-                        .font(.system(size: 13.5, weight: .semibold))
-                        .foregroundStyle(Color.white)
-                    Spacer()
-                    Button("Unlock") {
-                        activePINMode = .unlock
-                    }
-                    .font(.system(size: 13, weight: .bold))
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 7)
-                    .background(SaneBarPalette.teal)
-                    .foregroundStyle(SaneBarPalette.navyDeep)
-                    .clipShape(Capsule())
-                    .buttonStyle(.plain)
-                }
-                .padding(14)
-                .background(SaneBarPalette.navyGradient)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                kidsLockedBanner
             }
 
             // Focus Schedule Card
@@ -321,7 +364,7 @@ struct ContentView: View {
                             _ = store.mutate { $0.focusSchedule.mode = mode }
                         } label: {
                             Text(mode.title)
-                                .font(.system(size: 13.5, weight: selected ? .bold : .semibold))
+                                .font(.system(size: fs(13.5), weight: selected ? .bold : .semibold))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 8)
                                 .background(selected ? SaneBarPalette.navy : Color.clear)
@@ -356,7 +399,7 @@ struct ContentView: View {
                 }
 
                 Text(store.settings.focusSchedule.humanSummary)
-                    .font(.system(size: 13))
+                    .font(.system(size: fs(13)))
                     .foregroundStyle(SaneBarPalette.inkMuted)
                     .padding(.top, 4)
             }
@@ -407,28 +450,52 @@ struct ContentView: View {
             }
 
             Text("Saved on this device · Zero tracking · Ruleset \(SaneBarSettings.rulesetVersion)")
-                .font(.system(size: 12.5, weight: .medium))
+                .font(.system(size: fs(12.5), weight: .medium))
                 .foregroundStyle(SaneBarPalette.inkMuted)
                 .padding(.top, 4)
         }
     }
 
+    var kidsLockedBanner: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "lock.fill")
+                .foregroundStyle(SaneBarPalette.teal)
+            Text("Kids Lock is ON. Unlock with your 4-digit PIN to change switches.")
+                .font(.system(size: fs(13.5), weight: .semibold))
+                .foregroundStyle(Color.white)
+            Spacer()
+            Button("Unlock") {
+                activePINMode = .unlock
+            }
+            .font(.system(size: fs(13), weight: .bold))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 7)
+            .background(SaneBarPalette.teal)
+            .foregroundStyle(SaneBarPalette.navyDeep)
+            .clipShape(Capsule())
+            .buttonStyle(.plain)
+        }
+        .padding(14)
+        .background(SaneBarPalette.navyGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
     // MARK: - Tab 2: Kids Lock Security Sanctuary
 
-    private var kidsLockTab: some View {
+    var kidsLockTab: some View {
         VStack(spacing: 18) {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
                     Image(systemName: store.isKidsLocked ? "lock.shield.fill" : "shield.lefthalf.filled")
-                        .font(.system(size: 30))
+                        .font(.system(size: fs(30)))
                         .foregroundStyle(SaneBarPalette.teal)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(store.isKidsLocked ? "Kids Lock is Active" : "Kids Lock is Off")
-                            .font(.system(size: 20, weight: .heavy, design: .rounded))
+                            .font(.system(size: fs(20), weight: .heavy, design: .rounded))
                             .foregroundStyle(Color.white)
                         Text("Protect your toggles with a 4-digit PIN stored in your device Keychain.")
-                            .font(.system(size: 14))
+                            .font(.system(size: fs(14)))
                             .foregroundStyle(Color.white)
                     }
                 }
@@ -438,7 +505,7 @@ struct ContentView: View {
                         Button("Unlock with PIN") {
                             activePINMode = .unlock
                         }
-                        .font(.system(size: 15, weight: .bold))
+                        .font(.system(size: fs(15), weight: .bold))
                         .padding(.horizontal, 20)
                         .padding(.vertical, 11)
                         .background(SaneBarPalette.teal)
@@ -449,7 +516,7 @@ struct ContentView: View {
                         Button("Lock Now") {
                             _ = store.lockWithExistingPIN()
                         }
-                        .font(.system(size: 15, weight: .bold))
+                        .font(.system(size: fs(15), weight: .bold))
                         .padding(.horizontal, 20)
                         .padding(.vertical, 11)
                         .background(SaneBarPalette.teal)
@@ -460,7 +527,7 @@ struct ContentView: View {
                         Button("Remove PIN") {
                             activePINMode = .removePIN
                         }
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: fs(14), weight: .semibold))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 11)
                         .background(Color.white.opacity(0.12))
@@ -471,7 +538,7 @@ struct ContentView: View {
                         Button("Set 4-Digit Kids Lock PIN") {
                             activePINMode = .createNew
                         }
-                        .font(.system(size: 15, weight: .bold))
+                        .font(.system(size: fs(15), weight: .bold))
                         .padding(.horizontal, 20)
                         .padding(.vertical, 11)
                         .background(SaneBarPalette.teal)
@@ -486,53 +553,57 @@ struct ContentView: View {
             .background(SaneBarPalette.navyGradient)
             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
 
-            // Honest 60-Second Screen Time Guide for iPhone & iPad
-            sectionCard(title: "60-Second iPhone & iPad Parent Guide", icon: "ipad.and.iphone") {
-                Text("Safari extensions work inside Safari, not inside the standalone YouTube or Instagram apps. Pair SaneBar with Apple Screen Time so kids always watch calmly in Safari:")
-                    .font(.system(size: 14))
-                    .foregroundStyle(SaneBarPalette.inkMuted)
+            parentGuideCard
+        }
+    }
 
-                guideStep(
-                    number: 1,
-                    title: "Remove the standalone YouTube app",
-                    detail: "Touch and hold the YouTube icon on your child's iPad or iPhone, then tap Remove App."
-                )
-                Divider()
-                guideStep(
-                    number: 2,
-                    title: "Lock App Store installs in Screen Time",
-                    detail: "Open Settings > Screen Time > Content & Privacy Restrictions > App Store Purchases > Installing Apps > Don't Allow."
-                )
-                Divider()
-                guideStep(
-                    number: 3,
-                    title: "Add youtube.com to the Home Screen",
-                    detail: "Open youtube.com in Safari, tap Share > Add to Home Screen, and turn Kids Lock ON above."
-                )
-            }
+    /// Honest 60-second Screen Time guide for iPhone and iPad.
+    var parentGuideCard: some View {
+        sectionCard(title: "60-Second iPhone & iPad Parent Guide", icon: "ipad.and.iphone") {
+            Text("Safari extensions work inside Safari, not inside the standalone YouTube or Instagram apps. Pair SaneBar with Apple Screen Time so kids always watch calmly in Safari:")
+                .font(.system(size: fs(14)))
+                .foregroundStyle(SaneBarPalette.inkMuted)
+
+            guideStep(
+                number: 1,
+                title: "Remove the standalone YouTube app",
+                detail: "Touch and hold the YouTube icon on your child's iPad or iPhone, then tap Remove App."
+            )
+            Divider()
+            guideStep(
+                number: 2,
+                title: "Lock App Store installs in Screen Time",
+                detail: "Open Settings > Screen Time > Content & Privacy Restrictions > App Store Purchases > Installing Apps > Don't Allow."
+            )
+            Divider()
+            guideStep(
+                number: 3,
+                title: "Add youtube.com to the Home Screen",
+                detail: "Open youtube.com in Safari, tap Share > Add to Home Screen, and turn Kids Lock ON above."
+            )
         }
     }
 
     // MARK: - Tab 3: Setup, Sync & Privacy
 
-    private var setupTab: some View {
+    var setupTab: some View {
         VStack(spacing: 18) {
             sectionCard(title: "Enable SaneBar in Safari", icon: "safari.fill") {
                 #if os(macOS)
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(store.safariExtensionState == .enabled ? "Safari extension is enabled" : "Turn on SaneBar in Safari Settings")
-                            .font(.system(size: 15, weight: .bold))
+                            .font(.system(size: fs(15), weight: .bold))
                             .foregroundStyle(SaneBarPalette.navy)
                         Text("Open Safari Extensions, check SaneBar, and click Always Allow on the 6 supported sites.")
-                            .font(.system(size: 13.5))
+                            .font(.system(size: fs(13.5)))
                             .foregroundStyle(SaneBarPalette.inkMuted)
                     }
                     Spacer()
                     Button("Open Safari Settings") {
                         store.openSafariExtensionPreferences()
                     }
-                    .font(.system(size: 13.5, weight: .bold))
+                    .font(.system(size: fs(13.5), weight: .bold))
                     .padding(.horizontal, 16)
                     .padding(.vertical, 9)
                     .background(SaneBarPalette.navy)
@@ -561,46 +632,63 @@ struct ContentView: View {
                 #endif
             }
 
-            sectionCard(title: "Setup Guide", icon: "sparkles") {
-                Button("Show setup guide") { showingOnboarding = true }
-                    .font(.system(size: 14.5, weight: .bold))
-                    .accessibilityIdentifier("setup.showGuide")
-            }
+            setupGuideCard
+            savedOnDeviceCard
+            privacyAboutCard
+        }
+    }
 
-            sectionCard(title: "Saved on This Device", icon: "internaldrive.fill") {
-                HStack {
-                    Text("Your switches stay on this device")
-                        .font(.system(size: 14.5, weight: .bold))
-                        .foregroundStyle(SaneBarPalette.navy)
-                    Spacer()
-                }
-            }
+    var setupGuideCard: some View {
+        sectionCard(title: "Setup Guide", icon: "sparkles") {
+            Button("Show setup guide") { showingOnboarding = true }
+                .font(.system(size: fs(14.5), weight: .bold))
+                #if os(iOS)
+                // Brand link colour and a finger-sized row instead of the system blue text button.
+                .buttonStyle(.plain)
+                .foregroundStyle(SaneBarPalette.tealLink)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+                #endif
+                .accessibilityIdentifier("setup.showGuide")
+        }
+    }
 
-            sectionCard(title: "Privacy & About", icon: "checkmark.shield.fill") {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("SaneBar 3.0.0 · Ruleset \(SaneBarSettings.rulesetVersion)")
-                        .font(.system(size: 14.5, weight: .bold))
-                        .foregroundStyle(SaneBarPalette.navy)
-                    Text("One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code.")
-                        .font(.system(size: 13.5))
-                        .foregroundStyle(SaneBarPalette.inkMuted)
-                    HStack(spacing: 16) {
-                        Link("Guides & Help", destination: URL(string: "https://sanebar.com/articles.html")!)
-                            .font(.system(size: 13.5, weight: .bold))
-                            .foregroundStyle(SaneBarPalette.tealLink)
-                        Link("Email Support", destination: URL(string: "mailto:hi@saneapps.com")!)
-                            .font(.system(size: 13.5, weight: .bold))
-                            .foregroundStyle(SaneBarPalette.tealLink)
-                    }
-                    .padding(.top, 4)
+    var savedOnDeviceCard: some View {
+        sectionCard(title: "Saved on This Device", icon: "internaldrive.fill") {
+            HStack {
+                Text("Your switches stay on this device")
+                    .font(.system(size: fs(14.5), weight: .bold))
+                    .foregroundStyle(SaneBarPalette.navy)
+                Spacer()
+            }
+        }
+    }
+
+    var privacyAboutCard: some View {
+        sectionCard(title: "Privacy & About", icon: "checkmark.shield.fill") {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("SaneBar 3.0.0 · Ruleset \(SaneBarSettings.rulesetVersion)")
+                    .font(.system(size: fs(14.5), weight: .bold))
+                    .foregroundStyle(SaneBarPalette.navy)
+                Text("One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code.")
+                    .font(.system(size: fs(13.5)))
+                    .foregroundStyle(SaneBarPalette.inkMuted)
+                HStack(spacing: 16) {
+                    Link("Guides & Help", destination: URL(string: "https://sanebar.com/articles.html")!)
+                        .font(.system(size: fs(13.5), weight: .bold))
+                        .foregroundStyle(SaneBarPalette.tealLink)
+                    Link("Email Support", destination: URL(string: "mailto:hi@saneapps.com")!)
+                        .font(.system(size: fs(13.5), weight: .bold))
+                        .foregroundStyle(SaneBarPalette.tealLink)
                 }
+                .padding(.top, 4)
             }
         }
     }
 
     // MARK: - Reusable Building Blocks
 
-    private func sectionCard<Content: View>(
+    func sectionCard<Content: View>(
         title: String,
         icon: String,
         @ViewBuilder content: () -> Content
@@ -608,10 +696,10 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: icon)
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.system(size: fs(15), weight: .bold))
                     .foregroundStyle(SaneBarPalette.navy)
                 Text(title)
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .font(.system(size: fs(16), weight: .bold, design: .rounded))
                     .foregroundStyle(SaneBarPalette.navy)
             }
             content()
@@ -626,7 +714,7 @@ struct ContentView: View {
         )
     }
 
-    private func siteSectionCard<Content: View>(
+    func siteSectionCard<Content: View>(
         title: String,
         subtitle: String,
         icon: String,
@@ -637,20 +725,20 @@ struct ContentView: View {
             Toggle(isOn: enabled) {
                 HStack(spacing: 10) {
                     Image(systemName: icon)
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.system(size: fs(16), weight: .bold))
                         .foregroundStyle(SaneBarPalette.navy)
                         .frame(width: 24)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
-                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .font(.system(size: fs(16), weight: .bold, design: .rounded))
                             .foregroundStyle(SaneBarPalette.navy)
                         Text(subtitle)
-                            .font(.system(size: 12.5))
+                            .font(.system(size: fs(12.5)))
                             .foregroundStyle(SaneBarPalette.inkMuted)
                     }
                 }
             }
-            .toggleStyle(SaneBarSwitchStyle(locked: store.isKidsLocked))
+            .toggleStyle(switchStyle)
 
             if enabled.wrappedValue {
                 Divider()
@@ -670,29 +758,29 @@ struct ContentView: View {
         )
     }
 
-    private func toggleRow(_ label: String, icon: String, isOn: Binding<Bool>) -> some View {
+    func toggleRow(_ label: String, icon: String, isOn: Binding<Bool>) -> some View {
         Toggle(isOn: isOn) {
             HStack(spacing: 10) {
                 Image(systemName: icon)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: fs(14), weight: .semibold))
                     .foregroundStyle(SaneBarPalette.tealLink)
                     .frame(width: 22)
                 Text(label)
-                    .font(.system(size: 14.5, weight: .medium))
+                    .font(.system(size: fs(14.5), weight: .medium))
                     .foregroundStyle(SaneBarPalette.navy)
             }
         }
-        .toggleStyle(SaneBarSwitchStyle(locked: store.isKidsLocked))
+        .toggleStyle(switchStyle)
     }
 
-    private func hourStepper(label: String, hour: Binding<Int>) -> some View {
+    func hourStepper(label: String, hour: Binding<Int>) -> some View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(label)
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: fs(12), weight: .semibold))
                     .foregroundStyle(SaneBarPalette.inkMuted)
                 Text(FocusSchedule.formatTime(hour.wrappedValue, 0))
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.system(size: fs(14), weight: .bold))
                     .foregroundStyle(SaneBarPalette.navy)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
@@ -708,26 +796,27 @@ struct ContentView: View {
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
-    private func guideStep(number: Int, title: String, detail: String) -> some View {
+    func guideStep(number: Int, title: String, detail: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text("\(number)")
-                .font(.system(size: 13, weight: .heavy, design: .rounded))
+                .font(.system(size: fs(13), weight: .heavy, design: .rounded))
                 .frame(width: 28, height: 28)
                 .background(SaneBarPalette.navy)
                 .foregroundStyle(SaneBarPalette.teal)
                 .clipShape(Circle())
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.system(size: 14.5, weight: .bold))
+                    .font(.system(size: fs(14.5), weight: .bold))
                     .foregroundStyle(SaneBarPalette.navy)
                 Text(detail)
-                    .font(.system(size: 13.5))
+                    .font(.system(size: fs(13.5)))
                     .foregroundStyle(SaneBarPalette.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
-    private func binding<Value>(_ keyPath: WritableKeyPath<SaneBarSettings, Value>) -> Binding<Value> {
+    func binding<Value>(_ keyPath: WritableKeyPath<SaneBarSettings, Value>) -> Binding<Value> {
         Binding(
             get: { store.settings[keyPath: keyPath] },
             set: { newValue in

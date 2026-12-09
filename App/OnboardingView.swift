@@ -14,6 +14,16 @@ struct OnboardingView: View {
     @State private var step: OnboardingStep
     @State private var iosConfirmed = false
     @State private var celebrate = false
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    /// iPhone, or an iPad in a narrow Split View: the buttons span the screen so a thumb reaches them.
+    private var isCompact: Bool {
+        #if os(iOS)
+        return horizontalSizeClass == .compact
+        #else
+        return false
+        #endif
+    }
 
     private let poll = Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()
 
@@ -37,6 +47,7 @@ struct OnboardingView: View {
                     VStack(spacing: 20) { content }
                         .frame(maxWidth: 560)
                         .padding(.horizontal, 24)
+                        .padding(.bottom, 12)
                         .frame(maxWidth: .infinity)
                 }
                 dots
@@ -45,9 +56,8 @@ struct OnboardingView: View {
             .padding(.vertical, 20)
         }
         .onReceive(poll) { _ in
-            #if os(macOS)
+            // On iPhone and iPad this reports something only on iOS 26.2 and later; earlier it stays unknown.
             if step == .allSet { store.refreshSafariExtensionState() }
-            #endif
         }
         .onAppear { if step == .allSet { store.refreshSafariExtensionState() } }
     }
@@ -86,16 +96,16 @@ struct OnboardingView: View {
         HStack(spacing: 14) {
             if step.previous != nil {
                 Button("Back") { go(step.previous) }
-                    .buttonStyle(OnboardingButtonStyle(filled: false))
+                    .buttonStyle(OnboardingButtonStyle(filled: false, fullWidth: isCompact))
                     .accessibilityIdentifier("onboarding.back")
             }
             if step.isLast {
                 Button("Done") { finish() }
-                    .buttonStyle(OnboardingButtonStyle(filled: true))
+                    .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact))
                     .accessibilityIdentifier("onboarding.done")
             } else {
                 Button(step == .welcome ? "Let's go" : "Next") { go(step.next) }
-                    .buttonStyle(OnboardingButtonStyle(filled: true))
+                    .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact))
                     .accessibilityIdentifier("onboarding.next")
             }
         }
@@ -215,11 +225,9 @@ struct OnboardingView: View {
             numbered(2, "togglepower", "Switch on Allow Extension.")
             numbered(3, "globe", "Set each of the six sites to Allow.")
             numbered(4, "textformat.size", "Or in Safari, tap the aA menu > Manage Extensions > SaneBar.")
-            Button("Open Settings") {
-                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-            }
-            .buttonStyle(OnboardingButtonStyle(filled: true))
-            .accessibilityIdentifier("onboarding.openSettings")
+            Button("Open Settings") { SaneBarSafariSettings.open() }
+                .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact))
+                .accessibilityIdentifier("onboarding.openSettings")
             #endif
         }
     }
@@ -241,7 +249,15 @@ struct OnboardingView: View {
             #if os(macOS)
             if extensionIsOn { celebration } else { waiting }
             #else
-            if iosConfirmed { celebration } else { iosCheck }
+            // iOS 26.2 and later report the switch, so the screen can notice on its own.
+            // Earlier systems cannot, so there the person tells us.
+            if extensionIsOn || iosConfirmed {
+                celebration
+            } else if store.safariExtensionState == .disabled {
+                iosWaiting
+            } else {
+                iosCheck
+            }
             #endif
         }
     }
@@ -292,16 +308,27 @@ struct OnboardingView: View {
         }
     }
     #else
+    private var iosWaiting: some View {
+        VStack(spacing: 16) {
+            hero("hourglass")
+            title("Waiting for Safari…")
+            body("Once you switch SaneBar on in Settings, this screen notices on its own.")
+            Button("Open Settings") { SaneBarSafariSettings.open() }
+                .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact))
+                .accessibilityIdentifier("onboarding.openSettings")
+        }
+    }
+
     private var iosCheck: some View {
         VStack(spacing: 16) {
             hero("questionmark.circle.fill")
             title("Did it work?")
             body("I can't see Safari's switch from here. Tell me when you've turned SaneBar on.")
             Button("I turned it on") { withAnimation { iosConfirmed = true } }
-                .buttonStyle(OnboardingButtonStyle(filled: true))
+                .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact))
                 .accessibilityIdentifier("onboarding.confirm")
             Button("Show me again") { go(.turnOn) }
-                .buttonStyle(OnboardingButtonStyle(filled: false))
+                .buttonStyle(OnboardingButtonStyle(filled: false, fullWidth: isCompact))
                 .accessibilityIdentifier("onboarding.showAgain")
         }
     }
@@ -310,13 +337,14 @@ struct OnboardingView: View {
 
 private struct OnboardingButtonStyle: ButtonStyle {
     var filled: Bool
+    var fullWidth = false
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
             .padding(.horizontal, 22)
             .padding(.vertical, 12)
-            .frame(minHeight: 44)
+            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: fullWidth ? 50 : 44)
             .background(filled ? SaneBarPalette.teal : Color.white.opacity(0.14), in: Capsule())
             .foregroundStyle(filled ? SaneBarPalette.navyDeep : Color.white)
             .overlay(Capsule().stroke(SaneBarPalette.teal.opacity(filled ? 0 : 0.6), lineWidth: 1))

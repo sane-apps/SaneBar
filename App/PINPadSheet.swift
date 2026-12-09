@@ -34,6 +34,10 @@ struct PINPadSheet: View {
     let mode: PINPadMode
     let remainingPauseSeconds: (Date) -> TimeInterval
     let onComplete: (String) -> PINVerificationResult
+    /// Built into a pane (iPad Kids Lock) instead of shown as a sheet: no sheet to close, larger keys.
+    var embedded = false
+    /// Built-in pad only: called when the pad is cancelled or the PIN is accepted. When set, the pad shows "Cancel".
+    var onClose: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
     @State private var entry: String = ""
@@ -43,11 +47,29 @@ struct PINPadSheet: View {
     init(
         mode: PINPadMode,
         remainingPauseSeconds: @escaping (Date) -> TimeInterval = { _ in 0 },
+        embedded: Bool = false,
+        onClose: (() -> Void)? = nil,
         onComplete: @escaping (String) -> PINVerificationResult
     ) {
         self.mode = mode
         self.remainingPauseSeconds = remainingPauseSeconds
+        self.embedded = embedded
+        self.onClose = onClose
         self.onComplete = onComplete
+    }
+
+    private var keySize: CGFloat { embedded ? 80 : 68 }
+
+    /// A sheet closes itself; a built-in pad stays and the screen around it shows the new state.
+    private func close() {
+        if embedded {
+            entry = ""
+            firstEntry = nil
+            errorMessage = nil
+            onClose?()
+        } else {
+            dismiss()
+        }
     }
 
     private let rows: [[String]] = [
@@ -64,15 +86,23 @@ struct PINPadSheet: View {
             let isPaused = pauseRemaining > 0
 
             ZStack {
-                SaneBarPalette.navyGradient.ignoresSafeArea()
+                if embedded {
+                    SaneBarPalette.navyGradient
+                } else {
+                    SaneBarPalette.navyGradient.ignoresSafeArea()
+                }
 
                 VStack(spacing: 22) {
-                    HStack {
-                        Spacer()
-                        Button("Cancel") { dismiss() }
-                            .foregroundStyle(SaneBarPalette.teal)
-                            .font(.system(size: 15, weight: .semibold))
-                            .buttonStyle(.plain)
+                    if !embedded || onClose != nil {
+                        HStack {
+                            Spacer()
+                            Button("Cancel") { close() }
+                                .foregroundStyle(SaneBarPalette.teal)
+                                .font(.system(size: embedded ? 17 : 15, weight: .semibold))
+                                .frame(minHeight: embedded ? 44 : nil)
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("pin.cancel")
+                        }
                     }
 
                     VStack(spacing: 8) {
@@ -142,7 +172,7 @@ struct PINPadSheet: View {
     @ViewBuilder
     private func keyButton(_ key: String, disabled: Bool) -> some View {
         if key.isEmpty {
-            Color.clear.frame(width: 68, height: 68)
+            Color.clear.frame(width: keySize, height: keySize)
         } else {
             Button {
                 handleTap(key)
@@ -163,9 +193,10 @@ struct PINPadSheet: View {
                             .foregroundStyle(Color.white)
                     }
                 }
-                .frame(width: 68, height: 68)
+                .frame(width: keySize, height: keySize)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier(key == "⌫" ? "pin.key.delete" : "pin.key.\(key)")
             .disabled(disabled)
             .opacity(disabled ? 0.35 : 1.0)
         }
@@ -189,7 +220,7 @@ struct PINPadSheet: View {
             if let first = firstEntry {
                 if first == entry {
                     if onComplete(entry) == .verified {
-                        dismiss()
+                        close()
                     } else {
                         errorMessage = "Could not save PIN in Keychain. Try again."
                         entry = ""
@@ -208,7 +239,7 @@ struct PINPadSheet: View {
         case .unlock, .removePIN:
             switch onComplete(entry) {
             case .verified:
-                dismiss()
+                close()
             case .paused:
                 errorMessage = nil
                 entry = ""

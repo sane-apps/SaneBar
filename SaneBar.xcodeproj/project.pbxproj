@@ -14,6 +14,7 @@
 		05C90C4971C2D41E0301E435 /* rules.json in Resources */ = {isa = PBXBuildFile; fileRef = AE7C7A6ADA38561BA0607559 /* rules.json */; };
 		0D825B74992BF3AEC28B2700 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */; };
 		0FE558BC345E619C769A3C62 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5715CF0BB14DF050F8E1395C /* OnboardingView.swift */; };
+		1446D20BE7E704F4DC84FB25 /* ContentView+iPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0D82620531C59BD947412B /* ContentView+iPad.swift */; };
 		1A989628EB66B42CEC91447D /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 4C84DF40BC844330E3BC5B11 /* lib */; };
 		1E3FBD593E85C33C218DB168 /* SaneBarSafariBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */; };
 		22A575CE753C43572935B3DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0752D3D1CCD73101C00C78C2 /* Assets.xcassets */; };
@@ -52,6 +53,7 @@
 		8EF54A609AA8DCE5A6D75BC8 /* KidsLockKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = E782406ADBB2BC950834D688 /* KidsLockKeychain.swift */; };
 		952020CDB5D4718F0B1FCCEA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 49AD837B4A85821F8C05833D /* PrivacyInfo.xcprivacy */; };
 		96ED452431E679B49D43A560 /* KidsLockKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = E782406ADBB2BC950834D688 /* KidsLockKeychain.swift */; };
+		A36C38E891E274C10A012AD5 /* ContentView+iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5F4AF752900676908432B5 /* ContentView+iOS.swift */; };
 		A7D7ED325A3BFF72C80A682B /* SaneBarSafariBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */; };
 		A8B2B6F65DA6214298B3AA49 /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
 		AB3135D6016F6C404955473C /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = D6AB16C548A66F9DEB588EAE /* content.js */; };
@@ -64,6 +66,8 @@
 		CB203B0A7D421F7C5355DEE1 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DFC5A8E3208BB6DF9161BBE /* SafariWebExtensionHandler.swift */; };
 		CB83365EF8E001B3481F3411 /* LegacyLoginItemCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */; };
 		CC5112329CDA6CD18E2069F9 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 8B32B042EA1D3EEE884B1E9C /* manifest.json */; };
+		D104967CB04E4BABC3254BFA /* ContentView+iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5F4AF752900676908432B5 /* ContentView+iOS.swift */; };
+		D7CA065B1F131D151427A2A3 /* ContentView+iPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0D82620531C59BD947412B /* ContentView+iPad.swift */; };
 		DB5EFE132858FA15EF5A1AFB /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 4C84DF40BC844330E3BC5B11 /* lib */; };
 		DBCF2DF3294C9154D1F03F56 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = F8969C8C3D83A79792265EF1 /* popup.html */; };
 		E0FDC20F87BDE69EE375F8FF /* LegacyLoginItemCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */; };
@@ -144,8 +148,10 @@
 		BCB3B78427EAB2735705F986 /* SaneBarUniversalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneBarUniversalApp.swift; sourceTree = "<group>"; };
 		C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneBarSettings.swift; sourceTree = "<group>"; };
 		C99A5579284326630D666C09 /* SaneBarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneBarStore.swift; sourceTree = "<group>"; };
+		CC0D82620531C59BD947412B /* ContentView+iPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView+iPad.swift"; sourceTree = "<group>"; };
 		D6931DC5652F4D9F38214FFE /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = popup.js; sourceTree = "<group>"; };
 		D6AB16C548A66F9DEB588EAE /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		DE5F4AF752900676908432B5 /* ContentView+iOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView+iOS.swift"; sourceTree = "<group>"; };
 		E2110BC48727749AB5BC8606 /* SaneBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SaneBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E782406ADBB2BC950834D688 /* KidsLockKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KidsLockKeychain.swift; sourceTree = "<group>"; };
 		EA9F7B7D87E4974102F98580 /* SaneBarUniversalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneBarUniversalTests.swift; sourceTree = "<group>"; };
@@ -220,6 +226,8 @@
 			isa = PBXGroup;
 			children = (
 				B04B9C3A0DDD88F0F213E74F /* ContentView.swift */,
+				DE5F4AF752900676908432B5 /* ContentView+iOS.swift */,
+				CC0D82620531C59BD947412B /* ContentView+iPad.swift */,
 				5715CF0BB14DF050F8E1395C /* OnboardingView.swift */,
 				6C5A7343D79B4D02FB9F596D /* PINPadSheet.swift */,
 				A0B6DA8C70CBF5DCFA26DAAC /* SaneBarTheme.swift */,
@@ -490,6 +498,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D104967CB04E4BABC3254BFA /* ContentView+iOS.swift in Sources */,
+				D7CA065B1F131D151427A2A3 /* ContentView+iPad.swift in Sources */,
 				68F93430B0E8F63F1F912642 /* ContentView.swift in Sources */,
 				96ED452431E679B49D43A560 /* KidsLockKeychain.swift in Sources */,
 				CB83365EF8E001B3481F3411 /* LegacyLoginItemCleanup.swift in Sources */,
@@ -508,6 +518,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A36C38E891E274C10A012AD5 /* ContentView+iOS.swift in Sources */,
+				1446D20BE7E704F4DC84FB25 /* ContentView+iPad.swift in Sources */,
 				F893FDEB6842F9916789CCF8 /* ContentView.swift in Sources */,
 				8EA109F9222CA4852881D4EA /* KidsLockKeychain.swift in Sources */,
 				E0FDC20F87BDE69EE375F8FF /* LegacyLoginItemCleanup.swift in Sources */,

@@ -173,3 +173,22 @@ h1 {
   font-size: 11px;
   padding: 0 14px 12px;
 }
+
+/* iPhone and iPad: Safari shows the popup as a sheet and people use a finger, so every row is at
+   least 48 points tall and the type is larger. A Mac (mouse or trackpad) does not match this rule. */
+@media (pointer: coarse) {
+  body { font-size: 16px; }
+  .sb-header { padding: 16px 18px; }
+  h1 { font-size: 18px; }
+  .sb-sub { font-size: 13px; }
+  .sb-pill { font-size: 13px; padding: 6px 12px; }
+  .sb-banner { font-size: 14px; padding: 12px 14px; }
+  .sb-card { padding: 6px 16px; margin: 12px 14px; }
+  .sb-schedule { font-size: 15px; min-height: 48px; }
+  .sb-row { padding: 0; }
+  .sb-toggle { min-height: 48px; }
+  .sb-toggle input { width: 51px; height: 31px; }
+  .sb-toggle input::after { width: 25px; height: 25px; }
+  .sb-toggle input:checked::after { transform: translateX(20px); }
+  .sb-footer { font-size: 13px; padding: 4px 14px 16px; }
+}
