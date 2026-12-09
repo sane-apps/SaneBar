@@ -37,5 +37,11 @@ docs:
   - DEVELOPMENT.md
   - ARCHITECTURE.md
 
+appstore:
+  distribution: app_store
+  use_sparkle: false   # App Store build ships without Sparkle; updates come from the App Store
+  encryption_exempt: true
+  privacy_manifest: true
+
 website: true
 website_domain: sanebar.com

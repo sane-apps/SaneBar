@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rulesetVersion": "2026.12.08.2",
+  "rulesetVersion": "2026.12.09.1",
   "updatedAt": "2026-12-08T21:05:00Z",
   "sites": {
     "youtube": {
@@ -196,6 +196,8 @@
             "shreddit-feed[reload-url*='home-feed']",
             "shreddit-feed[reload-url*='popular-feed']",
             "shreddit-feed[reload-url*='all-feed']",
+            "shreddit-feed[reload-url^='/svc/shreddit/feeds/']",
+            "shreddit-app[routename='frontpage'] main#main-content shreddit-post",
             "faceplate-batch[src*='home-feed']",
             "body.listing-page:not(.comments-page) #siteTable"
           ]

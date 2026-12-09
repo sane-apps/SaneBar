@@ -39,6 +39,8 @@
       </array>
     </dict>
   </array>
+  <key>ITSAppUsesNonExemptEncryption</key>
+  <false/>
   <key>SaneBarICloudEnabled</key>
   <string>$(SANEBAR_ICLOUD_ENABLED)</string>
 </dict>

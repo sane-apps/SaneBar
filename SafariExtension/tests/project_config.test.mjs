@@ -40,7 +40,7 @@ test("iCloud sync is on only in Release, and only the app carries the iCloud ent
   for (const name of ["SaneBar", "SaneBariOS"]) {
     const text = t[name].text;
     assert.match(text, /base:[\s\S]*?SANEBAR_ICLOUD_ENABLED: "NO"/, `${name} base`);
-    assert.match(text, /Release:[\s\S]*?SANEBAR_ICLOUD_ENABLED: "YES"/, `${name} Release`);
+    assert.match(text, /Release:[\s\S]*?SANEBAR_ICLOUD_ENABLED: "NO"/, `${name} Release keeps iCloud sync off (KV sync unproven)`);
   }
   for (const plist of ["SaneBar/Info-macOS.plist", "SaneBar/Info-iOS.plist"]) {
     assert.match(read(plist), /<key>SaneBarICloudEnabled<\/key>\s*<string>\$\(SANEBAR_ICLOUD_ENABLED\)<\/string>/, plist);
@@ -70,4 +70,13 @@ test("Public AGENTS.md and CLAUDE.md contain no private machine blocks and match
   const agents = read("AGENTS.md");
   assert.ok(!agents.includes("SaneBar is sunset"), "AGENTS.md must not say SaneBar 3.0 is sunset");
   assert.ok(agents.includes("PolyForm Shield License 1.0.0"), "AGENTS.md must match LICENSE (PolyForm Shield 1.0.0)");
+});
+
+test("App Store prep: export-compliance key in both app plists and a privacy manifest in all four targets", () => {
+  for (const plist of ["SaneBar/Info-macOS.plist", "SaneBar/Info-iOS.plist"]) {
+    assert.match(read(plist), /<key>ITSAppUsesNonExemptEncryption<\/key>\s*<false\/>/, plist);
+  }
+  const t = targets(read("project.yml"));
+  for (const name of ["SaneBar", "SaneBariOS"]) assert.match(t[name].text, /PrivacyInfo\.xcprivacy/, name);
+  for (const name of ["SaneBarSafariExtensionMac", "SaneBarSafariExtensioniOS"]) assert.match(t[name].text, /SafariExtension\/PrivacyInfo\.xcprivacy/, name);
 });

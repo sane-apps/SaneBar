@@ -388,7 +388,7 @@ struct ContentView: View {
                 toggleRow("Hide LinkedIn home feed", icon: "briefcase", isOn: binding(\.sites.linkedin.hideHomeFeed))
             }
 
-            Text("\(store.isCloudSyncOn ? "Syncs privately via iCloud" : "Saved on this device") · Zero tracking · Ruleset \(SaneBarSettings.rulesetVersion)")
+            Text("Saved on this device · Zero tracking · Ruleset \(SaneBarSettings.rulesetVersion)")
                 .font(.system(size: 12.5, weight: .medium))
                 .foregroundStyle(SaneBarPalette.inkMuted)
                 .padding(.top, 4)
@@ -538,46 +538,17 @@ struct ContentView: View {
                 guideStep(
                     number: 3,
                     title: "Open Safari and enjoy the calm",
-                    detail: store.isCloudSyncOn
-                        ? "Your switches stay in sync automatically across your Mac, iPhone, and iPad."
-                        : "Your switches are saved on this device and take effect in Safari right away."
+                    detail: "Your switches are saved on this device and take effect in Safari right away."
                 )
                 #endif
             }
 
-            sectionCard(title: store.isCloudSyncOn ? "Private iCloud Sync" : "Saved on This Device", icon: store.isCloudSyncOn ? "icloud.fill" : "internaldrive.fill") {
+            sectionCard(title: "Saved on This Device", icon: "internaldrive.fill") {
                 HStack {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(store.isCloudSyncOn ? "Syncs only through your personal iCloud" : "Your switches stay on this device")
-                            .font(.system(size: 14.5, weight: .bold))
-                            .foregroundStyle(SaneBarPalette.navy)
-                        if !store.isCloudSyncOn {
-                            Text("iCloud sync is off in this build")
-                                .font(.system(size: 13))
-                                .foregroundStyle(SaneBarPalette.inkMuted)
-                        } else if let synced = store.lastSyncedAt {
-                            Text("Last synced \(synced.formatted(date: .omitted, time: .shortened))")
-                                .font(.system(size: 13))
-                                .foregroundStyle(SaneBarPalette.inkMuted)
-                        } else {
-                            Text("Ready across Mac, iPhone, and iPad")
-                                .font(.system(size: 13))
-                                .foregroundStyle(SaneBarPalette.inkMuted)
-                        }
-                    }
+                    Text("Your switches stay on this device")
+                        .font(.system(size: 14.5, weight: .bold))
+                        .foregroundStyle(SaneBarPalette.navy)
                     Spacer()
-                    if store.isCloudSyncOn {
-                        Button("Sync Now") {
-                            store.syncNow()
-                        }
-                        .font(.system(size: 13.5, weight: .bold))
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(SaneBarPalette.navy)
-                        .foregroundStyle(SaneBarPalette.teal)
-                        .clipShape(Capsule())
-                        .buttonStyle(.plain)
-                    }
                 }
             }
 

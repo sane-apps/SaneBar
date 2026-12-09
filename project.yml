@@ -76,7 +76,7 @@ targets:
           DEVELOPMENT_TEAM: M78L6FXD48
           CODE_SIGN_IDENTITY: "Apple Distribution"
           CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBarMac.entitlements
-          SANEBAR_ICLOUD_ENABLED: "YES"
+          SANEBAR_ICLOUD_ENABLED: "NO"
 
   SaneBarSafariExtensionMac:
     type: app-extension
@@ -85,6 +85,7 @@ targets:
     sources:
       - path: SafariExtension/SafariWebExtensionHandler.swift
       - path: Shared
+      - path: SafariExtension/PrivacyInfo.xcprivacy
       - path: SafariExtension/Resources/manifest.json
         buildPhase: resources
       - path: SafariExtension/Resources/rules.json
@@ -155,7 +156,7 @@ targets:
           DEVELOPMENT_TEAM: M78L6FXD48
           CODE_SIGN_IDENTITY: "Apple Distribution"
           CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBariOS.entitlements
-          SANEBAR_ICLOUD_ENABLED: "YES"
+          SANEBAR_ICLOUD_ENABLED: "NO"
 
   SaneBarSafariExtensioniOS:
     type: app-extension
@@ -164,6 +165,7 @@ targets:
     sources:
       - path: SafariExtension/SafariWebExtensionHandler.swift
       - path: Shared
+      - path: SafariExtension/PrivacyInfo.xcprivacy
       - path: SafariExtension/Resources/manifest.json
         buildPhase: resources
       - path: SafariExtension/Resources/rules.json

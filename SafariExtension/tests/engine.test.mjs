@@ -220,3 +220,24 @@ test("Reddit hideHomeFeed covers shreddit-ad-post on home/popular/all without ma
   assert.ok(css.includes("shreddit-app[pagetype='home'] shreddit-ad-post"));
   assert.ok(!css.includes("pagetype='community'"));
 });
+
+test("reddit hideHomeFeed stays default-off and covers the logged-out home DOM (shreddit-app pagetype=popular routename=frontpage, feed reload-url /svc/shreddit/feeds/popular-feed)", () => {
+  const rule = ruleset.sites.reddit.rules.hideHomeFeed;
+  assert.equal(rule.default, false);
+  const settings = { globalEnabled: true, sites: { reddit: { enabled: true, hideHomeFeed: true } } };
+  const css = Engine.buildActiveCss("reddit", settings, ruleset, new Date(2026, 11, 9, 10, 0), "/");
+  // Selectors observed matching live logged-out reddit.com (desktop and iPad user agents) on 2026-12-09.
+  for (const sel of [
+    "shreddit-app[pagetype='popular'] shreddit-feed",
+    "shreddit-app[routename='frontpage'] shreddit-feed",
+    "shreddit-feed[reload-url*='popular-feed']",
+    "shreddit-feed[reload-url^='/svc/shreddit/feeds/']",
+    "shreddit-app[routename='frontpage'] main#main-content shreddit-post",
+  ]) {
+    assert.ok(css.includes(sel), `missing live-DOM selector: ${sel}`);
+  }
+  assert.ok(css.includes("display: none !important"));
+  // Off by default: no CSS when the toggle is not on.
+  const off = Engine.buildActiveCss("reddit", { globalEnabled: true, sites: { reddit: { enabled: true } } }, ruleset, new Date(2026, 11, 9, 10, 0), "/");
+  assert.equal(off, "");
+});
