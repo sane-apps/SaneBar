@@ -74,7 +74,8 @@ targets:
           CODE_SIGN_ENTITLEMENTS: ""
         Release:
           DEVELOPMENT_TEAM: M78L6FXD48
-          CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_STYLE: Automatic
+          CODE_SIGN_IDENTITY: "Apple Development"
           CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBarMac.entitlements
           SANEBAR_ICLOUD_ENABLED: "NO"
 
@@ -122,7 +123,8 @@ targets:
           CODE_SIGN_ENTITLEMENTS: ""
         Release:
           DEVELOPMENT_TEAM: M78L6FXD48
-          CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_STYLE: Automatic
+          CODE_SIGN_IDENTITY: "Apple Development"
           CODE_SIGN_ENTITLEMENTS: SafariExtension/SaneBarSafariExtensionMac.entitlements
 
   SaneBariOS:
@@ -154,7 +156,8 @@ targets:
           CODE_SIGN_ENTITLEMENTS: ""
         Release:
           DEVELOPMENT_TEAM: M78L6FXD48
-          CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_STYLE: Automatic
+          CODE_SIGN_IDENTITY: "Apple Development"
           CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBariOS.entitlements
           SANEBAR_ICLOUD_ENABLED: "NO"
 
@@ -203,7 +206,8 @@ targets:
           CODE_SIGN_ENTITLEMENTS: ""
         Release:
           DEVELOPMENT_TEAM: M78L6FXD48
-          CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_STYLE: Automatic
+          CODE_SIGN_IDENTITY: "Apple Development"
           CODE_SIGN_ENTITLEMENTS: SafariExtension/SaneBarSafariExtensioniOS.entitlements
 
   SaneBarTests:

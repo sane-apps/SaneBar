@@ -10,18 +10,11 @@ build:
   xcodegen: true
 
 release:
-  upgrade_path_test:
-    scheme: SaneBar
-    test_selector: SaneBarTests/UpgradePathTests/settingsFrom2190SurviveUpgrade()
-    from_version: "2.1.90"
-    timeout_seconds: 600
-    unsigned_tests: true
+  # SaneBar 3 ships through the App Store only. The direct-download release of the
+  # retired menu-bar app (Developer ID build, download server, update feed) is switched off.
+  enabled: false
   team_id: M78L6FXD48
-  signing_identity: "Developer ID Application"
-  dist_host: dist.sanebar.com
   site_host: sanebar.com
-  r2_bucket: sanebar-downloads
-  use_sparkle: true
   min_system_version: "14.0"
 
 commands:
@@ -38,7 +31,9 @@ docs:
   - ARCHITECTURE.md
 
 appstore:
+  enabled: true
   distribution: app_store
+  configuration: Release
   use_sparkle: false   # App Store build ships without Sparkle; updates come from the App Store
   encryption_exempt: true
   privacy_manifest: true
@@ -153,10 +148,18 @@ appstore:
 
     Tested on: Mac mini M1, macOS 27.2.1, Safari 27.2; iPhone and iPad, iOS/iPadOS 27.0; build 3.0.0 (3001).
     Works the same in all regions.
+  # No accessibility claims are published until each one has been tested on a device.
+  accessibility_declarations:
+    publish: false
+    families: {}
   screenshots:
     macos: outputs/appstore-screenshots/mac/*.png
     ios: outputs/appstore-screenshots/iphone/*.png
+    ios_receipt: outputs/storefront/iphone-receipt.json
     ipad: outputs/appstore-screenshots/ipad/*.png
+    ipad_receipt: outputs/storefront/ipad-receipt.json
+    ipad_gate_receipt: outputs/storefront/ipad-release-receipt.json
+    ipad_visual_verdict: outputs/storefront/ipad-visual-verdict.json
 
 website: true
 website_domain: sanebar.com

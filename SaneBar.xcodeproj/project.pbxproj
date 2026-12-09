@@ -363,18 +363,6 @@
 					020A0F6219F4EE96F9923799 = {
 						ProvisioningStyle = Manual;
 					};
-					1951DC8E5DD83CFDC1E5875B = {
-						ProvisioningStyle = Manual;
-					};
-					2218FF9EB2439F3EB6CF8EDD = {
-						ProvisioningStyle = Manual;
-					};
-					8E64028C13693BE148CE8519 = {
-						ProvisioningStyle = Manual;
-					};
-					C72EB7556359D1C410648782 = {
-						ProvisioningStyle = Manual;
-					};
 				};
 			};
 			buildConfigurationList = 522DFAB53E640DC8E2C4B75C /* Build configuration list for PBXProject "SaneBar" */;
@@ -554,8 +542,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = SafariExtension/SaneBarSafariExtensioniOS.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = M78L6FXD48;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "SafariExtension/Info-iOS.plist";
@@ -597,8 +585,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = SaneBar/SaneBariOS.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = M78L6FXD48;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "SaneBar/Info-iOS.plist";
@@ -688,8 +676,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = SafariExtension/SaneBarSafariExtensionMac.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = M78L6FXD48;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -871,8 +859,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = SaneBar/SaneBarMac.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = M78L6FXD48;
 				GENERATE_INFOPLIST_FILE = NO;
