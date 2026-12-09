@@ -38,10 +38,9 @@ appstore:
   encryption_exempt: true
   privacy_manifest: true
   app_id: "6759464256"
-  # Mac goes to App Review first. iPhone and iPad follow in their own submission once their
-  # store screenshots exist; then set this back to [macos, ios] and restore the ios/ipad
-  # screenshot lines below (kept as comments).
-  platforms: [macos]
+  # The Mac version went to App Review first (9 Dec 2026, build 3001). iPhone and iPad follow
+  # in their own submission (build 3002) with their own review notes below.
+  platforms: [macos, ios]
   scheme: SaneBar
   ios_scheme: SaneBariOS
   # SaneBar 3 is paid up front. There is no in-app purchase in the app.
@@ -151,18 +150,42 @@ appstore:
 
     Tested on: Mac mini M1, macOS 27.2.1, Safari 27.2; build 3.0.0 (3001).
     Works the same in all regions.
+  review_notes_by_platform:
+    ios: |-
+      This submission is the iPhone and iPad version of SaneBar, a Safari web extension delivered in this container app. The Mac version of the same app (same record, same one-time purchase) was submitted separately on December 9, 2026. It is one paid purchase ($4.99) with no account, no in-app purchase and no subscription. Every feature is included. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Schedule).
+
+      An in-app purchase record left over from an earlier, never released Mac submission ("SaneBar Pro Unlock") is retired: it is not offered, not in this build and not part of this submission.
+
+      No login, demo account or external service is needed. SaneBar does zero tracking: the extension does not collect data or contact any SaneApps server. It asks Safari only for these site hosts, and nothing broader: youtube.com, instagram.com, facebook.com, x.com, twitter.com, reddit.com and linkedin.com. The Kids Lock PIN is stored only as a salted hash in this device's Keychain.
+
+      How to test
+      First launch shows a short setup guide that walks through turning on the extension; every screen has a Skip button.
+      1. Turn the extension on: Settings > Apps > Safari > Extensions > SaneBar, switch on Allow Extension, and set youtube.com and reddit.com to Allow. The app's Setup tab lists the same steps. On iOS 26.2 or later it reads "Safari extension: On" once the switch is on.
+      2. In Safari, open youtube.com: the Shorts tab at the bottom of the page is hidden. Regular videos still play.
+      3. In the SaneBar app, Sites tab, switch on Reddit ("Hide Reddit home feed"), then open reddit.com in Safari: the home feed is hidden, and posts opened by direct link still show.
+      4. Instagram Reels, Facebook Reels, X "For you" and LinkedIn feed hiding work the same way on those sites after sign-in with any account, once each site is set to Allow. Steps 2 and 3 (YouTube and Reddit) need no sign-in and are enough to see the core behavior.
+      5. Kids Lock tab: there is no default PIN. Set any 4-digit PIN (for example 1234). The switches can't be changed without the PIN. After 5 consecutive wrong PINs, entry pauses for 30 seconds; further wrong PINs extend the pause to 1 minute, then 5 minutes, then 15 minutes.
+      6. Focus Schedule, at the top of the Sites tab: choose Daily, Weekdays or Weekends and set hours that include the current time. Feeds stay hidden during those hours.
+
+      Other notes
+      - iPhone uses a tab bar (Sites, Kids Lock, Setup). iPad at full width uses a sidebar with the same three areas.
+      - The sanebar:// URL scheme only switches the app between its tabs.
+      - Settings stay on the device (shared between the app and its Safari extension on the same device). Nothing is sent to SaneApps. iCloud sync is not in this build.
+
+      Tested on: iPhone 18 Pro Max and iPad Pro 13-inch (M5), iOS 27.2 Simulator, Safari; build 3.0.0 (3002).
+      Works the same in all regions.
   # No accessibility claims are published until each one has been tested on a device.
   accessibility_declarations:
     publish: false
     families: {}
   screenshots:
     macos: outputs/appstore-screenshots/mac/*.png
-    # ios: outputs/appstore-screenshots/iphone/*.png
-    # ios_receipt: outputs/storefront/iphone-receipt.json
-    # ipad: outputs/appstore-screenshots/ipad/*.png
-    # ipad_receipt: outputs/storefront/ipad-receipt.json
-    # ipad_gate_receipt: outputs/storefront/ipad-release-receipt.json
-    # ipad_visual_verdict: outputs/storefront/ipad-visual-verdict.json
+    ios: outputs/appstore-screenshots/iphone/*.png
+    ios_receipt: outputs/storefront/iphone-receipt.json
+    ipad: outputs/appstore-screenshots/ipad/*.png
+    ipad_receipt: outputs/storefront/ipad-receipt.json
+    ipad_gate_receipt: outputs/storefront/ipad-release-receipt.json
+    ipad_visual_verdict: outputs/storefront/ipad-visual-verdict.json
 
 website: true
 website_domain: sanebar.com
