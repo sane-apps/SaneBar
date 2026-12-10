@@ -166,13 +166,15 @@ struct OnboardingView: View {
     }
 
     /// Dave is smaller on the screens that carry a list, so the list fits without scrolling.
-    private func mascotHeight(small: Bool) -> CGFloat {
+    private func mascotHeight(small: Bool, tight: Bool = false) -> CGFloat {
         if isPadWide { return small ? 250 : 320 }
+        // `tight` is for the one screen with the longest list, so its button stays on screen on an iPhone.
+        if tight && isCompact { return 100 }
         return small ? 140 : 200
     }
 
-    private func mascot(_ pose: Pose, small: Bool = false) -> some View {
-        let height = mascotHeight(small: small)
+    private func mascot(_ pose: Pose, small: Bool = false, tight: Bool = false) -> some View {
+        let height = mascotHeight(small: small, tight: tight)
         return Image(pose.rawValue)
             .resizable()
             .scaledToFit()
@@ -209,9 +211,9 @@ struct OnboardingView: View {
     }
 
     /// One guide screen: Dave on top, what he says in the bubble under him.
-    private func scene<Content: View>(_ pose: Pose, small: Bool = false, @ViewBuilder _ content: () -> Content) -> some View {
+    private func scene<Content: View>(_ pose: Pose, small: Bool = false, tight: Bool = false, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(spacing: 0) {
-            mascot(pose, small: small)
+            mascot(pose, small: small, tight: tight)
             bubble(content)
         }
     }
@@ -267,7 +269,7 @@ struct OnboardingView: View {
     private var welcome: some View {
         scene(.wave) {
             title("Hi, I'm Dave. Let's bring some", chip: "sanity", "to Safari.")
-            body("I opened YouTube for one video. It was 2 AM when I looked up. SaneBar hides Shorts, Reels, and home feeds on the six sites that pull you in.")
+            body("I opened YouTube for one video. It was 2 AM when I looked up. My cat, Mr. Sane, was not impressed. SaneBar hides Shorts, Reels, and home feeds on the six sites that pull you in.")
         }
     }
 
@@ -302,14 +304,17 @@ struct OnboardingView: View {
                 Text("\(n)").font(isPadWide ? .system(size: 23, weight: .bold) : .headline).foregroundStyle(SaneBarPalette.teal)
             }
             .accessibilityHidden(true)
-            Image(systemName: symbol).font(isPadWide ? .system(size: 28) : .title3).foregroundStyle(SaneBarPalette.navy)
-                .frame(width: isPadWide ? 40 : 28)
-                .accessibilityHidden(true)
+            // The symbol is decoration; on a narrow iPhone the words need its room.
+            if !isCompact {
+                Image(systemName: symbol).font(isPadWide ? .system(size: 28) : .title3).foregroundStyle(SaneBarPalette.navy)
+                    .frame(width: isPadWide ? 40 : 28)
+                    .accessibilityHidden(true)
+            }
             Text(text).font(isPadWide ? .system(size: 24, weight: .medium) : .body.weight(.medium)).foregroundStyle(SaneBarPalette.navy)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(isPadWide ? 18 : 12)
+        .padding(isPadWide ? 18 : (isCompact ? 10 : 12))
         .background(SaneBarPalette.surface, in: tile)
         .overlay(tile.stroke(SaneBarPalette.border, lineWidth: 1))
         .accessibilityElement(children: .combine)
@@ -317,7 +322,7 @@ struct OnboardingView: View {
     }
 
     private var turnOn: some View {
-        scene(.phone, small: true) {
+        scene(.phone, small: true, tight: true) {
             title("Turn it", chip: "on")
             #if os(macOS)
             numbered(1, "safari", "Open Safari, then choose Safari > Settings > Extensions.")
@@ -386,7 +391,7 @@ struct OnboardingView: View {
             .onAppear { withAnimation(.spring(response: 0.6, dampingFraction: 0.6)) { celebrate = true } }
             bubble {
                 title("You're all set. Go open", chip: "YouTube.")
-                body("Watch your one video. Then go to bed. The cat insists.")
+                body("Watch your one video. Then go to bed. Mr. Sane insists.")
                 #if os(macOS)
                 Button("Open Safari") { openSafari() }
                     .buttonStyle(OnboardingButtonStyle(filled: false, onLight: true))
