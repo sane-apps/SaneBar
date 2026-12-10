@@ -1,11 +1,11 @@
 # SaneBar
 
-> SaneBar is a universal Safari Web Extension for macOS 14+, iOS 18+, and iPadOS 18+ that hides YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit home feeds, and LinkedIn feeds. Coming soon to the App Store as one universal purchase. Zero subscriptions, zero accounts, zero analytics, 100% Transparent Code.
+> SaneBar is a universal Safari Web Extension for macOS 14+, iOS 18+, and iPadOS 18+ that hides YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit home feeds, and LinkedIn feeds. On the App Store for iPhone and iPad at $4.99 one-time (https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256); one universal purchase, Mac version arriving after Apple review. Zero subscriptions, zero accounts, zero analytics, 100% Transparent Code.
 
 ## Key Facts (Verified December 2026)
 - **What it does:** Hides algorithmic feeds and short-form video shelves in Safari while keeping search, subscriptions, playlists, messages, and full videos intact.
 - **Sites supported:** YouTube (Shorts shelf, tab, search results, /shorts redirect to normal player, Home feed, sidebar recommendations, end screens, comments), Instagram (Reels, Explore, suggested posts), Facebook (Reels), X ("For you" timeline), Reddit (home feed), LinkedIn (feed).
-- **Availability:** Coming soon to the App Store as one universal purchase covering Mac, iPhone, and iPad. No subscription, no in-app upsells. Not purchasable yet.
+- **Availability:** On the App Store for iPhone and iPad today: $4.99 one-time, https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256. One universal purchase that also covers the Mac version, which arrives after Apple review. No subscription, no in-app upsells.
 - **Family & focus features:** Local Keychain-backed 4-digit Kids Lock PIN, Focus Hours schedules, and a 60-second Apple Screen Time guide for hiding native YouTube/Instagram apps on kids' iPads and iPhones.
 - **Important iOS limitation (stated honestly):** No Safari Web Extension can modify native third-party iOS apps. On iPhone and iPad, SaneBar works inside Safari; pairing it with Apple Screen Time to remove the standalone YouTube app ensures videos open cleanly in Safari.
 - **Maintenance:** Versioned JSON/CSS selector ruleset with automated tests; rule fixes ship as App Store updates when YouTube or Instagram changes page markup.
@@ -33,14 +33,14 @@
 
 ## How to block YouTube Shorts on iPhone, iPad, and Mac
 URL: https://sanebar.com/how-to-block-youtube-shorts-iphone-ipad-mac.html
-Summary: YouTube does not offer a permanent toggle to turn off Shorts. On Mac, iPhone, and iPad, the most reliable fix is a Safari Web Extension like SaneBar (coming soon to the App Store) paired with Apple Screen Time to hide the standalone YouTube app on iPhone and iPad.
+Summary: YouTube does not offer a permanent toggle to turn off Shorts. On Mac, iPhone, and iPad, the most reliable fix is a Safari Web Extension like SaneBar ($4.99 once on the App Store) paired with Apple Screen Time to hide the standalone YouTube app on iPhone and iPad.
 
 Why YouTube makes Shorts hard to turn off
 YouTube lets you tap "Show fewer Shorts" on the home feed, which only pauses the shelf temporarily. After a few weeks, or on any other device, Shorts reappear in search results, channel pages, and the navigation bar. There is no built-in permanent off switch in YouTube account settings.
 
 How to block YouTube Shorts on Mac (Safari)
 
-  Install SaneBar from the App Store (coming soon: one universal purchase for Mac, iPhone, and iPad, no subscription).
+  Install SaneBar from the App Store ($4.99 once, no subscription; on iPhone and iPad today, Mac version arriving after Apple review).
   Open Safari Settings, choose Extensions, and enable SaneBar.
   Choose your YouTube rules inside SaneBar: hide the Shorts shelf, hide the Shorts navigation tab, hide Shorts inside search results, and redirect any /shorts/ link into the normal full video player.
   Keep what is useful: your search bar, subscriptions, playlists, and normal full-length videos continue working exactly as before.
@@ -192,7 +192,7 @@ Social networks update CSS class names and page structure constantly. Many one-p
 
 ## Safari feed blockers compared: one-time vs $36/year subscriptions
 URL: https://sanebar.com/safari-feed-blockers-one-time-vs-subscriptions.html
-Summary: Safari users have several paid feed blockers, but the market leaders have two big pain points: UnTrap moved full features behind a $36/year subscription after an upfront fee, and SocialFocus users report broken Shorts and Reels blocking with unanswered support. SaneBar is coming soon to the App Store as one purchase for Mac, iPhone, and iPad with zero subscriptions, versioned tested rules, Kids PIN Lock, and 100% Transparent Code.
+Summary: Safari users have several paid feed blockers, but the market leaders have two big pain points: UnTrap moved full features behind a $36/year subscription after an upfront fee, and SocialFocus users report broken Shorts and Reels blocking with unanswered support. SaneBar is on the App Store for $4.99 once (iPhone and iPad today, Mac version arriving after Apple review) with zero subscriptions, versioned tested rules, Kids PIN Lock, and 100% Transparent Code.
 
 What to check before buying a Safari Shorts or feed blocker
 On Chrome desktop, free open-source extensions cover YouTube distractions. On Safari across Mac, iPhone, and iPad, paid App Store extensions dominate because Apple requires native signed container apps. Before you spend money, check five things:
@@ -218,7 +218,7 @@ Side-by-side comparison (checked December 2026)
     
       
         SaneBar
-        Coming soon (one purchase, no subscription)
+        $4.99 once (no subscription)
         Universal: Mac, iPhone, iPad
         YouTube, Instagram, Facebook, X, Reddit, LinkedIn. Built-in 4-digit Keychain Kids PIN Lock, Focus Hours, versioned tested rules, 100% Transparent Code.
       
@@ -245,4 +245,4 @@ Side-by-side comparison (checked December 2026)
 
 
 Bottom line
-If you only ever watch YouTube on a Mac desktop and want the cheapest single-site toggle, Unhook covers Mac YouTube. If you use Mac, iPhone, and iPad, want YouTube plus Instagram/Facebook/X/Reddit/LinkedIn covered under one roof, need a parent PIN lock, and refuse to pay $36 every year, SaneBar (coming soon) is built for you.
+If you only ever watch YouTube on a Mac desktop and want the cheapest single-site toggle, Unhook covers Mac YouTube. If you use Mac, iPhone, and iPad, want YouTube plus Instagram/Facebook/X/Reddit/LinkedIn covered under one roof, need a parent PIN lock, and refuse to pay $36 every year, SaneBar ($4.99 once) is built for you.
