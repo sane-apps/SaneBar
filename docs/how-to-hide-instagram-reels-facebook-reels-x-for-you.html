@@ -64,6 +64,7 @@
   ]
 }
   </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #FFFFFF;
@@ -138,7 +139,12 @@
       .nav-links a:not(.nav-cta) { display: none; }
       .related ul { grid-template-columns: 1fr; }
     }
-</style>
+
+    /* The SaneBar name: "Sane" in the Sanity italic, "Bar" as a heavy tilted block. */
+    .wm { display: inline-flex; align-items: baseline; white-space: nowrap; line-height: 1; }
+    .wm-sane { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.1em; letter-spacing: -0.01em; margin-right: 0.1em; }
+    .wm-bar { display: inline-block; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.045em; color: #62F8FF; background: linear-gradient(145deg, #0C0D22, #162248); border-radius: 0.26em; padding: 0.05em 0.24em 0.1em; transform: rotate(-2deg); box-shadow: 0 6px 14px -8px rgba(12, 13, 34, 0.6), inset 0 1px 0 rgba(98, 248, 255, 0.38); }
+  </style>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="SaneBar">
   <meta property="og:locale" content="en_US">
@@ -164,7 +170,7 @@
     <div class="container nav-inner">
       <a class="brand" href="/" aria-label="SaneBar home">
         <img class="brand-mark" src="/images/branding.png" alt="SaneBar logo" width="34" height="34">
-        <span>SaneBar</span>
+        <span class="wm"><span class="wm-sane">Sane</span><span class="wm-bar">Bar</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/">Home</a>
