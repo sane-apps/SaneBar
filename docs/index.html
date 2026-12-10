@@ -1239,6 +1239,13 @@
     }
 
     /* Comparison table */
+    .table-hint {
+      display: none;
+      margin: 28px 0 -26px;
+      font-size: 0.85rem;
+      color: var(--ink-soft, #5C6B84);
+    }
+
     .table-wrap {
       margin-top: 36px;
       overflow-x: auto;
@@ -1590,6 +1597,23 @@
       .shorts-row {
         grid-template-columns: 1fr;
       }
+      /* Phones: tiles stack, so a block needs more room than the desktop cap. */
+      .distraction-block {
+        max-height: 460px;
+      }
+      /* Phones: with Kids Lock on, fold the demo to one short lock card instead of
+         a white sheet as tall as the whole stacked preview. */
+      .preview-pane.is-locked {
+        height: 270px;
+        overflow: hidden;
+      }
+      .preview-pane.is-locked .pin-overlay {
+        background: #fff;
+        padding: 20px;
+      }
+      .table-hint {
+        display: block;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1674,6 +1698,7 @@
           </video>
           <button type="button" class="demo-cover" aria-label="Play the SaneBar video"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">Does this seem familiar?</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
         </div>
+        <noscript><p class="risk-note"><a href="/videos/dave-vs-the-feed-ch1-b-16x9.mp4">Play the video</a></p></noscript>
         </section>
 
         <div class="workbench" aria-label="Interactive Safari preview">
@@ -1870,6 +1895,7 @@
         <h2>Why people switch to SaneBar.</h2>
         <p>Most Safari feed blockers either hit you with a subscription after you already paid, or quietly break on Shorts and Instagram Reels with nobody answering support email.</p>
 
+        <p class="table-hint">Swipe the table sideways to compare with UnTrap and SocialFocus.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -2215,6 +2241,9 @@
         if (!s.toggles.some(function (t) { return t.target === "redirect"; })) redirectChip.hidden = true;
         previewStage.classList.toggle("no-sidebar", !s.sidebar);
         pinOverlay.classList.toggle("is-visible", kidsLocked);
+        var lockPane = pinOverlay.parentElement;
+        while (lockPane && !lockPane.classList.contains("preview-pane")) lockPane = lockPane.parentElement;
+        if (lockPane) lockPane.classList.toggle("is-locked", kidsLocked);
 
         var total = s.toggles.length;
         var allHidden = hiddenCount === total;
