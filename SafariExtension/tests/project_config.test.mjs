@@ -80,3 +80,17 @@ test("App Store prep: export-compliance key in both app plists and a privacy man
   for (const name of ["SaneBar", "SaneBariOS"]) assert.match(t[name].text, /PrivacyInfo\.xcprivacy/, name);
   for (const name of ["SaneBarSafariExtensionMac", "SaneBarSafariExtensioniOS"]) assert.match(t[name].text, /SafariExtension\/PrivacyInfo\.xcprivacy/, name);
 });
+
+// 9 Dec 2026: a phone browser's night mode (Brave on iPhone, Dark Reader) lightened the site's dark
+// text but left the light hero behind it, so the page was pale grey on white. Every page now tells
+// such tools, and browsers that force a dark look, to leave its own colours alone.
+test("every site page opts out of forced dark restyling", async () => {
+  const { readdirSync } = await import("node:fs");
+  const pages = readdirSync(join(root, "docs")).filter((f) => f.endsWith(".html"));
+  assert.ok(pages.length >= 20, "expected the site's pages in docs/");
+  for (const page of pages) {
+    const html = read(join("docs", page));
+    assert.match(html, /<meta name="darkreader-lock">/, `${page}: missing darkreader-lock`);
+    assert.match(html, /<meta name="color-scheme" content="only light">/, `${page}: missing color-scheme`);
+  }
+});
