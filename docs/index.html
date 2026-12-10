@@ -93,7 +93,7 @@
       --surface-warm: #FFF8EC;
       --surface-pure: #FFFFFF;
       --ink: #0F1733;
-      --ink-muted: #4A5770;
+      --ink-muted: #0F1733;
       --border: #DCE5F0;
       --border-strong: #C1CFE0;
       --accent: #62F8FF;
@@ -137,6 +137,8 @@
     }
 
     body {
+
+      font-weight: 500;
       margin: 0;
       background: var(--bg);
       color: var(--ink);
@@ -455,9 +457,10 @@
 
     .hero-sub {
       margin: 0 auto 24px;
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-      line-height: 1.55;
+      font-size: 1.1875rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
     }
 
     /* Hero sub: one sentence per line; from 695px up the two lines are matched in width */
