@@ -27,9 +27,7 @@
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 12) {
                         SaneBarLogoMark(size: 46)
-                        Text("SaneBar")
-                            .font(.system(size: 25, weight: .heavy, design: .rounded))
-                            .foregroundStyle(Color.white)
+                        SaneBarWordmark(size: 24)
                         Spacer(minLength: 4)
                         masterSwitch
                     }

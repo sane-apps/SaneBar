@@ -107,3 +107,33 @@ struct SaneBarLogoMark: View {
         .accessibilityHidden(true)
     }
 }
+
+/// The SaneBar name as a wordmark for navy backgrounds: "Sane" in a serif italic, "Bar" as a
+/// heavy, slightly tilted teal block. Reads to assistive tech as the plain text "SaneBar".
+struct SaneBarWordmark: View {
+    /// Point size of the word "Bar"; "Sane" is drawn a touch larger so the two words look the same height.
+    var size: CGFloat = 21
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: size * 0.12) {
+            Text("Sane")
+                .font(.system(size: size * 1.14, weight: .bold, design: .serif))
+                .italic()
+                .foregroundStyle(Color.white)
+            Text("Bar")
+                .font(.system(size: size, weight: .heavy))
+                .tracking(-size * 0.03)
+                .foregroundStyle(SaneBarPalette.navyDeep)
+                .padding(.horizontal, size * 0.24)
+                .padding(.top, size * 0.03)
+                .padding(.bottom, size * 0.07)
+                .background(SaneBarPalette.teal, in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
+                .rotationEffect(.degrees(-2))
+        }
+        .lineLimit(1)
+        .fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("SaneBar")
+        .accessibilityAddTraits(.isStaticText)
+    }
+}

@@ -6,6 +6,8 @@ All notable changes to SaneBar are documented here.
 
 ## Unreleased
 
+The setup guide has a host: Dave, the SaneBar mascot, and his cat stand at the top of each screen, and what Dave says sits in a speech bubble under him. Same five steps and the same facts. The SaneBar name is now drawn as a wordmark ("Sane" in a serif italic, "Bar" as a heavy tilted block) in the guide and in the Mac, iPhone and iPad headers.
+
 ---
 
 ## [2.1.91] - 2026-10-27

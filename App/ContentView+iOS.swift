@@ -269,11 +269,7 @@
         }
 
         var phoneTitle: some View {
-            Text("SaneBar")
-                .font(.system(size: 20, weight: .heavy, design: .rounded))
-                .foregroundStyle(Color.white)
-                .lineLimit(1)
-                .fixedSize()
+            SaneBarWordmark(size: 19)
         }
 
         var phoneSitesTab: some View {

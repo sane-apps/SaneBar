@@ -222,11 +222,7 @@ struct ContentView: View {
 
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
-                        Text("SaneBar")
-                            .font(.system(size: fs(21), weight: .heavy, design: .rounded))
-                            .foregroundStyle(Color.white)
-                            .lineLimit(1)
-                            .fixedSize(horizontal: true, vertical: false)
+                        SaneBarWordmark(size: fs(20))
 
                         statusIndicator
                             .fixedSize(horizontal: true, vertical: false)
