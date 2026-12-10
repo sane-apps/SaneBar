@@ -13,6 +13,8 @@ release:
   # SaneBar 3 ships through the App Store only. The direct-download release of the
   # retired menu-bar app (Developer ID build, download server, update feed) is switched off.
   enabled: false
+  # The website (docs/) is still published: `release.sh --website-only`.
+  website_deploy_when_disabled: true
   team_id: M78L6FXD48
   site_host: sanebar.com
   min_system_version: "14.0"
