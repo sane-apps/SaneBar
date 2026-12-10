@@ -99,34 +99,51 @@ appstore:
       support_url: "https://sanebar.com/support"
       marketing_url: "https://sanebar.com"
     ios:
-      subtitle: "Calm feeds in Safari"
-      promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on Mac, iPhone and iPad. No subscription, no account, no tracking."
+      subtitle: "Bar the Feed. Keep the video."
+      promotional_text: "Dave opened YouTube for one video. The Feed had other plans. Mr. Sane, a cat with a monocle, has seen enough. Bar the Feed. Keep the video."
       description: |-
-        Open YouTube for one video, not forty minutes of Shorts.
+        Dave opened YouTube for one video.
 
-        SaneBar is a Safari extension for Mac, iPhone and iPad. It hides YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" tab, and the Reddit and LinkedIn home feeds in Safari. Search, subscriptions, playlists and messages stay.
+        Just one.
 
-        - YouTube: hide Shorts from Home, search and tabs, and open any /shorts link in the normal player. You can also hide the home feed, sidebar recommendations, end screens and comments.
-        - Instagram: hide Reels and Explore, and suggested posts.
-        - Facebook: hide Reels.
-        - X: hide the "For you" feed.
-        - Reddit: hide the home feed.
-        - LinkedIn: hide the home feed.
+        It is now 2 a.m. Dave has watched a goat yell 400 times. Dave is no longer in control. The Feed is.
+
+        Mr. Sane has seen enough. (Mr. Sane is a cat with a monocle. He is rarely wrong.)
+
+        BAR THE FEED. KEEP THE VIDEO.
+        SaneBar is a Safari extension for iPhone and iPad. It hides the parts of a site built to keep you scrolling and leaves the part you came for. Search, subscriptions, playlists and messages stay.
+
+        WHAT THE FEED LOSES
+        - YouTube: Shorts vanish from Home, search and tabs, and any /shorts link opens in the normal player. You can also hide the home feed, sidebar recommendations, end screens and comments.
+        - Instagram: Reels, Explore and suggested posts.
+        - Facebook: Reels.
+        - X: the "For you" feed.
+        - Reddit: the home feed.
+        - LinkedIn: the home feed.
+        Every one is a switch. Keep what you like and bar the rest.
+
+        FOR PARENTS
         - Kids Lock: a 4-digit PIN stored in your Keychain locks SaneBar's settings. Pair it with Screen Time so the extension stays on.
         - Focus Hours: choose the hours when feeds disappear.
-        - No SaneApps account.
-        - One purchase for Mac, iPhone and iPad.
 
-        PRIVACY
-        No analytics, no tracking, no SaneApps servers. Source-available under PolyForm Shield 1.0.0.
+        WHAT YOU WILL NOT FIND
+        - A subscription. You pay once.
+        - An account.
+        - Tracking. No analytics, no SaneApps servers.
+        - Hidden code. SaneBar is 100% Transparent Code, source-available under PolyForm Shield 1.0.0.
+
+        ONE PURCHASE
+        One purchase covers iPhone and iPad. The Mac version is included when it arrives.
 
         HONEST LIMIT
         SaneBar works inside Safari. iOS does not let extensions change other apps, so SaneBar cannot hide Shorts in the native YouTube app. A built-in Screen Time guide shows how to hide that app on a child's device.
 
+        Dave watched his one video and went to bed. So can you.
+
         ABOUT THE NAME
         This SaneBar is the Safari extension. The older SaneBar, a utility for the Mac, is a different app.
-      keywords: "feed,blocker,focus,kids,parental,screen time,doomscroll,distraction,extension,algorithm,scrolling"
-      whats_new: "SaneBar is now a Safari extension for Mac, iPhone and iPad that hides YouTube Shorts, Instagram Reels and endless feeds. No subscription, no account, no tracking."
+      keywords: "shorts,reels,blocker,focus,kids,parental,screen time,doomscroll,distraction,algorithm,scroll,detox"
+      whats_new: "Meet Dave and Mr. Sane. A new first-run guide walks you through switching SaneBar on in Safari, one step at a time."
       support_url: "https://sanebar.com/support"
       marketing_url: "https://sanebar.com"
   review_notes: |-
