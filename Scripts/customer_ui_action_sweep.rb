@@ -40,6 +40,8 @@ require 'yaml'
 module SaneBarCustomerUISweep
   REPO_ROOT = File.expand_path('..', __dir__)
   MANIFEST_REL = 'Tests/CustomerUIActions.yml'
+  # The About line in Setup shows the app's own version; follow project.yml so a release bump does not break this step.
+  SOURCE_VERSION = File.read(File.join(REPO_ROOT, 'project.yml'))[/MARKETING_VERSION:\s*"?(\d+(?:\.\d+)+)/, 1] || abort('project.yml has no MARKETING_VERSION')
   RECEIPT_RELS = ['.sane/customer_ui_action_receipt.json', 'outputs/customer_ui_action_receipt.json'].freeze
   OUTPUT_REL = 'outputs/customer-ui'
   RUNNER_REL = 'Scripts/customer_ui_action_sweep.rb'
@@ -487,7 +489,7 @@ module SaneBarCustomerUISweep
       b.exists(APP, 'text', 'Safari extension is enabled', observe: true, key: :setup_ext_enabled)
       b.exists(APP, 'button', 'setup.showGuide', proves: 1)
       b.exists(APP, 'text', 'Your switches stay on this device', proves: 2)
-      b.exists(APP, 'text', 'SaneBar 3.0.0', proves: 2)
+      b.exists(APP, 'text', "SaneBar #{SOURCE_VERSION}", proves: 2)
       b.exists(APP, 'link', 'Guides & Help', proves: 2)
       b.exists(APP, 'link', 'Email Support', proves: 2)
       b.shotwin(APP, 'a07-setup-tab')
