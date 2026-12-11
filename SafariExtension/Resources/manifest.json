@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SaneBar",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari on Mac, iPhone, and iPad. Zero tracking.",
   "icons": {
     "48": "images/icon-48.png",

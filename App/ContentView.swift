@@ -663,7 +663,7 @@ struct ContentView: View {
     var privacyAboutCard: some View {
         sectionCard(title: "Privacy & About", icon: "checkmark.shield.fill") {
             VStack(alignment: .leading, spacing: 8) {
-                Text("SaneBar 3.0.0 · Ruleset \(SaneBarSettings.rulesetVersion)")
+                Text("SaneBar \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") · Ruleset \(SaneBarSettings.rulesetVersion)")
                     .font(.system(size: fs(14.5), weight: .bold))
                     .foregroundStyle(SaneBarPalette.navy)
                 Text("One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code.")
