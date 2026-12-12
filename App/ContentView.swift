@@ -230,7 +230,7 @@ struct ContentView: View {
                     Text(statusSubtitle)
                         .font(.system(size: fs(13), weight: .medium))
                         .foregroundStyle(Color.white)
-                        .lineLimit(1)
+                        .lineLimit(2)
                         .minimumScaleFactor(0.85)
                 }
 
@@ -286,12 +286,22 @@ struct ContentView: View {
         .background(SaneBarPalette.navyGradient)
     }
 
+    var statusLabel: String {
+        if store.isKidsLocked { return "PIN locked" }
+        if !store.settings.globalEnabled { return "Paused" }
+        #if os(macOS)
+        if store.safariExtensionState == .disabled { return "Safari off" }
+        if store.safariExtensionState != .enabled { return "Check Safari" }
+        #endif
+        return "Active"
+    }
+
     var statusIndicator: some View {
         HStack(spacing: 5) {
             Circle()
-                .fill(store.settings.globalEnabled ? SaneBarPalette.teal : Color.orange)
+                .fill(store.settings.globalEnabled && store.safariExtensionState == .enabled ? SaneBarPalette.teal : Color.orange)
                 .frame(width: 8, height: 8)
-            Text(store.isKidsLocked ? "Status: PIN Locked" : (store.settings.globalEnabled ? "Status: Active" : "Status: Paused"))
+            Text(statusLabel)
                 .font(.system(size: fs(12), weight: .bold))
                 .foregroundStyle(SaneBarPalette.teal)
         }
@@ -305,9 +315,14 @@ struct ContentView: View {
         if !store.settings.globalEnabled {
             return "All rules paused. Flip the switch to bar distractions."
         }
+        #if os(macOS)
+        if store.safariExtensionState != .enabled {
+            return "Rules saved. Check Safari to start filtering."
+        }
+        #endif
         let count = store.settings.activeRuleCount
         let noun = count == 1 ? "distraction" : "distractions"
-        return "\(count) barred · Schedule: \(store.settings.focusSchedule.mode.title)"
+        return "\(count) \(noun) barred · \(store.settings.focusSchedule.mode.title)"
     }
 
     // MARK: - Clean Connected Tab Picker
@@ -369,7 +384,6 @@ struct ContentView: View {
                         }
                         .buttonStyle(.plain)
                         .disabled(store.isKidsLocked)
-                        .opacity(store.isKidsLocked ? 0.55 : 1)
                     }
                 }
                 .padding(4)
@@ -582,32 +596,67 @@ struct ContentView: View {
 
     // MARK: - Tab 3: Setup, Sync & Privacy
 
+    #if os(macOS)
+    private var safariSetup: some View {
+        let enabled = store.safariExtensionState == .enabled
+        let off = store.safariExtensionState == .disabled
+        let state = enabled ? "Enabled" : (off ? "Off" : "Not confirmed")
+        return VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 10) {
+                Image(systemName: "safari.fill")
+                    .foregroundStyle(SaneBarPalette.teal)
+                Text("Safari extension")
+                Spacer()
+                Label(state, systemImage: enabled ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(enabled ? SaneBarPalette.navyDeep : Color.white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(enabled ? SaneBarPalette.teal : SaneBarPalette.navy, in: Capsule())
+                    .overlay(Capsule().stroke(SaneBarPalette.teal, lineWidth: 1))
+            }
+            .font(.system(size: 19, weight: .bold, design: .rounded))
+            .foregroundStyle(Color.white)
+
+            VStack(alignment: .leading, spacing: 12) {
+                Label(enabled ? "SaneBar is on in Safari." : "In Safari Settings, select Extensions and turn on SaneBar.",
+                      systemImage: enabled ? "checkmark.circle.fill" : "1.circle.fill")
+                Label("Allow access on the sites you want SaneBar to filter.", systemImage: "globe")
+                Label("Choose what to hide in the Sites tab.", systemImage: "slider.horizontal.3")
+            }
+            .font(.system(size: 14, weight: .medium))
+            .foregroundStyle(Color.white)
+            .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 12) {
+                Button { store.openSafariExtensionPreferences() } label: {
+                    Text("Open Safari Settings")
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .background(SaneBarPalette.teal, in: Capsule())
+                        .foregroundStyle(SaneBarPalette.navyDeep)
+                }
+                Button { showingOnboarding = true } label: {
+                    Text("Show setup guide")
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .foregroundStyle(Color.white)
+                        .overlay(Capsule().stroke(SaneBarPalette.teal, lineWidth: 1))
+                }
+                .accessibilityIdentifier("setup.showGuide")
+            }
+            .buttonStyle(.plain)
+            .font(.system(size: 14, weight: .bold))
+        }
+        .padding(20)
+        .background(SaneBarPalette.navyGradient, in: RoundedRectangle(cornerRadius: 18))
+    }
+    #endif
+
     var setupTab: some View {
         VStack(spacing: 18) {
+            #if os(macOS)
+            safariSetup
+            #else
             sectionCard(title: "Enable SaneBar in Safari", icon: "safari.fill") {
-                #if os(macOS)
-                HStack {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(store.safariExtensionState == .enabled ? "Safari extension is enabled" : "Turn on SaneBar in Safari Settings")
-                            .font(.system(size: fs(15), weight: .bold))
-                            .foregroundStyle(SaneBarPalette.navy)
-                        Text("Open Safari Extensions, check SaneBar, and click Always Allow on the 6 supported sites.")
-                            .font(.system(size: fs(13.5)))
-                            .foregroundStyle(SaneBarPalette.inkMuted)
-                    }
-                    Spacer()
-                    Button("Open Safari Settings") {
-                        store.openSafariExtensionPreferences()
-                    }
-                    .font(.system(size: fs(13.5), weight: .bold))
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 9)
-                    .background(SaneBarPalette.navy)
-                    .foregroundStyle(SaneBarPalette.teal)
-                    .clipShape(Capsule())
-                    .buttonStyle(.plain)
-                }
-                #else
                 guideStep(
                     number: 1,
                     title: "Open the Settings app",
@@ -625,10 +674,9 @@ struct ContentView: View {
                     title: "Open Safari and enjoy the calm",
                     detail: "Your switches are saved on this device and take effect in Safari right away."
                 )
-                #endif
             }
-
             setupGuideCard
+            #endif
             savedOnDeviceCard
             privacyAboutCard
         }
@@ -652,7 +700,7 @@ struct ContentView: View {
     var savedOnDeviceCard: some View {
         sectionCard(title: "Saved on This Device", icon: "internaldrive.fill") {
             HStack {
-                Text("Your switches stay on this device")
+                Text("SaneBar saves your choices on this device.")
                     .font(.system(size: fs(14.5), weight: .bold))
                     .foregroundStyle(SaneBarPalette.navy)
                 Spacer()
@@ -666,7 +714,7 @@ struct ContentView: View {
                 Text("SaneBar \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") · Ruleset \(SaneBarSettings.rulesetVersion)")
                     .font(.system(size: fs(14.5), weight: .bold))
                     .foregroundStyle(SaneBarPalette.navy)
-                Text("One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code.")
+                Text("One purchase covers Mac, iPhone and iPad. SaneBar uses no accounts or analytics.")
                     .font(.system(size: fs(13.5)))
                     .foregroundStyle(SaneBarPalette.inkMuted)
                 HStack(spacing: 16) {
@@ -741,16 +789,15 @@ struct ContentView: View {
                 VStack(spacing: 10) {
                     content()
                 }
-                .opacity(store.isKidsLocked ? 0.65 : 1.0)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)
-        .background(SaneBarPalette.canvas)
+        .background(enabled.wrappedValue ? SaneBarPalette.activeSurface : SaneBarPalette.canvas)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(SaneBarPalette.border, lineWidth: 1)
+                .stroke(enabled.wrappedValue ? SaneBarPalette.activeEdge : SaneBarPalette.border, lineWidth: enabled.wrappedValue ? 2 : 1)
         )
     }
 

@@ -325,9 +325,9 @@ struct OnboardingView: View {
         scene(.phone, small: true, tight: true) {
             title("Turn it", chip: "on")
             #if os(macOS)
-            numbered(1, "safari", "Open Safari, then choose Safari > Settings > Extensions.")
-            numbered(2, "checkmark.square.fill", "Tick SaneBar.")
-            numbered(3, "globe", "Allow it on the six sites, or pick Always Allow on Every Website.")
+            numbered(1, "safari", "Open Extensions in Safari Settings.")
+            numbered(2, "checkmark.square.fill", "Turn on the switch next to SaneBar.")
+            numbered(3, "globe", "Allow access on the sites you want to filter.")
             Button("Open Safari Settings") { store.openSafariExtensionPreferences() }
                 .buttonStyle(OnboardingButtonStyle(filled: true, onLight: true))
                 .accessibilityIdentifier("onboarding.openSettings")
@@ -405,7 +405,7 @@ struct OnboardingView: View {
     private var waiting: some View {
         scene(.phone) {
             title("Waiting for", chip: "Safari…")
-            body("Once you tick SaneBar in Safari's Extensions settings, this screen notices on its own.")
+            body("Turn on SaneBar in Safari Settings. This screen updates when Safari confirms the change.")
             Button("Open Safari Settings") { store.openSafariExtensionPreferences() }
                 .buttonStyle(OnboardingButtonStyle(filled: true, onLight: true))
                 .accessibilityIdentifier("onboarding.openSettings")

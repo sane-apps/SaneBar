@@ -14,7 +14,15 @@ enum SaneBarPalette {
     static let canvas = Color(red: 255 / 255, green: 255 / 255, blue: 255 / 255)
     static let surface = Color(red: 244 / 255, green: 248 / 255, blue: 252 / 255)
     static let border = Color(red: 220 / 255, green: 229 / 255, blue: 240 / 255)
+    #if os(macOS)
+    static let inkMuted = Color(red: 26 / 255, green: 49 / 255, blue: 86 / 255)
+    static let activeSurface = Color(red: 230 / 255, green: 253 / 255, blue: 253 / 255)
+    static let activeEdge = Color(red: 0, green: 121 / 255, blue: 132 / 255)
+    #else
+    static let activeSurface = canvas
+    static let activeEdge = border
     static let inkMuted = Color(red: 74 / 255, green: 87 / 255, blue: 112 / 255)
+    #endif
     static let switchOff = Color(red: 205 / 255, green: 215 / 255, blue: 228 / 255)
 
     static let navyGradient = LinearGradient(
@@ -41,7 +49,13 @@ struct SaneBarSwitchStyle: ToggleStyle {
             } label: {
                 ZStack(alignment: configuration.isOn ? .trailing : .leading) {
                     Capsule()
+                        #if os(macOS)
+                        .fill(configuration.isOn ? SaneBarPalette.teal : SaneBarPalette.switchOff)
+                        .overlay(Capsule().stroke(configuration.isOn ? SaneBarPalette.activeEdge : SaneBarPalette.inkMuted, lineWidth: 1))
+                        .shadow(color: configuration.isOn ? SaneBarPalette.teal.opacity(0.48) : .clear, radius: 5)
+                        #else
                         .fill(configuration.isOn ? SaneBarPalette.navy : SaneBarPalette.switchOff)
+                        #endif
                         .frame(width: 50 * scale, height: 30 * scale)
                         .overlay(
                             Capsule()
@@ -52,7 +66,11 @@ struct SaneBarSwitchStyle: ToggleStyle {
                         )
 
                     Circle()
+                        #if os(macOS)
+                        .fill(configuration.isOn ? SaneBarPalette.navyDeep : Color.white)
+                        #else
                         .fill(configuration.isOn ? SaneBarPalette.teal : Color.white)
+                        #endif
                         .frame(width: 24 * scale, height: 24 * scale)
                         .shadow(
                             color: configuration.isOn
@@ -65,7 +83,11 @@ struct SaneBarSwitchStyle: ToggleStyle {
                             if locked {
                                 Image(systemName: "lock.fill")
                                     .font(.system(size: 10 * scale, weight: .bold))
+                                    #if os(macOS)
+                                    .foregroundStyle(configuration.isOn ? Color.white : SaneBarPalette.navyDeep)
+                                    #else
                                     .foregroundStyle(SaneBarPalette.navyDeep)
+                                    #endif
                             }
                         }
                         .padding(3 * scale)
