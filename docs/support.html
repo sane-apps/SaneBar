@@ -525,6 +525,7 @@
     .wm-sane { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.1em; letter-spacing: -0.01em; margin-right: 0.1em; }
     .wm-bar { display: inline-block; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.045em; color: #62F8FF; background: linear-gradient(145deg, #0C0D22, #162248); border-radius: 0.26em; padding: 0.05em 0.24em 0.1em; transform: rotate(-2deg); box-shadow: 0 6px 14px -8px rgba(12, 13, 34, 0.6), inset 0 1px 0 rgba(98, 248, 255, 0.38); }
   </style>
+    <link rel="stylesheet" href="/reading.css">
 </head>
 <body>
   <header class="site-header">
@@ -565,7 +566,7 @@
 
       <section class="block" id="setup">
         <h2>Enable SaneBar in Safari</h2>
-        <p>SaneBar requests least-privilege access strictly for the six supported sites: <code>youtube.com</code>, <code>instagram.com</code>, <code>facebook.com</code>, <code>x.com</code> (and <code>twitter.com</code>), <code>reddit.com</code>, and <code>linkedin.com</code>.</p>
+        <p>SaneBar requests <span class="keep-word">least-privilege</span> access strictly for the six supported sites: <code>youtube.com</code>, <code>instagram.com</code>, <code>facebook.com</code>, <code>x.com</code> (and <code>twitter.com</code>), <code>reddit.com</code>, and <code>linkedin.com</code>.</p>
         <div class="setup-grid">
           <div class="card">
             <h3>Mac (macOS 14+)</h3>
@@ -602,8 +603,8 @@
           </details>
 
           <details>
-            <summary>How does Kids Lock (4-digit PIN) work?</summary>
-            <p>Inside the SaneBar app, open the <strong>Kids Lock</strong> tab to set a 4-digit PIN. Your PIN is hashed with a unique random salt using SHA-256 and stored locally in your device's Apple Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>) — never saved in plaintext, and it never leaves your device. Repeated wrong PIN attempts trigger a progressive cooldown (starting at 30 seconds after 5 tries). Note: Safari's own system settings can still switch extensions off on an unlocked device, so pair Kids Lock with Apple Screen Time restrictions on children's devices.</p>
+            <summary>How does Kids Lock (<span class="keep-word">4-digit</span> PIN) work?</summary>
+            <p>Inside the SaneBar app, open the <strong>Kids Lock</strong> tab to set a <span class="keep-word">4-digit</span> PIN. Your PIN is hashed with a unique random salt using <span class="keep-word">SHA-256</span> and stored locally in your device's Apple Keychain (<code class="keychain-name">kSecAttrAccessible<wbr>AfterFirstUnlock<wbr>ThisDeviceOnly</code>) — never saved in plaintext, and it never leaves your device. Repeated wrong PIN attempts trigger a progressive cooldown (starting at 30 seconds after 5 tries). Note: Safari's own system settings can still switch extensions off on an unlocked device, so pair Kids Lock with Apple Screen Time restrictions on children's devices.</p>
           </details>
 
           <details>
@@ -633,7 +634,7 @@
 
           <details>
             <summary>Where is the retired SaneBar macOS menu bar icon manager (v2.1.91)?</summary>
-            <p>The original free MIT macOS menu bar organizer (v2.1.91) is retired and preserved permanently on the <a href="https://github.com/sane-apps/SaneBar/tree/legacy-menubar" target="_blank" rel="noopener noreferrer">legacy-menubar branch</a> on GitHub. Its archived documentation remains online at <a href="/guides.html">sanebar.com/guides</a>.</p>
+            <p>The original free MIT macOS menu bar organizer (v2.1.91) is retired and preserved permanently on the <a href="https://github.com/sane-apps/SaneBar/tree/legacy-menubar" target="_blank" rel="noopener noreferrer"><span class="keep-word">legacy-menubar</span> branch</a> on GitHub. Its archived documentation remains online at <a href="/guides.html">sanebar.com/guides</a>.</p>
           </details>
         </div>
       </section>

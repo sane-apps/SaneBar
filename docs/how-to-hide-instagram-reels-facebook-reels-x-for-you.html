@@ -164,6 +164,7 @@
   <meta name="twitter:description" content="Keep direct messages, family photos, and links you actually opened while barring algorithmic Reels and For You feeds across six sites in Safari on Mac, iPhone, and iPad.">
   <meta name="twitter:image" content="https://sanebar.com/images/og-image.png?v=20261210-monocle">
   <meta name="twitter:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
+    <link rel="stylesheet" href="/reading.css">
 </head>
 <body>
   <header class="site-header">
@@ -211,35 +212,35 @@
     <tbody>
       <tr>
         <th scope="row">YouTube</th>
-        <td>Shorts shelf, Shorts tab, Shorts in search, Home feed, sidebar, end screens, comments (plus /shorts redirect)</td>
-        <td>Search, subscriptions, playlists, full videos, transcripts</td>
+        <td data-label="What you can hide">Shorts shelf, Shorts tab, Shorts in search, Home feed, sidebar, end screens, comments (plus /shorts redirect)</td>
+        <td data-label="What stays working">Search, subscriptions, playlists, full videos, transcripts</td>
       </tr>
       <tr>
         <th scope="row">Instagram</th>
-        <td>Reels tab, Reels shelves, Explore grid, suggested posts</td>
-        <td>Direct messages, profiles you visit, family posts</td>
+        <td data-label="What you can hide">Reels tab, Reels shelves, Explore grid, suggested posts</td>
+        <td data-label="What stays working">Direct messages, profiles you visit, family posts</td>
       </tr>
       <tr>
         <th scope="row">Facebook</th>
-        <td>Reels strip and algorithmic video shelves</td>
-        <td>Groups, Marketplace, Events, Messenger</td>
+        <td data-label="What you can hide">Reels strip and algorithmic video shelves</td>
+        <td data-label="What stays working">Groups, Marketplace, Events, Messenger</td>
       </tr>
       <tr>
         <th scope="row">X (Twitter)</th>
-        <td>"For you" algorithmic timeline and trending sidebar</td>
-        <td>Direct links, lists, profiles, search</td>
+        <td data-label="What you can hide">"For you" algorithmic timeline and trending sidebar</td>
+        <td data-label="What stays working">Direct links, lists, profiles, search</td>
       </tr>
       <tr>
         <th scope="row">Reddit &amp; LinkedIn</th>
-        <td>Algorithmic home feeds and suggested scroll</td>
-        <td>Direct threads, search, job messages, profiles</td>
+        <td data-label="What you can hide">Algorithmic home feeds and suggested scroll</td>
+        <td data-label="What stays working">Direct threads, search, job messages, profiles</td>
       </tr>
     </tbody>
   </table>
 </div>
 
 <h2>Why versioned selector rules matter</h2>
-<p>Social networks update CSS class names and page structure constantly. Many one-person Safari blockers break on Instagram Reels or YouTube Shorts and stay broken for months. SaneBar stores site rules in one versioned, tested ruleset, so a broken selector is a small, clear fix that ships as an App Store update.</p>
+<p>Social networks update CSS class names and page structure constantly. Many <span class="keep-word">one-person</span> Safari blockers break on Instagram Reels or YouTube Shorts and stay broken for months. SaneBar stores site rules in one versioned, tested ruleset, so a broken selector is a small, clear fix that ships as an App Store update.</p>
 
         <div class="cta-box">
           <h2>Bring Sanity to your browser. Bar distractions.</h2>
@@ -254,7 +255,7 @@
           <li><a href="/benefits-of-limited-screen-time-and-calm-browsing.html">The benefits of limited screen time for focus, sleep, and memory</a></li>
           <li><a href="/dangers-of-unrestricted-feeds-for-kids.html">The risks of unrestricted feeds for kids (and a calm family iPad setup)</a></li>
           <li><a href="/why-short-form-feeds-are-hard-to-stop-scrolling.html">Why you open YouTube for one video and lose forty minutes to Shorts</a></li>
-          <li><a href="/safari-feed-blockers-one-time-vs-subscriptions.html">Safari feed blockers compared: one-time vs $36/year subscriptions</a></li>
+          <li><a href="/safari-feed-blockers-one-time-vs-subscriptions.html">Safari feed blockers compared: <span class="keep-word">one-time</span> vs $36/year subscriptions</a></li>
           </ul>
         </nav>
       </div>

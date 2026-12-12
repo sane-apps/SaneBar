@@ -368,6 +368,7 @@
 
 
     </style>
+    <link rel="stylesheet" href="/reading.css">
 </head>
 <body>
 
@@ -391,7 +392,7 @@
         <!-- Option 1: The Hard Way -->
         <div class="option-card">
             <h2>Option 1: The Hard Way (Manual) <span class="badge">Free</span></h2>
-            <p>macOS allows you to remove <em>some</em> system icons, but it's tedious and doesn't work for third-party apps.</p>
+            <p>macOS allows you to remove <em>some</em> system icons, but it's tedious and doesn't work for <span class="keep-word">third-party</span> apps.</p>
             
             <div class="code-block">
                 # Remove Spotlight icon (Requires Admin)<br>
@@ -401,7 +402,7 @@
 
             <ul>
                 <li><span class="icon-cross">✗</span> <div><strong>Risky:</strong> Requires modifying system files or permissions.</div></li>
-                <li><span class="icon-cross">✗</span> <div><strong>Limited:</strong> Cannot hide third-party apps like Docker, Creative Cloud, or Slack.</div></li>
+                <li><span class="icon-cross">✗</span> <div><strong>Limited:</strong> Cannot hide <span class="keep-word">third-party</span> apps like Docker, Creative Cloud, or Slack.</div></li>
                 <li><span class="icon-neutral">−</span> <div><strong>Permanent:</strong> To get them back, you have to undo your terminal commands.</div></li>
             </ul>
         </div>
@@ -409,10 +410,10 @@
         <!-- Option 2: The Subscription Way -->
         <div class="option-card">
             <h2>Option 2: The Subscription Way <span class="badge">Expensive</span></h2>
-            <p>Apps like Bartender allow you to hide icons, but often come with subscription models, paid upgrades, or closed-source code that runs with high privileges.</p>
+            <p>Apps like Bartender allow you to hide icons, but often come with subscription models, paid upgrades, or <span class="keep-word">closed-source</span> code that runs with high privileges.</p>
 
             <ul>
-                <li><span class="icon-check">✓</span> <div><strong>Works:</strong> Hides both system and third-party icons.</div></li>
+                <li><span class="icon-check">✓</span> <div><strong>Works:</strong> Hides both system and <span class="keep-word">third-party</span> icons.</div></li>
                 <li><span class="icon-cross">✗</span> <div><strong>Cost:</strong> Often $16+ or recurring fees for upgrades.</div></li>
                 <li><span class="icon-cross">✗</span> <div><strong>Privacy:</strong> Closed source. You can't verify if it's sending analytics about your installed apps.</div></li>
             </ul>
@@ -421,11 +422,11 @@
         <!-- Option 3: The Sane Way -->
         <div class="option-card winner-card">
             <h2>Option 3: The Sane Way (SaneBar) <span class="badge" style="background:var(--accent); color:white; border:none;">Winner</span></h2>
-            <p>SaneBar is the privacy-first menu bar manager. It uses a simple separator (<code>|</code>) concept: anything to the left is hidden, anything to the right stays visible.</p>
+            <p>SaneBar is the <span class="keep-word">privacy-first</span> menu bar manager. It uses a simple separator (<code>|</code>) concept: anything to the left is hidden, anything to the right stays visible.</p>
 
             <ul>
                 <li><span class="icon-check">✓</span> <div><strong>One Click Hide:</strong> Toggle visibility instantly.</div></li>
-                <li><span class="icon-check">✓</span> <div><strong>Privacy First:</strong> 100% on-device for your menu bar setup, 100% transparent code, and no user-content upload.</div></li>
+                <li><span class="icon-check">✓</span> <div><strong>Privacy First:</strong> 100% on-device for your menu bar setup, 100% transparent code, and no <span class="keep-word">user-content</span> upload.</div></li>
                 <li><span class="icon-check">✓</span> <div><strong>Power Search:</strong> Can't find an icon? Type its name to reveal and click it instantly.</div></li>
                 <li><span class="icon-check">✓</span> <div><strong>Price:</strong> Free and fully open source.</div></li>
             </ul>

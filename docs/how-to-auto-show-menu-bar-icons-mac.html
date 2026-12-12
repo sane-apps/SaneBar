@@ -360,6 +360,7 @@
 
 
     </style>
+    <link rel="stylesheet" href="/reading.css">
 </head>
 <body>
 
@@ -393,7 +394,7 @@
 
             <ul>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Flexible:</strong> You can script anything if you know how.</div></li>
-                <li><span class="icon-cross">&#10007;</span> <div><strong>Requires Scripting:</strong> launchd plists, AppleScript, or shell scripting &mdash; not beginner-friendly.</div></li>
+                <li><span class="icon-cross">&#10007;</span> <div><strong>Requires Scripting:</strong> launchd plists, AppleScript, or shell scripting &mdash; not <span class="keep-word">beginner-friendly</span>.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>Fragile:</strong> Scripts break on macOS updates. No error handling unless you build it yourself.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>No UI:</strong> No way to see what triggers are active or edit them without a text editor.</div></li>
             </ul>
@@ -401,11 +402,11 @@
 
         <!-- Option 2: Third-Party Automation -->
         <div class="option-card">
-            <h2>Option 2: Third-Party Automation <span class="badge">Complex</span></h2>
+            <h2>Option 2: <span class="keep-word">Third-Party</span> Automation <span class="badge">Complex</span></h2>
             <p>Tools like Keyboard Maestro, Shortcuts, or Raycast can trigger actions based on conditions. But they don't have direct control over menu bar icon visibility &mdash; you'd need to chain them with another tool.</p>
 
             <ul>
-                <li><span class="icon-check">&#10003;</span> <div><strong>Powerful:</strong> Keyboard Maestro supports conditions, timers, and app-specific triggers.</div></li>
+                <li><span class="icon-check">&#10003;</span> <div><strong>Powerful:</strong> Keyboard Maestro supports conditions, timers, and <span class="keep-word">app-specific</span> triggers.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>Indirect:</strong> These tools don't control menu bar visibility natively. You need AppleScript bridges or additional apps.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>Cost:</strong> Keyboard Maestro is $36+. You're paying for a general automation tool to solve one specific problem.</div></li>
                 <li><span class="icon-neutral">&minus;</span> <div><strong>Setup Overhead:</strong> Building reliable triggers across multiple tools takes time to configure and debug.</div></li>
@@ -415,16 +416,16 @@
         <!-- Option 3: SaneBar Smart Triggers -->
         <div class="option-card winner-card">
             <h2>Option 3: The Sane Way (SaneBar Smart Triggers) <span class="badge" style="background:var(--accent); color:white; border:none;">Winner</span></h2>
-            <p>SaneBar Pro has a built-in Smart Triggers system. No scripting required. Toggle each trigger in Settings &rarr; Rules, and your hidden icons automatically appear when conditions are met.</p>
+            <p>SaneBar Pro has a <span class="keep-word">built-in</span> Smart Triggers system. No scripting required. Toggle each trigger in Settings &rarr; Rules, and your hidden icons automatically appear when conditions are met.</p>
 
             <ul>
-                <li><span class="icon-check">&#10003;</span> <div><strong>Low Battery:</strong> Auto-show when battery drops below your threshold. Checks every 60 seconds, triggers only on transition so you're not spammed.</div></li>
+                <li><span class="icon-check">&#10003;</span> <div><strong>Low Battery:</strong> <span class="keep-word">Auto-show</span> when battery drops below your threshold. Checks every 60 seconds, triggers only on transition so you're not spammed.</div></li>
                 <li><span class="icon-check">&#10003;</span> <div><strong>App Launch:</strong> Reveal icons when specific apps start. Choose which apps trigger it from a list of your installed apps.</div></li>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Wi-Fi Network:</strong> Show icons when you connect to specific Wi-Fi networks. Great for showing your VPN icon only at the office.</div></li>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Focus Mode:</strong> Respond to macOS Focus Mode changes. Show different icons when Do Not Disturb or a custom Focus activates.</div></li>
-                <li><span class="icon-check">&#10003;</span> <div><strong>Schedule:</strong> Set time-of-day windows with weekday selection. Supports overnight windows (e.g. 10 PM to 6 AM). Icons show when local time enters the window.</div></li>
+                <li><span class="icon-check">&#10003;</span> <div><strong>Schedule:</strong> Set <span class="keep-word">time-of-day</span> windows with weekday selection. Supports overnight windows (e.g. 10 PM to 6 AM). Icons show when local time enters the window.</div></li>
                 <li><span class="icon-check">&#10003;</span> <div><strong>External Monitor:</strong> Always show icons when connected to an external display &mdash; you have the space, use it.</div></li>
-                <li><span class="icon-check">&#10003;</span> <div><strong>Custom Script:</strong> Run any executable on a timer. Exit code 0 = show, non-zero = hide. 5-second timeout, respects Touch ID lock. For power users who want full control.</div></li>
+                <li><span class="icon-check">&#10003;</span> <div><strong>Custom Script:</strong> Run any executable on a timer. Exit code 0 = show, <span class="keep-word">non-zero</span> = hide. 5-second timeout, respects Touch ID lock. For power users who want full control.</div></li>
             </ul>
 
             <a href="/thanks" class="cta-btn">Download Free</a>

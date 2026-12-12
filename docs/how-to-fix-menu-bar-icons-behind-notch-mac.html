@@ -360,6 +360,7 @@
 
 
     </style>
+    <link rel="stylesheet" href="/reading.css">
 </head>
 <body>
 
@@ -383,11 +384,11 @@
         <!-- Option 1: System Preferences -->
         <div class="option-card">
             <h2>Option 1: System Settings <span class="badge">Limited</span></h2>
-            <p>macOS does not offer a built-in way to manage menu bar overflow. You can remove some Apple system icons in <strong>System Settings &rarr; Control Center</strong>, but third-party icons cannot be controlled.</p>
+            <p>macOS does not offer a <span class="keep-word">built-in</span> way to manage menu bar overflow. You can remove some Apple system icons in <strong>System Settings &rarr; Control Center</strong>, but <span class="keep-word">third-party</span> icons cannot be controlled.</p>
 
             <ul>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Free:</strong> Built into macOS, no extra software.</div></li>
-                <li><span class="icon-cross">&#10007;</span> <div><strong>Apple Icons Only:</strong> Can't manage Docker, Creative Cloud, Slack, or any third-party app.</div></li>
+                <li><span class="icon-cross">&#10007;</span> <div><strong>Apple Icons Only:</strong> Can't manage Docker, Creative Cloud, Slack, or any <span class="keep-word">third-party</span> app.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>No Overflow Fix:</strong> Doesn't help when icons are hidden behind the notch. There is no "show more" button.</div></li>
             </ul>
         </div>
@@ -395,7 +396,7 @@
         <!-- Option 2: Terminal Hack -->
         <div class="option-card">
             <h2>Option 2: Terminal Spacing Hack <span class="badge">Technical</span></h2>
-            <p>You can reduce the system-wide padding between menu bar icons using hidden macOS defaults. This squeezes more icons into the available space.</p>
+            <p>You can reduce the <span class="keep-word">system-wide</span> padding between menu bar icons using hidden macOS defaults. This squeezes more icons into the available space.</p>
 
             <div class="code-block">
                 defaults -currentHost write -globalDomain NSStatusItemSpacing -int 6<br>
@@ -416,9 +417,9 @@
             <p>SaneBar solves notch overflow at every level. It tightens icon spacing with a single toggle, hides overflow icons into an accessible panel, and lets you search for any icon by name &mdash; even if it's completely invisible behind the notch.</p>
 
             <ul>
-                <li><span class="icon-check">&#10003;</span> <div><strong>Icon Spacing Control:</strong> Reduce the gap between all menu bar icons system-wide from Settings &rarr; Appearance. Ships with notch-friendly defaults (spacing=4, padding=4).</div></li>
-                <li><span class="icon-check">&#10003;</span> <div><strong>Icon Panel &amp; Second Menu Bar:</strong> Two ways to view hidden icons. The Icon Panel is a floating popup; the Second Menu Bar shows a full-width bar below your real menu bar.</div></li>
-                <li><span class="icon-check">&#10003;</span> <div><strong>Find Icon Search:</strong> Press the hotkey, type an app name, and SaneBar virtually clicks its menu bar item &mdash; even if the icon is physically behind the notch or off-screen.</div></li>
+                <li><span class="icon-check">&#10003;</span> <div><strong>Icon Spacing Control:</strong> Reduce the gap between all menu bar icons <span class="keep-word">system-wide</span> from Settings &rarr; Appearance. Ships with <span class="keep-word">notch-friendly</span> defaults (spacing=4, padding=4).</div></li>
+                <li><span class="icon-check">&#10003;</span> <div><strong>Icon Panel &amp; Second Menu Bar:</strong> Two ways to view hidden icons. The Icon Panel is a floating popup; the Second Menu Bar shows a <span class="keep-word">full-width</span> bar below your real menu bar.</div></li>
+                <li><span class="icon-check">&#10003;</span> <div><strong>Find Icon Search:</strong> Press the hotkey, type an app name, and SaneBar virtually clicks its menu bar item &mdash; even if the icon is physically behind the notch or <span class="keep-word">off-screen</span>.</div></li>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Safety Lock:</strong> SaneBar detects when its own icon would be pushed behind the notch and refuses to hide &mdash; so you never lose control.</div></li>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Price:</strong> Free and fully open source.</div></li>
             </ul>

@@ -1672,6 +1672,20 @@
   <meta name="twitter:description" content="Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari. $4.99 once on the App Store for iPhone and iPad. Mac version arriving after Apple review. No subscription, no account, zero tracking.">
   <meta name="twitter:image" content="https://sanebar.com/images/og-image.png?v=20261210-monocle">
   <meta name="twitter:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
+<style id="viewport-adjustments">
+html {scroll-padding-bottom:110px}
+#sane-sticky-cta {bottom:calc(10px + env(safe-area-inset-bottom, 0px));box-sizing:border-box}
+#sane-sticky-cta[aria-hidden="true"] {visibility:hidden;pointer-events:none}
+#sane-sticky-cta a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box}
+#sane-sticky-cta .sane-sticky-cta__btn {background:#1755ae;color:white}
+#sane-sticky-cta .sane-sticky-cta__btn:hover {background:#0e468f}
+@media(max-width:440px){#sane-sticky-cta .sane-sticky-cta__text{display:none}#sane-sticky-cta .sane-sticky-cta__actions{flex:1;justify-content:space-evenly;font-size:14px}}
+@media(max-height:420px){#sane-sticky-cta{display:none}}
+
+.faq-list summary {position:relative;padding:8px 36px 8px 0;display:block}
+.faq-list summary::after {position:absolute;right:6px;top:calc(50% - .675rem)}
+.nav-links a,.site-footer a {display:inline-flex;align-items:center;min-height:32px}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1891,7 +1905,7 @@
         <div>
           <h2>Hand over the iPad without holding your breath.</h2>
           <p>Kids do not go looking for junk. They search for a LEGO build or a piano lesson, and five minutes later autoplay drags them into rapid-fire Shorts.</p>
-          <p>Lock your SaneBar settings with a four-digit PIN stored safely in your device Keychain, and set Focus Hours for homework or bedtime so feeds disappear on schedule.</p>
+          <p>Lock your SaneBar settings with a four‑digit PIN stored safely in your device Keychain, and set Focus Hours for homework or bedtime so feeds disappear on schedule.</p>
           <p>On iPhone and iPad, Safari extensions work inside Safari, not inside the standalone YouTube or Instagram apps. SaneBar includes a one-screen Apple Screen Time guide that hides the native apps in sixty seconds so kids watch safely in Safari.</p>
           <div class="section-cta">
             <a class="btn-primary" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get it on the App Store · $4.99</a>
@@ -1997,7 +2011,7 @@
     <section class="band band-tint" id="guides">
       <div class="container">
         <h2>Practical guides for calmer screens.</h2>
-        <p>Step-by-step Apple setups, research on short-form feeds and sleep, and honest tool comparisons written for families and busy people.</p>
+        <p>Step-by-step Apple setups, research on short‑form feeds and sleep, and honest tool comparisons written for families and busy people.</p>
         <div class="guides-grid">
           <a class="guide-link" href="/how-to-block-youtube-shorts-iphone-ipad-mac.html">
             <h3>How to block YouTube Shorts on iPhone, iPad, and Mac</h3>
@@ -2009,7 +2023,7 @@
           </a>
           <a class="guide-link" href="/dangers-of-unrestricted-feeds-for-kids.html">
             <h3>The risks of unrestricted feeds for kids (and a calm family iPad setup)</h3>
-            <p>Why short-form autoplay hooks kids faster than full shows, and how to lock Safari behind a 4-digit PIN.</p>
+            <p>Why short‑form autoplay hooks kids faster than full shows, and how to lock Safari behind a 4-digit PIN.</p>
           </a>
           <a class="guide-link" href="/why-short-form-feeds-are-hard-to-stop-scrolling.html">
             <h3>Why you open YouTube for one video and lose forty minutes to Shorts</h3>
@@ -2046,11 +2060,11 @@
           </details>
           <details>
             <summary>Does SaneBar see what I watch or track my browsing?</summary>
-            <p>Never. SaneBar has no accounts, no analytics, and no remote servers. Your settings stay on your devices. Every line is 100% Transparent Code (source-available under the PolyForm Shield 1.0.0 license).</p>
+            <p>Never. SaneBar has no accounts, no analytics, and no remote servers. Your settings stay on your devices. Every line is 100% Transparent Code (source‑available under the PolyForm Shield 1.0.0 license).</p>
           </details>
           <details>
             <summary>Looking for the archived SaneBar Mac menu bar app?</summary>
-            <p>The original free MIT macOS menu bar organizer (v2.1.91) has been retired and archived on the <a href="https://github.com/sane-apps/SaneBar/tree/legacy-menubar">legacy-menubar branch</a> on GitHub. Its legacy guides remain available at <a href="/guides.html">sanebar.com/guides</a>.</p>
+            <p>The original free MIT macOS menu bar organizer (v2.1.91) has been retired and archived on the <a href="https://github.com/sane-apps/SaneBar/tree/legacy-menubar">legacy‑menubar branch</a> on GitHub. Its legacy guides remain available at <a href="/guides.html">sanebar.com/guides</a>.</p>
           </details>
         </div>
       </div>
@@ -2355,7 +2369,21 @@
 </style>
 <script>
 (function(){var b=document.getElementById("sane-sticky-cta");if(!b)return;var f=document.querySelector("footer");
-function u(){var y=window.scrollY||0,h=window.innerHeight;var nearEnd=f&&f.getBoundingClientRect().top<h;var show=y>h*0.9&&!nearEnd;b.classList.toggle("is-visible",show);b.setAttribute("aria-hidden",show?"false":"true");b.querySelectorAll("a").forEach(function(a){a.tabIndex=show?0:-1})}
+var blockers = Array.from(document.querySelectorAll('main video, .dave-film, #feed-film, .demo-link, main button, main summary, main input, main select, main a[href], .brew-install'));
+function u() {
+  var h = window.innerHeight, box = b.getBoundingClientRect();
+  var show = window.scrollY > h * .9 && h > 420 && !(f && f.getBoundingClientRect().top < h);
+  if (show) {
+    var top = h - box.height - (parseFloat(getComputedStyle(b).bottom) || 0);
+    show = !blockers.some(function(el) {
+      var r = el.getBoundingClientRect();
+      return r.width && r.bottom > top - 4 && r.top < h && r.right > box.left && r.left < box.right;
+    });
+  }
+  b.classList.toggle('is-visible', show);
+  b.setAttribute('aria-hidden', String(!show));
+  b.querySelectorAll('a').forEach(function(a){a.tabIndex=show?0:-1});
+}
 window.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);u();})();
 </script>
 </body>

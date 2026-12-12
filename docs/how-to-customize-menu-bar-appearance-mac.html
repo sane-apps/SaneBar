@@ -360,6 +360,7 @@
 
 
     </style>
+    <link rel="stylesheet" href="/reading.css">
 </head>
 <body>
 
@@ -388,28 +389,28 @@
             <ul>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Light / Dark Mode:</strong> Toggle in System Settings &rarr; Appearance.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>No Color Tinting:</strong> You cannot tint the menu bar any color.</div></li>
-                <li><span class="icon-cross">&#10007;</span> <div><strong>No Transparency Control:</strong> "Reduce Transparency" is all-or-nothing and affects the entire system.</div></li>
+                <li><span class="icon-cross">&#10007;</span> <div><strong>No Transparency Control:</strong> "Reduce Transparency" is <span class="keep-word">all-or-nothing</span> and affects the entire system.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>No Visual Customization:</strong> No borders, shadows, rounded corners, or styling options.</div></li>
             </ul>
         </div>
 
         <!-- Option 2: Third-Party Themes -->
         <div class="option-card">
-            <h2>Option 2: Third-Party Theme Tools <span class="badge">Risky</span></h2>
-            <p>Some third-party tools inject custom styles into macOS, including the menu bar. These work by hooking into system frameworks, which means they can break after every macOS update and may require System Integrity Protection (SIP) to be disabled.</p>
+            <h2>Option 2: <span class="keep-word">Third-Party</span> Theme Tools <span class="badge">Risky</span></h2>
+            <p>Some <span class="keep-word">third-party</span> tools inject custom styles into macOS, including the menu bar. These work by hooking into system frameworks, which means they can break after every macOS update and may require System Integrity Protection (SIP) to be disabled.</p>
 
             <ul>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Highly Customizable:</strong> Full theme engines with advanced options.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>SIP Disable Required:</strong> Some tools need SIP off, which disables macOS security protections.</div></li>
                 <li><span class="icon-cross">&#10007;</span> <div><strong>Break on Updates:</strong> macOS major updates frequently break injected themes. You may be stuck with a broken desktop after an upgrade.</div></li>
-                <li><span class="icon-cross">&#10007;</span> <div><strong>Closed Source:</strong> Most theming tools are closed source &mdash; you can't verify what they do with system-level access.</div></li>
+                <li><span class="icon-cross">&#10007;</span> <div><strong>Closed Source:</strong> Most theming tools are closed source &mdash; you can't verify what they do with <span class="keep-word">system-level</span> access.</div></li>
             </ul>
         </div>
 
         <!-- Option 3: SaneBar -->
         <div class="option-card winner-card">
             <h2>Option 3: The Sane Way (SaneBar) <span class="badge" style="background:var(--accent); color:white; border:none;">Winner</span></h2>
-            <p>SaneBar Pro adds a transparent overlay window positioned exactly over the menu bar. It's click-through, so it never interferes with your icons. All settings live in Settings &rarr; Appearance, with separate controls for light and dark mode.</p>
+            <p>SaneBar Pro adds a transparent overlay window positioned exactly over the menu bar. It's <span class="keep-word">click-through</span>, so it never interferes with your icons. All settings live in Settings &rarr; Appearance, with separate controls for light and dark mode.</p>
 
             <ul>
                 <li><span class="icon-check">&#10003;</span> <div><strong>Color Tinting:</strong> Pick any color and opacity for light and dark mode independently. The overlay blends with the existing menu bar background.</div></li>

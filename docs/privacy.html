@@ -173,6 +173,7 @@
   <meta name="twitter:description" content="SaneBar hides YouTube Shorts, Instagram Reels, and distracting feeds in Safari with zero accounts, zero analytics, and no SaneApps servers. Read our plain-English privacy policy.">
   <meta name="twitter:image" content="https://sanebar.com/images/og-image.png?v=20261210-monocle">
   <meta name="twitter:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
+    <link rel="stylesheet" href="/reading.css">
 </head>
 <body>
   <header>
@@ -193,23 +194,23 @@
     </section>
 
     <h2>1. What SaneBar Collects: Nothing</h2>
-    <p>SaneBar does not collect, store, or transmit your browsing history, page contents, search queries, watched videos, IP address, crash logs, or analytics. There are no user accounts and no third-party tracking SDKs inside the app or Safari extension.</p>
+    <p>SaneBar does not collect, store, or transmit your browsing history, page contents, search queries, watched videos, IP address, crash logs, or analytics. There are no user accounts and no <span class="keep-word">third-party</span> tracking SDKs inside the app or Safari extension.</p>
 
-    <h2>2. Least-Privilege Safari Permissions</h2>
+    <h2>2. <span class="keep-word">Least-Privilege</span> Safari Permissions</h2>
     <p>SaneBar's Safari Web Extension asks Safari for access strictly on the six websites it supports: <code>youtube.com</code>, <code>instagram.com</code>, <code>facebook.com</code>, <code>x.com</code> (and <code>twitter.com</code>), <code>reddit.com</code>, and <code>linkedin.com</code>. It never requests permission to read all websites, banking tabs, email, or shopping pages.</p>
 
     <h2>3. Local Keychain Kids Lock</h2>
-    <p>If you turn on Kids Lock, your 4-digit PIN is hashed with a unique random salt using SHA-256 and saved only inside your local Apple Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>). SaneBar never stores your PIN in plaintext and never sends it off your device.</p>
+    <p>If you turn on Kids Lock, your <span class="keep-word">4-digit</span> PIN is hashed with a unique random salt using <span class="keep-word">SHA-256</span> and saved only inside your local Apple Keychain (<code class="keychain-name">kSecAttrAccessible<wbr>AfterFirstUnlock<wbr>ThisDeviceOnly</code>). SaneBar never stores your PIN in plaintext and never sends it off your device.</p>
 
     <h2>4. Settings Stay on Your Device</h2>
     <p>Your on/off toggles and Focus Hours schedule are saved on your device. SaneBar does not send them to SaneApps servers.</p>
 
     <h2>5. 100% Transparent Code</h2>
-    <p>SaneBar's source code is publicly auditable on GitHub at <a href="https://github.com/sane-apps/SaneBar">github.com/sane-apps/SaneBar</a> under the PolyForm Shield License 1.0.0. The app's Apple privacy manifest (<code>PrivacyInfo.xcprivacy</code>) declares zero tracking and zero collected data types.</p>
+    <p>SaneBar's source code is publicly auditable on GitHub at <a href="https://github.com/sane-apps/SaneBar">github.com/<wbr><span class="keep-word">sane-apps</span>/<wbr>SaneBar</a> under the PolyForm Shield License 1.0.0. The app's Apple privacy manifest (<code>PrivacyInfo.xcprivacy</code>) declares zero tracking and zero collected data types.</p>
 
     <div class="note-box">
       <h2 style="margin-top:0;">Note on Retired Legacy Menu Bar App (v2.1.91)</h2>
-      <p style="margin-bottom:0;">Users running the retired free MIT macOS menu bar organizer (v2.1.91 and earlier, preserved on the <code>legacy-menubar</code> branch) had local macOS Accessibility access solely to arrange menu bar icons and Sparkle update checks against <code>sanebar.com/appcast.xml</code>. SaneBar 3.0 does not request Accessibility or any macOS system permission outside standard Safari extension setup.</p>
+      <p style="margin-bottom:0;">Users running the retired free MIT macOS menu bar organizer (v2.1.91 and earlier, preserved on the <code class="keep-word">legacy-menubar</code> branch) had local macOS Accessibility access solely to arrange menu bar icons and Sparkle update checks against <code>sanebar.com/appcast.xml</code>. SaneBar 3.0 does not request Accessibility or any macOS system permission outside standard Safari extension setup.</p>
     </div>
 
     <h2>6. Contact</h2>
@@ -221,4 +222,3 @@
   </footer>
 </body>
 </html>
-EOF'

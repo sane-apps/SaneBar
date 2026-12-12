@@ -1,0 +1,51 @@
+/* Shared navigation and reading controls for SaneBar articles and archived guides. */
+.nav-links a,
+.nav .back,
+.site-header .brand,
+nav .logo,
+footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+.footer-links { gap: 2px 18px; }
+.nav-links .btn-primary,
+.cta-btn {
+    background: #245bb3;
+    color: #fff;
+}
+.nav-links .btn-primary:hover,
+.cta-btn:hover { background: #1a478f; }
+article.container { padding-top: clamp(120px, 9vw, 152px); }
+.code-comment { color: #b2bfd5; }
+.keep-word { white-space: nowrap; }
+.keychain-name {
+    overflow-wrap: normal;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+.faq-list summary { min-height: 44px; }
+.faq-list details[open] summary::after { transform: none; content: "−"; }
+@media (max-width: 420px) {
+    .cta-box { padding: 22px 18px; }
+    .nav-inner .nav-links a[href="/"] { display: none; }
+    nav .logo { gap: 5px; font-size: 1rem; }
+    nav .logo img { width: 25px; height: 25px; }
+    nav .container { gap: 6px; }
+    nav .nav-links { gap: 6px !important; }
+    nav .nav-links a { font-size: 13px; }
+    nav .nav-links .btn-primary { padding: 8px 10px; }
+    .brand { gap: 6px; font-size: 1rem; }
+    .nav-cta { padding: 10px 12px; }
+}
+@media (max-width: 680px) {
+    /* Keep all comparison fields visible on a phone, labelled by their column heading. */
+    .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap th, .table-wrap td {
+        display: block;
+        min-width: 0;
+    }
+    .table-wrap table { position: relative; }
+    .table-wrap thead { display: block; position: absolute; inset: 0 0 auto; clip-path: inset(50%); height: 1px; overflow: hidden; }
+    .table-wrap tbody th { background: #0f1733; color: #62f8ff; }
+    .table-wrap td::before { content: attr(data-label); display: block; font-weight: 700; color: #0f1733; }
+}
