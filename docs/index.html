@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="only light">
   <meta name="darkreader-lock">
   <title>SaneBar | Hide Shorts and Reels in Safari on iPhone and iPad</title>
-  <meta name="description" content="Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari. $4.99 once on the App Store for iPhone and iPad. Mac version arriving after Apple review. No subscription, no account, zero tracking.">
+  <meta name="description" content="Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari. $4.99 once on the App Store for iPhone and iPad. No subscription, no account, zero tracking.">
   <link rel="canonical" href="https://sanebar.com/">
   <meta name="author" content="Stephan Joseph, SaneApps">
   <meta name="robots" content="index, follow">
@@ -54,15 +54,15 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Will one purchase cover Mac, iPhone, and iPad with no subscription?",
+        "name": "Does one purchase cover iPhone and iPad?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. SaneBar is on the App Store for $4.99, one time. It is live for iPhone and iPad today, and the Mac version arrives after Apple review at no extra cost, because it is one universal purchase. Every toggle, Kids Lock PIN and Focus Hours are included. There are no in-app upsells or annual renewals."
+          "text": "Yes. SaneBar is on the App Store for $4.99, one time. Every toggle, Kids Lock PIN and Focus Hours are included. There are no in-app upsells or annual renewals."
         }
       },
       {
         "@type": "Question",
-        "name": "Does SaneBar hide Shorts inside the iPhone YouTube or Instagram apps?",
+        "name": "Does it work in the YouTube app?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No Safari extension can edit inside another company native iOS app. SaneBar works everywhere inside Safari on iPhone and iPad, and includes a 60-second Apple Screen Time walkthrough to hide the native YouTube app on kids devices so they watch safely in Safari."
@@ -70,7 +70,7 @@
       },
       {
         "@type": "Question",
-        "name": "What happens when YouTube or Instagram changes its page layout?",
+        "name": "What if a site changes its layout?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "SaneBar keeps site selectors in one versioned ruleset with automated tests. When a site changes its markup, the fixed rules arrive as an App Store update."
@@ -78,7 +78,7 @@
       },
       {
         "@type": "Question",
-        "name": "Does SaneBar see what I watch or track my browsing?",
+        "name": "Does it track my browsing?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Never. SaneBar has no accounts, no analytics, and no remote servers. Settings stay on your devices. Every line is 100% Transparent Code (source-available under the PolyForm Shield 1.0.0 license)."
@@ -536,7 +536,7 @@
     }
     .demo-video-tall {
       display: none;
-      max-width: 340px;
+      max-width: 280px;
       aspect-ratio: 9 / 16;
     }
     @media (max-width: 694px) {
@@ -1475,7 +1475,7 @@
 
     .faq-list details {
       border-bottom: 1px solid var(--border);
-      padding: 20px 0;
+      padding: 8px 0;
     }
 
     .faq-list summary {
@@ -1617,13 +1617,17 @@
       .preview-stage {
         grid-template-columns: 1fr;
       }
-      .shorts-row {
-        grid-template-columns: 1fr;
+      .shorts-row, .sidebar-col {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
       }
-      /* Phones: tiles stack, so a block needs more room than the desktop cap. */
-      .distraction-block {
-        max-height: 460px;
+      .short-tile, .sidebar-item {
+        padding: 6px;
+        height: auto;
+        overflow-wrap: anywhere;
       }
+      .distraction-block { max-height: 270px; }
       /* Phones: with Kids Lock on, fold the demo to one short lock card instead of
          a white sheet as tall as the whole stacked preview. */
       .preview-pane.is-locked {
@@ -1660,20 +1664,20 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://sanebar.com/">
   <meta property="og:title" content="SaneBar | Hide Shorts and Reels in Safari on iPhone and iPad">
-  <meta property="og:description" content="Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari. $4.99 once on the App Store for iPhone and iPad. Mac version arriving after Apple review. No subscription, no account, zero tracking.">
+  <meta property="og:description" content="Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari. $4.99 once on the App Store for iPhone and iPad. No subscription, no account, zero tracking.">
   <meta property="og:image" content="https://sanebar.com/images/og-image.png?v=20261210-monocle">
   <meta property="og:image:secure_url" content="https://sanebar.com/images/og-image.png?v=20261210-monocle">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
+  <meta property="og:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on iPhone and iPad">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@saneapps">
   <meta name="twitter:url" content="https://sanebar.com/">
   <meta name="twitter:title" content="SaneBar | Hide Shorts and Reels in Safari on iPhone and iPad">
-  <meta name="twitter:description" content="Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari. $4.99 once on the App Store for iPhone and iPad. Mac version arriving after Apple review. No subscription, no account, zero tracking.">
+  <meta name="twitter:description" content="Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari. $4.99 once on the App Store for iPhone and iPad. No subscription, no account, zero tracking.">
   <meta name="twitter:image" content="https://sanebar.com/images/og-image.png?v=20261210-monocle">
-  <meta name="twitter:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
+  <meta name="twitter:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on iPhone and iPad">
 <style id="viewport-adjustments">
 html {scroll-padding-bottom:110px}
 #sane-sticky-cta {bottom:calc(10px + env(safe-area-inset-bottom, 0px));box-sizing:border-box}
@@ -1688,6 +1692,12 @@ html {scroll-padding-bottom:110px}
 .faq-list summary::after {position:absolute;right:6px;top:calc(50% - .675rem)}
 .nav-links a,.site-footer a {display:inline-flex;align-items:center;min-height:32px}
 </style>
+<style>
+#features { scroll-margin-top: 90px; }
+#parents, #faq, .closing { padding-block: 36px; }
+#parents .container { max-width: 760px; }
+#parents h2, #faq h2, .closing h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1699,12 +1709,11 @@ html {scroll-padding-bottom:110px}
         <span class="wm"><span class="wm-sane">Sane</span><span class="wm-bar">Bar</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#how-it-works">How it works</a>
+        <a href="#features">Try the controls</a>
         <a href="#parents">For parents</a>
-        <a href="#compare">Compare</a>
-        <a href="#guides">Guides</a>
+        <a href="/articles.html">Guides</a>
         <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get it · $4.99</a>
+        <a class="nav-cta" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Buy · $4.99</a>
       </nav>
     </div>
   </header>
@@ -1716,25 +1725,25 @@ html {scroll-padding-bottom:110px}
           <h1>Watch the video.<br><span class="sanity-ink">Skip the feed.</span></h1>
           <p class="hero-sub"><span class="hero-sub-line hero-sub-lead">Hide YouTube Shorts and Instagram Reels in Safari on iPhone and iPad.</span></p>
           <div class="hero-actions">
-            <a class="btn-primary" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get SaneBar for $4.99</a>
+            <a class="btn-primary" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Buy · $4.99</a>
             <p class="risk-note">Pay once. Requires iOS or iPadOS 18 or later.</p>
           </div>
         </div>
 
         <section class="demo-video" id="dave" aria-labelledby="dave-title">
           <div id="demo">
-            <h2 id="dave-title">Dave opened YouTube for one video. <span>The Feed had other plans.</span></h2>
+            <h2 id="dave-title">Dave opened YouTube for one video. <span>Three hours later…</span></h2>
             <div class="demo-video-frame demo-video-wide">
               <video playsinline preload="none" poster="/videos/dave-vs-the-feed-ch1-poster-16x9.webp" width="1920" height="1080">
                 <source src="/videos/dave-vs-the-feed-ch1-d-16x9.mp4" type="video/mp4">
               </video>
-              <button type="button" class="demo-cover" aria-label="Play the SaneBar video"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">Does this seem familiar?</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
+              <button type="button" class="demo-cover" aria-label="See Safari without Shorts"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">See Safari without Shorts</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
             </div>
             <div class="demo-video-frame demo-video-tall">
               <video playsinline preload="none" poster="/videos/dave-vs-the-feed-ch1-poster-c-9x16.webp" width="1080" height="1920">
                 <source src="/videos/dave-vs-the-feed-ch1-c-9x16.mp4" type="video/mp4">
               </video>
-              <button type="button" class="demo-cover" aria-label="Play the SaneBar video"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">Does this seem familiar?</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
+              <button type="button" class="demo-cover" aria-label="See Safari without Shorts"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">See Safari without Shorts</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
             </div>
             <noscript><p class="risk-note"><a href="/videos/dave-vs-the-feed-ch1-d-16x9.mp4">Play the video</a></p></noscript>
           </div>
@@ -1752,7 +1761,7 @@ html {scroll-padding-bottom:110px}
           </div>
         </section>
 
-        <div class="workbench" aria-label="Interactive Safari preview">
+        <div id="features" class="workbench" aria-label="Interactive Safari preview">
           <div class="workbench-chrome">
             <div class="traffic-dots" aria-hidden="true">
               <span></span><span></span><span></span>
@@ -1809,7 +1818,7 @@ html {scroll-padding-bottom:110px}
                     <p class="distraction-label">End screens (suggested videos over the ending)</p>
                     <div class="shorts-row">
                       <div class="short-tile">Watch next</div>
-                      <div class="short-tile">Recommended</div>
+                      <div class="short-tile">For you</div>
                       <div class="short-tile">More like this</div>
                     </div>
                   </div>
@@ -1817,8 +1826,8 @@ html {scroll-padding-bottom:110px}
                   <div class="distraction-block is-hidden" id="block-comments">
                     <p class="distraction-label">Comments</p>
                     <div class="shorts-row">
-                      <div class="short-tile">Hot take thread</div>
-                      <div class="short-tile">Argument reply</div>
+                      <div class="short-tile">Hot take</div>
+                      <div class="short-tile">Reply</div>
                       <div class="short-tile">Off-topic rant</div>
                     </div>
                   </div>
@@ -1826,18 +1835,18 @@ html {scroll-padding-bottom:110px}
                   <div class="distraction-block is-hidden" id="block-shorts">
                     <p class="distraction-label" id="shorts-heading">Shorts shelf (autoplay loop)</p>
                     <div class="shorts-row">
-                      <div class="short-tile">30s clickbait clip</div>
-                      <div class="short-tile">Loud reaction clip</div>
-                      <div class="short-tile">Endless swipe #42</div>
+                      <div class="short-tile">Ad clip</div>
+                      <div class="short-tile">React</div>
+                      <div class="short-tile">Swipe</div>
                     </div>
                   </div>
 
                   <div class="distraction-block is-hidden" id="block-feed">
                     <p class="distraction-label" id="feed-heading">Recommended infinite feed</p>
                     <div class="shorts-row">
-                      <div class="short-tile">Outrage headline</div>
-                      <div class="short-tile">Unrelated rabbit hole</div>
-                      <div class="short-tile">Keep scrolling...</div>
+                      <div class="short-tile">News</div>
+                      <div class="short-tile">More</div>
+                      <div class="short-tile">Next</div>
                     </div>
                   </div>
 
@@ -1847,9 +1856,9 @@ html {scroll-padding-bottom:110px}
                 </div>
 
                 <aside class="sidebar-col" aria-label="Recommended sidebar preview">
-                  <div class="sidebar-item">Up next autoplay</div>
-                  <div class="sidebar-item">Trending clip</div>
-                  <div class="sidebar-item">Suggested reel</div>
+                  <div class="sidebar-item">Up next</div>
+                  <div class="sidebar-item">Top clip</div>
+                  <div class="sidebar-item">Next reel</div>
                 </aside>
               </div>
 
@@ -1866,194 +1875,31 @@ html {scroll-padding-bottom:110px}
       </div>
     </section>
 
-    <div id="features" aria-hidden="true"></div>
-
-  <section class="band" id="how-it-works">
-      <div class="container story-grid">
-        <div>
-          <h2>You only opened Safari to look up one thing.</h2>
-          <p>You wanted a six-minute recipe, a quick home repair clip, or a science video for your kids. Twenty minutes later, you are six Shorts deep and cannot remember what you came to look up.</p>
-          <p>You do not want to delete YouTube or swear off the internet. You just want the useful parts of the web without a slot machine built into every page.</p>
-          <p>SaneBar turns Safari back into a quiet tool. Keep search, subscriptions, playlists, and full videos. Bar the endless shelves built to keep you tapping.</p>
-          <div class="section-cta">
-            <a class="btn-primary" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get it on the App Store · $4.99</a>
-          </div>
-        </div>
-        <div class="story-media">
-          <img src="/images/sanebar-family-calm.jpg" alt="A relaxed mother in a deep-navy sweater sipping morning coffee while her child builds a wooden and LEGO model beside an iPad in a sunlit kitchen" width="1408" height="768" loading="lazy">
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="outcomes-grid">
-          <div class="outcome-item">
-            <h3>Stop losing evenings to Shorts and Reels</h3>
-            <p>Hide YouTube Shorts from Home, search, and tabs, and open any /shorts link in the regular video player. Hide Instagram Reels, Explore, Facebook Reels, X "For you", Reddit, and LinkedIn feeds with one tap.</p>
-          </div>
-          <div class="outcome-item">
-            <h3>One purchase for iPhone and iPad</h3>
-            <p>$4.99 once, one universal purchase. On iPhone and iPad today; the Mac version arrives after Apple review at no extra cost. No SaneApps account, no SaneApps servers, and no tracking.</p>
-          </div>
-          <div class="outcome-item">
-            <h3>Rules built to be fixed, not abandoned</h3>
-            <p>Feed blockers fail when YouTube or Instagram changes page markup. SaneBar keeps its rules in one versioned, tested ruleset, and fixes arrive as App Store updates.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="band band-navy" id="parents">
-      <div class="container parents-grid">
-        <div>
-          <h2>Hand over the iPad without holding your breath.</h2>
-          <p>Kids do not go looking for junk. They search for a LEGO build or a piano lesson, and five minutes later autoplay drags them into rapid-fire Shorts.</p>
-          <p>Lock your SaneBar settings with a four‑digit PIN stored safely in your device Keychain, and set Focus Hours for homework or bedtime so feeds disappear on schedule.</p>
-          <p>On iPhone and iPad, Safari extensions work inside Safari, not inside the standalone YouTube or Instagram apps. SaneBar includes a one-screen Apple Screen Time guide that hides the native apps in sixty seconds so kids watch safely in Safari.</p>
-          <div class="section-cta">
-            <a class="btn-primary" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get it on the App Store · $4.99</a>
-          </div>
-        </div>
-        <div>
-          <ol class="steps-list">
-            <li>
-              <span class="step-num">1</span>
-              <div>
-                <strong>Turn on SaneBar in Safari Settings</strong>
-                Enable SaneBar in Safari Extensions on your iPhone or iPad.
-              </div>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <div>
-                <strong>Set a 4-digit Kids Lock PIN</strong>
-                Lock your toggles behind a local Keychain PIN so Shorts and Explore stay off in SaneBar. Pair it with Screen Time so the extension itself cannot be switched off in Safari settings.
-              </div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div>
-                <strong>Hide native apps with Screen Time on kids' devices</strong>
-                Follow the built-in Screen Time checklist to remove the standalone YouTube app so every video link opens calmly in Safari.
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="compare">
       <div class="container">
-        <h2>Why people switch to SaneBar.</h2>
-        <p>Most Safari feed blockers either hit you with a subscription after you already paid, or quietly break on Shorts and Instagram Reels with nobody answering support email.</p>
-
-        <p class="table-hint">Swipe the table sideways to compare with UnTrap and SocialFocus.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">What matters</th>
-                <th scope="col" class="col-sanebar">SaneBar</th>
-                <th scope="col">UnTrap for YouTube</th>
-                <th scope="col">SocialFocus</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Price</th>
-                <td class="col-sanebar">$4.99 once, no subscription. iPhone and iPad today, Mac after Apple review</td>
-                <td>$4.99 upfront, then a yearly subscription for full features</td>
-                <td>$4.99</td>
-              </tr>
-              <tr>
-                <th scope="row">Sites covered</th>
-                <td class="col-sanebar">YouTube, Instagram, Facebook, X, Reddit, LinkedIn</td>
-                <td>YouTube only</td>
-                <td>Multiple sites</td>
-              </tr>
-              <tr>
-                <th scope="row">Kids Lock &amp; Focus Hours</th>
-                <td class="col-sanebar">Included (Keychain 4-digit PIN + schedules)</td>
-                <td>Behind recurring subscription</td>
-                <td>No Keychain PIN lock</td>
-              </tr>
-              <tr>
-                <th scope="row">Reliability &amp; support</th>
-                <td class="col-sanebar">Versioned, tested rules and direct developer email</td>
-                <td>Subscription paywall complaints</td>
-                <td>Recent reports of broken Shorts/Reels and unanswered emails</td>
-              </tr>
-              <tr>
-                <th scope="row">Privacy &amp; code</th>
-                <td class="col-sanebar">Zero tracking, no SaneApps servers, 100% Transparent Code</td>
-                <td>Closed source</td>
-                <td>Closed source</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="section-cta">
-          <a class="btn-primary" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get it on the App Store · $4.99</a>
-        </div>
-      </div>
-    </section>
-
-
-
-
-
-    <section class="band band-tint" id="guides">
-      <div class="container">
-        <h2>Practical guides for calmer screens.</h2>
-        <p>Step-by-step Apple setups, research on short‑form feeds and sleep, and honest tool comparisons written for families and busy people.</p>
-        <div class="guides-grid">
-          <a class="guide-link" href="/how-to-block-youtube-shorts-iphone-ipad-mac.html">
-            <h3>How to block YouTube Shorts on iPhone, iPad, and Mac</h3>
-            <p>The exact Safari extension and 60-second Apple Screen Time setup so Shorts stay hidden on every Apple screen.</p>
-          </a>
-          <a class="guide-link" href="/benefits-of-limited-screen-time-and-calm-browsing.html">
-            <h3>The benefits of limited screen time for focus and sleep</h3>
-            <p>What happens to attention, evening rest, and memory when you remove autoplay feeds while keeping useful search and video.</p>
-          </a>
-          <a class="guide-link" href="/dangers-of-unrestricted-feeds-for-kids.html">
-            <h3>The risks of unrestricted feeds for kids (and a calm family iPad setup)</h3>
-            <p>Why short‑form autoplay hooks kids faster than full shows, and how to lock Safari behind a 4-digit PIN.</p>
-          </a>
-          <a class="guide-link" href="/why-short-form-feeds-are-hard-to-stop-scrolling.html">
-            <h3>Why you open YouTube for one video and lose forty minutes to Shorts</h3>
-            <p>How variable-reward shelves and autoplay sidebars work, and why changing the page beats willpower.</p>
-          </a>
-          <a class="guide-link" href="/how-to-hide-instagram-reels-facebook-reels-x-for-you.html">
-            <h3>How to hide Instagram Reels, Facebook Reels, and X For You in Safari</h3>
-            <p>Keep messages, family photos, and direct links while barring algorithmic feeds across six major sites.</p>
-          </a>
-          <a class="guide-link" href="/safari-feed-blockers-one-time-vs-subscriptions.html">
-            <h3>Safari feed blockers compared: one-time vs yearly subscriptions</h3>
-            <p>A fair look at SaneBar, UnTrap for YouTube, SocialFocus, and Unhook on price, reliability, and privacy.</p>
-          </a>
-        </div>
-        <p class="guides-all"><a href="/articles.html">Browse all guides</a> &nbsp;·&nbsp; <a href="/llms.txt">llms.txt</a> &nbsp;·&nbsp; <a href="/llms-full.txt">llms-full.txt</a></p>
+        <h2>Hand over the iPad without holding your breath.</h2>
+        <p>Hide Shorts during homework with Focus Hours and lock your settings with a four-digit PIN. SaneBar works in Safari. To limit the YouTube and Instagram apps, use Apple Screen Time.</p>
       </div>
     </section>
 
     <section class="band" id="faq">
       <div class="container">
-        <h2>Questions people ask before buying.</h2>
+        <h2>Before you buy</h2>
         <div class="faq-list">
-          <details open>
-            <summary>Will one purchase cover Mac, iPhone, and iPad with no subscription?</summary>
-            <p>Yes. SaneBar is on the App Store for $4.99, one time. It is live for iPhone and iPad today, and the Mac version arrives after Apple review at no extra cost, because it is one universal purchase. Every toggle, Kids Lock PIN and Focus Hours are included. There are no in-app upsells or annual renewals.</p>
+          <details>
+            <summary>Does one purchase cover iPhone and iPad?</summary>
+            <p>Yes. SaneBar is on the App Store for $4.99, one time. Every toggle, Kids Lock PIN and Focus Hours are included. There are no in-app upsells or annual renewals.</p>
           </details>
           <details>
-            <summary>Does SaneBar hide Shorts inside the iPhone YouTube or Instagram apps?</summary>
+            <summary>Does it work in the YouTube app?</summary>
             <p>No Safari extension can edit inside another company's native iOS app. SaneBar works everywhere inside Safari on iPhone and iPad, and includes a quick Screen Time walkthrough to hide the native YouTube app on kids' devices so they browse safely in Safari.</p>
           </details>
           <details>
-            <summary>What happens when YouTube or Instagram changes its page layout?</summary>
+            <summary>What if a site changes its layout?</summary>
             <p>SaneBar keeps site selectors in one versioned ruleset with automated tests. When a site changes its markup, the fixed rules arrive as an App Store update.</p>
           </details>
           <details>
-            <summary>Does SaneBar see what I watch or track my browsing?</summary>
+            <summary>Does it track my browsing?</summary>
             <p>Never. SaneBar has no accounts, no analytics, and no remote servers. Your settings stay on your devices. Every line is 100% Transparent Code (source‑available under the PolyForm Shield 1.0.0 license).</p>
           </details>
           <details>
@@ -2068,8 +1914,8 @@ html {scroll-padding-bottom:110px}
       <div class="container">
         <h2>Ready to set up Safari?</h2>
         <p>Install SaneBar, then enable the extension in Safari settings.</p>
-        <a class="btn-primary" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get it on the App Store · $4.99</a>
-        <p class="risk-note">For iPhone and iPad. The Mac version is awaiting review.</p>
+        <a class="btn-primary" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Buy · $4.99</a>
+        <p class="risk-note">For iPhone and iPad.</p>
       </div>
     </section>
   </main>
@@ -2079,15 +1925,11 @@ html {scroll-padding-bottom:110px}
       <div>SaneBar by <a href="https://saneapps.com">SaneApps</a></div>
       <div class="footer-links">
         <a href="/privacy.html">Privacy</a>
-        <a href="/support">Support</a>
+        <a href="/support">Help</a>
         <a href="/articles.html">Guides</a>
         <a href="/llms.txt">LLMs.txt</a>
         <a href="/guides.html">Legacy Menu Bar Guides</a>
-        <a href="https://saneclip.com">SaneClip</a>
-        <a href="https://sanehosts.com">SaneHosts</a>
-        <a href="https://saneclick.com">SaneClick</a>
-        <a href="https://sanesales.com">SaneSales</a>
-        <a href="https://sanevideo.com">SaneVideo</a>
+        <a href="https://saneapps.com/license-kit/">Sell your own Mac app?</a>
       </div>
     </div>
   </footer>
@@ -2346,7 +2188,7 @@ html {scroll-padding-bottom:110px}
 <!-- conversion pass 12 Dec 2026: sticky call to action (see SaneProcess outputs/conversion-pass-20261212) -->
 <div class="sane-sticky-cta" id="sane-sticky-cta" role="region" aria-label="Get SaneBar" aria-hidden="true">
   <div class="sane-sticky-cta__text"><strong>SaneBar</strong> <span>$4.99 once on the App Store. No subscription, no account.</span></div>
-  <div class="sane-sticky-cta__actions"><a class="sane-sticky-cta__btn" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get SaneBar · $4.99</a></div>
+  <div class="sane-sticky-cta__actions"><a class="sane-sticky-cta__btn" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Buy · $4.99</a></div>
 </div>
 <style>
 .sane-sticky-cta{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:9000;display:flex;align-items:center;gap:16px;max-width:min(860px,calc(100% - 24px));width:max-content;padding:10px 12px 10px 18px;border-radius:14px;background:rgba(20,22,30,.92);color:#f4f5f8;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:500 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:transform .35s ease,opacity .35s ease;opacity:0}
