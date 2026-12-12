@@ -2349,5 +2349,28 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
       });
     })();
   </script>
+<!-- conversion pass 12 Dec 2026: sticky call to action (see SaneProcess outputs/conversion-pass-20261212) -->
+<div class="sane-sticky-cta" id="sane-sticky-cta" role="region" aria-label="Get SaneBar" aria-hidden="true">
+  <div class="sane-sticky-cta__text"><strong>SaneBar</strong> <span>$4.99 once on the App Store. No subscription, no account.</span></div>
+  <div class="sane-sticky-cta__actions"><a class="sane-sticky-cta__btn" href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Get SaneBar</a></div>
+</div>
+<style>
+.sane-sticky-cta{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:9000;display:flex;align-items:center;gap:16px;max-width:min(860px,calc(100% - 24px));width:max-content;padding:10px 12px 10px 18px;border-radius:14px;background:rgba(20,22,30,.92);color:#f4f5f8;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:500 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:transform .35s ease,opacity .35s ease;opacity:0}
+.sane-sticky-cta.is-visible{transform:translate(-50%,0);opacity:1}
+.sane-sticky-cta strong{font-weight:700;margin-right:6px}
+.sane-sticky-cta .sane-sticky-cta__text span{opacity:.85}
+.sane-sticky-cta .sane-sticky-cta__actions{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.sane-sticky-cta .sane-sticky-cta__btn{background:#2f7cf6;color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:10px;white-space:nowrap}
+.sane-sticky-cta .sane-sticky-cta__btn:hover,.sane-sticky-cta .sane-sticky-cta__btn:focus-visible{background:#1f68dc}
+.sane-sticky-cta .sane-sticky-cta__alt{color:#f4f5f8;text-decoration:underline;white-space:nowrap}
+@media (max-width:640px){.sane-sticky-cta{bottom:10px;padding:10px 12px;gap:10px;width:calc(100% - 20px)}.sane-sticky-cta .sane-sticky-cta__text span{display:none}}
+@media (prefers-reduced-motion:reduce){.sane-sticky-cta{transition:none}}
+@media print{.sane-sticky-cta{display:none}}
+</style>
+<script>
+(function(){var b=document.getElementById("sane-sticky-cta");if(!b)return;var f=document.querySelector("footer");
+function u(){var y=window.scrollY||0,h=window.innerHeight;var nearEnd=f&&f.getBoundingClientRect().top<h;var show=y>h*0.9&&!nearEnd;b.classList.toggle("is-visible",show);b.setAttribute("aria-hidden",show?"false":"true");b.querySelectorAll("a").forEach(function(a){a.tabIndex=show?0:-1})}
+window.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);u();})();
+</script>
 </body>
 </html>
