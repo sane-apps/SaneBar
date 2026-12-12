@@ -86,16 +86,12 @@
         .lede { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 28px; }
         .dl-fallback {
             display: inline-flex; align-items: center; justify-content: center;
-            background: var(--accent); color: #fff; font-weight: 600;
+            background: #2358a8; color: #fff; font-weight: 600;
             padding: 13px 26px; border-radius: 10px; font-size: 1rem;
             transition: background 0.15s ease;
         }
-        .dl-fallback:hover { background: var(--accent-soft); }
+        .dl-fallback:hover { background: #18498d; }
         .dl-note { color: var(--text-muted); font-size: 0.86rem; margin-top: 12px; }
-        .dl-note code {
-            background: var(--bg-card); padding: 3px 9px; border-radius: 6px;
-            font-size: 0.82rem; border: 1px solid var(--border); color: var(--text-muted);
-        }
         .divider {
             border: none; border-top: 1px solid var(--border);
             margin: 44px 0 36px;
@@ -130,6 +126,48 @@
         .hub { text-align: center; margin-top: 8px; }
         .hub a { font-weight: 600; }
         @media (max-width: 560px) { .mini-grid { grid-template-columns: 1fr; } h1 { font-size: 1.7rem; } }
+    .brandbar a,.hub a{display:inline-flex;align-items:center;min-height:44px}
+    </style>
+    <style>
+        .brew-install {
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+            width: fit-content;
+            max-width: 100%;
+            margin: 8px auto 0;
+            padding: 3px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid #53617a;
+            border-radius: 12px;
+        }
+        .brew-install code {
+            min-width: 0;
+            padding: 12px 18px 12px 10px;
+            mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+            white-space: nowrap;
+            overflow-x: auto;
+            font: 13px/20px ui-monospace, monospace;
+            text-align: left;
+            user-select: all;
+            -webkit-user-select: all;
+        }
+        .brew-install button {
+            flex: none;
+            min-height: 44px;
+            min-width: 72px;
+            padding: 0 8px;
+            border: 0;
+            border-radius: 8px;
+            background: #263c5c;
+            color: #eff6ff;
+            font: 600 14px system-ui, sans-serif;
+            cursor: pointer;
+        }
+        .brew-install button:hover { background: #34527e; }
+        .brew-install :focus-visible { outline: 2px solid #8adfff; outline-offset: -2px; }
+    .brandbar a,.hub a{display:inline-flex;align-items:center;min-height:44px}
     </style>
 </head>
 <body>
@@ -138,9 +176,12 @@
         <div class="hero">
             <div class="checkmark">&#10003;</div>
             <h1>Thanks &mdash; your download is starting</h1>
-            <p class="lede">SaneBar is on its way. It&rsquo;s free and fully open source, with every feature unlocked.</p>
-            <a href="https://dist.sanebar.com/updates/SaneBar-2.1.89.zip" class="dl-fallback" data-cta="thanks_manual_download" id="manualDownload">Download didn&rsquo;t start? Click here</a>
-            <p class="dl-note">Prefer Homebrew? <code>brew install --cask sane-apps/tap/sanebar</code></p>
+            <p class="lede">SaneBar is on its way. This download is for the legacy Mac menu bar app.</p>
+            <a href="/download" class="dl-fallback" data-cta="thanks_manual_download" id="manualDownload">Download didn&rsquo;t start? Click here</a>
+            <p class="dl-note">Prefer Homebrew? <span class="brew-install">
+                    <code tabindex="0" aria-label="Homebrew install command">brew install --cask sane-apps/tap/sanebar</code>
+                    <button type="button" aria-label="Copy Homebrew command" aria-live="polite">Copy</button>
+                </span></p>
         </div>
 
         <hr class="divider">
@@ -187,6 +228,33 @@
                 a.remove();
             } catch (e) { /* fallback button remains */ }
         })();
+    </script>
+    <script>
+        document.querySelectorAll('.brew-install button').forEach(button => {
+            const code = button.previousElementSibling;
+            let reset;
+            button.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(code.textContent);
+                    button.textContent = 'Copied';
+                } catch {
+                    const range = document.createRange();
+                    range.selectNodeContents(code);
+                    const selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                    let copied = false;
+                    try { copied = document.execCommand('copy'); } catch {}
+                    button.textContent = copied ? 'Copied' : 'Selected';
+                }
+                button.setAttribute('aria-label', button.textContent + ' Homebrew command');
+                clearTimeout(reset);
+                reset = setTimeout(() => {
+                    button.textContent = 'Copy';
+                    button.setAttribute('aria-label', 'Copy Homebrew command');
+                }, 2400);
+            });
+        });
     </script>
 </body>
 </html>
