@@ -488,8 +488,32 @@
     }
 
     /* Demo video section, just below the hero: 16x9 on desktop, 9x16 on mobile */
-    .demo-video {
-      padding: 8px 0 72px;
+    .demo-video, #demo {
+      scroll-margin-top: 84px;
+    }
+    .demo-video h2 {
+      margin: 0 auto 16px;
+      font-size: clamp(1.125rem, 2vw, 1.5rem);
+      line-height: 1.35;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .demo-video h2 span {
+      display: inline-block;
+      color: var(--navy);
+    }
+    .demo-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 24px;
+      margin: 4px auto 24px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .demo-links a {
+      padding: 12px 0;
+      text-underline-offset: 4px;
     }
     .demo-video-frame {
       margin: 0 auto;
@@ -514,9 +538,6 @@
       aspect-ratio: 9 / 16;
     }
     @media (max-width: 694px) {
-      .demo-video {
-        padding: 0 0 56px;
-      }
       .demo-video-wide {
         display: none;
       }
@@ -1651,33 +1672,6 @@
   <meta name="twitter:description" content="Hide YouTube Shorts, Instagram Reels, and endless feeds in Safari. $4.99 once on the App Store for iPhone and iPad. Mac version arriving after Apple review. No subscription, no account, zero tracking.">
   <meta name="twitter:image" content="https://sanebar.com/images/og-image.png?v=20261210-monocle">
   <meta name="twitter:image:alt" content="SaneBar - Hide YouTube Shorts, Instagram Reels, and distracting feeds in Safari on Mac, iPhone, and iPad">
-<style>
-.episode, .episode * {box-sizing:border-box}
-section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c59;font:18px/28px system-ui,sans-serif;text-align:left;scroll-margin-top:76px}
-.episode .pages {max-width:1160px;margin:auto}
-.episode h2 {font:700 32px/38px system-ui,sans-serif;letter-spacing:-.03em;color:#1e2c59;margin:0 0 24px}
-.episode ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
-.episode li {border-radius:16px;overflow:hidden;background:white;margin:0;padding:0}
-.episode figure {margin:0;display:block}
-.episode figcaption {padding:16px;color:#1e2c59;font:16px/24px system-ui,sans-serif;text-align:left;margin:0}
-.episode .scene {display:flex;align-items:end;justify-content:center;min-height:0;contain:size;aspect-ratio:4/3;background:linear-gradient(#eef2f8 74%,#dce5f0 74%);padding-bottom:7%;position:relative;border:1px solid #dce5f0;border-radius:16px}
-.episode .scene img {min-width:0;object-fit:contain;width:auto;height:88%;max-width:none;margin:0;border:0;box-shadow:none}
-.episode .scene .cat {height:38%}
-.episode .scene .prop {width:36%;height:auto;align-self:center;transform:rotate(7deg)}
-.episode li:nth-child(2) {background:#0c0d22}
-.episode li:nth-child(2) figcaption {color:#eef2f8}
-.episode li:nth-child(2) .scene {background:radial-gradient(ellipse at 63% 60%,#522764,#0c0d22 72%);border:0}
-.episode .scene .guest {width:54%;height:auto;align-self:center}
-.episode li:last-child .guest {width:18%;align-self:end}
-.episode .trail {display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}
-.episode a {display:inline-flex;align-items:center;min-height:44px;color:#1e2c59;text-decoration:underline;text-underline-offset:4px;font:600 16px/22px system-ui,sans-serif}
-.episode a:focus-visible,.desk-scene:focus-visible {outline:3px solid #1e2c59;outline-offset:3px}
-.desk-scene {display:block;width:100%;height:auto;border-radius:16px}
-@media(max-width:799px){
- section.episode {padding:40px 16px}
- .episode ol {grid-template-columns:1fr}
-}
-</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1711,30 +1705,36 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
           </div>
         </div>
 
-
-        <section class="demo-video" id="demo" aria-label="SaneBar demo video">
-        <div class="demo-video-frame demo-video-wide">
-          <video playsinline preload="metadata" poster="/videos/dave-vs-the-feed-ch1-poster-16x9.webp" width="1920" height="1080">
-            <source src="/videos/dave-vs-the-feed-ch1-b-16x9.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="demo-cover" aria-label="Play the SaneBar video"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">Does this seem familiar?</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
-        </div>
-        <div class="demo-video-frame demo-video-tall">
-          <video playsinline preload="metadata" poster="/videos/dave-vs-the-feed-ch1-poster-open-9x16.webp" width="1080" height="1920">
-            <source src="/videos/dave-vs-the-feed-ch1-b-9x16.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="demo-cover" aria-label="Play the SaneBar video"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">Does this seem familiar?</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
-        </div>
-        <noscript><p class="risk-note"><a href="/videos/dave-vs-the-feed-ch1-b-16x9.mp4">Play the video</a></p></noscript>
+        <section class="demo-video" id="dave" aria-labelledby="dave-title">
+          <div id="demo">
+            <h2 id="dave-title">Dave opened YouTube for one video. <span>The Feed had other plans.</span></h2>
+            <div class="demo-video-frame demo-video-wide">
+              <video playsinline preload="metadata" poster="/videos/dave-vs-the-feed-ch1-poster-16x9.webp" width="1920" height="1080">
+                <source src="/videos/dave-vs-the-feed-ch1-b-16x9.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="demo-cover" aria-label="Play the SaneBar video"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">Does this seem familiar?</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
+            </div>
+            <div class="demo-video-frame demo-video-tall">
+              <video playsinline preload="metadata" poster="/videos/dave-vs-the-feed-ch1-poster-open-9x16.webp" width="1080" height="1920">
+                <source src="/videos/dave-vs-the-feed-ch1-b-9x16.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="demo-cover" aria-label="Play the SaneBar video"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">Does this seem familiar?</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
+            </div>
+            <noscript><p class="risk-note"><a href="/videos/dave-vs-the-feed-ch1-b-16x9.mp4">Play the video</a></p></noscript>
+          </div>
+          <details style="max-width:62ch;margin:8px auto 0;text-align:left;line-height:1.6">
+            <summary style="cursor:pointer;padding:12px 0;text-align:center">Chapter 1 · Read the captions</summary>
+            <p>11 p.m. Dave opens YouTube for one video. Just one. (It was not one.)</p>
+            <p>2 a.m. Dave has now watched a goat yell 400 times. Dave is no longer in control. The Feed is.</p>
+            <p>Mr. Sane has seen enough. SaneBar quietly hides the Shorts in Safari. Instagram &amp; Facebook Reels. X’s For You. Reddit &amp; LinkedIn… gone.</p>
+            <p>Dave watched his one video… and went to bed.</p>
+            <p>SaneBar. Bar the Feed. Get your freedom.</p>
+          </details>
+          <div class="demo-links">
+            <a href="https://saneapps.com/#episodes">All Dave stories</a>
+            <a href="https://sanesales.com/#dave">Next story · SaneSales</a>
+          </div>
         </section>
-        <details style="max-width:62ch;margin:16px auto;text-align:left;line-height:1.6">
-          <summary style="cursor:pointer;padding:12px 0">Chapter 1 · Read the captions</summary>
-          <p>11 p.m. Dave opens YouTube for one video. Just one. (It was not one.)</p>
-          <p>2 a.m. Dave has now watched a goat yell 400 times. Dave is no longer in control. The Feed is.</p>
-          <p>Mr. Sane has seen enough. SaneBar quietly hides the Shorts in Safari. Instagram &amp; Facebook Reels. X’s For You. Reddit &amp; LinkedIn… gone.</p>
-          <p>Dave watched his one video… and went to bed.</p>
-          <p>SaneBar. Bar the Feed. Get your freedom.</p>
-        </details>
 
         <div class="workbench" aria-label="Interactive Safari preview">
           <div class="workbench-chrome">
@@ -1850,20 +1850,6 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
       </div>
     </section>
 
-    
-
-
-    <section class="episode" id="dave" aria-labelledby="dave-title">
-    <div class="pages">
-      <h2 id="dave-title">Dave vs the Feed</h2>
-      <ol role="list">
-        <li><figure><div class="scene" role="img" aria-label="Dave is ready to press play."><img class="" src="assets/story/dave-keen.webp" width="258" height="524" alt="Dave, keen" loading="lazy" decoding="async"><svg class="prop" aria-hidden="true" viewBox="0 0 160 160" fill="#ab55cd" stroke="#301940" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="29" width="140" height="102" rx="18" fill="#ff7a66"/><path fill="white" d="M63 53l44 27-44 27Z"/></svg></div><figcaption>Dave opened YouTube for one video.</figcaption></figure></li>
-        <li><figure><div class="scene" role="img" aria-label="The Feed looms over Dave in a heap of glowing phones."><img class="" src="assets/story/dave-hypno.webp" width="219" height="524" alt="Dave, hypnotised by the feed" loading="lazy" decoding="async"><img class="guest" src="assets/story/villain-feed.webp" width="424" height="424" alt="The endless feed" loading="lazy" decoding="async"></div><figcaption>The Feed had other plans. By 2 a.m. Dave had watched a goat yell 400 times.</figcaption></figure></li>
-        <li><figure><div class="scene" role="img" aria-label="The Feed sulks beside Mr. Sane."><img class="" src="assets/story/dave-calm.webp" width="219" height="524" alt="Dave, calm again" loading="lazy" decoding="async"><img class="cat" src="assets/story/mr-sane-paw.webp" width="364" height="381" alt="Mr. Sane's paw" loading="lazy" decoding="async"><img class="guest" src="assets/story/villain-feed.webp" width="424" height="424" alt="The endless feed" loading="lazy" decoding="async"></div><figcaption>Dave hides Shorts with SaneBar in Safari on iPhone and iPad. He keeps the video.</figcaption></figure></li>
-      </ol>
-      <div class="trail"><a href="#demo">Watch chapter 1 · The Feed</a><a href="https://saneapps.com/#episodes">All Dave stories</a><a href="https://sanesales.com/#dave">Next story · SaneSales</a></div>
-    </div>
-  </section>
     <div id="features" aria-hidden="true"></div>
 
   <section class="band" id="how-it-works">
