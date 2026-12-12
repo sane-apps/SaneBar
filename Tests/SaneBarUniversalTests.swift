@@ -507,6 +507,47 @@ struct SaneBarUniversalTests {
         #expect(store.lastSyncedAt == nil)
     }
 
+    @Test("Setup guide sees the extension as on when Safari cannot answer but the extension just reported in")
+    @MainActor
+    func extensionReportCoversSafariQueryFailure() throws {
+        let report = FileManager.default.temporaryDirectory.appendingPathComponent("sanebar-report-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: report) }
+        let store = SaneBarStore(defaults: makeDefaults(), extensionReportFile: report, useICloud: false,
+                                 pinManager: KidsLockPINManager(keychain: InMemoryKeychain()))
+
+        store.applySafariExtensionQuery(nil)
+        #expect(store.safariExtensionState == .unknown)
+
+        // The extension messages the app, which Safari lets it do only while SaneBar is switched on.
+        SaneBarSharedStorage.recordExtensionReport(at: report)
+        store.applySafariExtensionQuery(nil)
+        #expect(store.safariExtensionState == .enabled)
+
+        // Safari says off: the report stops counting, and a later failed query keeps the off answer.
+        store.applySafariExtensionQuery(false)
+        #expect(store.safariExtensionState == .disabled)
+        store.applySafariExtensionQuery(nil)
+        #expect(store.safariExtensionState == .disabled)
+    }
+
+    @Test("An old report does not keep a switched-off extension looking on; Safari's last answer stands")
+    @MainActor
+    func staleExtensionReportIsIgnored() throws {
+        let report = FileManager.default.temporaryDirectory.appendingPathComponent("sanebar-report-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: report) }
+        let store = SaneBarStore(defaults: makeDefaults(), extensionReportFile: report, useICloud: false,
+                                 pinManager: KidsLockPINManager(keychain: InMemoryKeychain()))
+        SaneBarSharedStorage.recordExtensionReport(at: report)
+        let later = Date().addingTimeInterval(SaneBarSharedStorage.extensionReportLifetime + 1)
+
+        store.applySafariExtensionQuery(nil, now: later)
+        #expect(store.safariExtensionState == .unknown)
+
+        store.applySafariExtensionQuery(true, now: later)
+        store.applySafariExtensionQuery(nil, now: later)
+        #expect(store.safariExtensionState == .enabled)
+    }
+
     @Test("Corrupted stored JSON falls back cleanly to SaneBarSettings.default")
     func corruptedStorageRecovery() {
         let defaults = makeDefaults()
