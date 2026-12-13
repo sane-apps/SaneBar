@@ -10,6 +10,36 @@ public enum SafariExtensionState: Equatable, Sendable {
     case disabled
 }
 
+#if DEBUG
+/// Debug builds only: `-SANEBAR_FAKE_SAFARI_QUERY on|off|none` stands in for Safari's extension-state
+/// query, so the setup guide's own logic can be driven from a test run. `none` is Safari giving no
+/// answer, which is the case the app has to resolve from the extension's own report.
+/// The whole type and its one caller sit inside `#if DEBUG`, so a Release build has no such switch.
+enum FakeSafariQuery: String, Sendable {
+    case on
+    case off
+    case noAnswer = "none"
+
+    static let argument = "-SANEBAR_FAKE_SAFARI_QUERY"
+
+    /// Safari's answer this stands for: nil means Safari could not answer.
+    var answer: Bool? {
+        switch self {
+        case .on: return true
+        case .off: return false
+        case .noAnswer: return nil
+        }
+    }
+
+    init?(arguments: [String]) {
+        guard let i = arguments.firstIndex(of: Self.argument), arguments.indices.contains(i + 1),
+              let parsed = FakeSafariQuery(rawValue: arguments[i + 1].lowercased())
+        else { return nil }
+        self = parsed
+    }
+}
+#endif
+
 public enum SettingsMutationResult: Equatable, Sendable {
     case applied
     case blockedByKidsLock
@@ -373,6 +403,14 @@ public final class SaneBarStore {
     }
 
     public func refreshSafariExtensionState() {
+        #if DEBUG
+        // Debug builds only: stand in for Safari's answer so the guide's own state logic can be
+        // driven without switching the real extension on. A Release build has no such switch.
+        if let fake = FakeSafariQuery(arguments: ProcessInfo.processInfo.arguments) {
+            applySafariExtensionQuery(fake.answer)
+            return
+        }
+        #endif
         #if os(macOS)
         Self.fetchSafariExtensionEnabled(identifier: SaneBarSharedStorage.extensionBundleID) { [weak self] isEnabled in
             Task { @MainActor [weak self] in

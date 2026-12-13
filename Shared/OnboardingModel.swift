@@ -34,6 +34,8 @@ public struct OnboardingSite: Equatable, Sendable {
 ///   -SANEBAR_ONBOARDING_STEP N        open at step N (0 based)
 ///   -SANEBAR_FAKE_EXTENSION_ENABLED 1 pretend Safari reports the extension as on
 /// Debug builds only: a Release build ignores every one of them, so the shipped app has no hidden switches.
+/// `SaneBarStore` reads one more, also debug-only: `-SANEBAR_FAKE_SAFARI_QUERY on|off|none` stands in for
+/// Safari's state query itself, so the guide's state logic runs for real (see `FakeSafariQuery`).
 public struct OnboardingLaunchOptions: Equatable, Sendable {
     public var forceShow = false
     public var startStep: OnboardingStep = .welcome

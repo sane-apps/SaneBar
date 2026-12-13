@@ -643,4 +643,30 @@ struct SaneBarUniversalTests {
         let bad = OnboardingLaunchOptions(arguments: ["SaneBar", "-SANEBAR_ONBOARDING_STEP", "99"])
         #expect(bad.startStep == .welcome && !bad.forceShow)
     }
+
+    @Test("The debug Safari-query switch reads on, off and no answer, and the store settles on each")
+    @MainActor
+    func fakeSafariQueryDrivesTheStore() {
+        #expect(FakeSafariQuery(arguments: ["SaneBar"]) == nil)
+        #expect(FakeSafariQuery(arguments: ["SaneBar", FakeSafariQuery.argument]) == nil)
+        #expect(FakeSafariQuery(arguments: ["SaneBar", FakeSafariQuery.argument, "maybe"]) == nil)
+        #expect(FakeSafariQuery(arguments: ["SaneBar", FakeSafariQuery.argument, "ON"])?.answer == true)
+        #expect(FakeSafariQuery(arguments: ["SaneBar", FakeSafariQuery.argument, "off"])?.answer == false)
+        let noAnswer = FakeSafariQuery(arguments: ["SaneBar", FakeSafariQuery.argument, "none"])
+        #expect(noAnswer == .noAnswer && noAnswer?.answer == nil)
+
+        // What the guide's last page then shows: Safari's "on" celebrates, and a no-answer run
+        // celebrates once the extension has reported in, which is what the app window shows.
+        let report = FileManager.default.temporaryDirectory.appendingPathComponent("sanebar-report-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: report) }
+        let store = SaneBarStore(defaults: makeDefaults(), extensionReportFile: report, useICloud: false,
+                                 pinManager: KidsLockPINManager(keychain: InMemoryKeychain()))
+        store.applySafariExtensionQuery(FakeSafariQuery.noAnswer.answer)
+        #expect(store.safariExtensionState == .unknown)
+        SaneBarSharedStorage.recordExtensionReport(at: report)
+        store.applySafariExtensionQuery(FakeSafariQuery.noAnswer.answer)
+        #expect(store.safariExtensionState == .enabled)
+        store.applySafariExtensionQuery(FakeSafariQuery.on.answer)
+        #expect(store.safariExtensionState == .enabled)
+    }
 }
