@@ -1698,6 +1698,7 @@ html {scroll-padding-bottom:110px}
 #parents .container { max-width: 760px; }
 #parents h2, #faq h2, .closing h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
 </style>
+  <link rel="preload" as="image" href="/videos/dave-vs-the-feed-ch1-poster-mobile.webp" media="(max-width: 694px)" fetchpriority="high">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1734,16 +1735,16 @@ html {scroll-padding-bottom:110px}
           <div id="demo">
             <h2 id="dave-title">Dave opened YouTube for one video. <span>Three hours later…</span></h2>
             <div class="demo-video-frame demo-video-wide">
-              <video playsinline preload="none" poster="/videos/dave-vs-the-feed-ch1-poster-16x9.webp" width="1920" height="1080">
+              <video playsinline preload="none" data-poster="/videos/dave-vs-the-feed-ch1-poster-16x9.webp" width="1920" height="1080">
                 <source src="/videos/dave-vs-the-feed-ch1-d-16x9.mp4" type="video/mp4">
               </video>
-              <button type="button" class="demo-cover" aria-label="See Safari without Shorts"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">See Safari without Shorts</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
+              <button type="button" class="demo-cover"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">See Safari without Shorts</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
             </div>
             <div class="demo-video-frame demo-video-tall">
-              <video playsinline preload="none" poster="/videos/dave-vs-the-feed-ch1-poster-c-9x16.webp" width="1080" height="1920">
+              <video playsinline preload="none" data-poster="/videos/dave-vs-the-feed-ch1-poster-mobile.webp" width="1080" height="1920">
                 <source src="/videos/dave-vs-the-feed-ch1-c-9x16.mp4" type="video/mp4">
               </video>
-              <button type="button" class="demo-cover" aria-label="See Safari without Shorts"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">See Safari without Shorts</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
+              <button type="button" class="demo-cover"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">See Safari without Shorts</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
             </div>
             <noscript><p class="risk-note"><a href="/videos/dave-vs-the-feed-ch1-d-16x9.mp4">Play the video</a></p></noscript>
           </div>
@@ -2170,6 +2171,14 @@ html {scroll-padding-bottom:110px}
   </script>
   <script>
     (function () {
+      var mobile = matchMedia("(max-width: 694px)");
+      function loadPoster() {
+        var frame = mobile.matches ? ".demo-video-tall" : ".demo-video-wide";
+        var video = document.querySelector(frame + " video");
+        video.poster = video.dataset.poster;
+      }
+      loadPoster();
+      mobile.addEventListener("change", loadPoster);
       var covers = document.querySelectorAll(".demo-cover");
       Array.prototype.forEach.call(covers, function (cover) {
         cover.addEventListener("click", function () {
