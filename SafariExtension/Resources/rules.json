@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "rulesetVersion": "2026.12.08.1",
-  "updatedAt": "2026-12-08T15:50:00Z",
+  "rulesetVersion": "2026.12.14.1",
+  "updatedAt": "2026-12-14T04:45:00Z",
   "sites": {
     "youtube": {
       "label": "YouTube",
@@ -94,6 +94,10 @@
             "a[href^='/reel/']",
             "main article:has(a[href^='/reel/'])",
             "div[role='tablist'] a[href$='/reels/']"
+          ],
+          "pathSelectors": [
+            { "pathPrefix": "/reels/", "selectors": ["main video", "main", "video"] },
+            { "pathPrefix": "/reel/", "selectors": ["main video", "main", "video"] }
           ]
         },
         "hideExplore": {
@@ -102,6 +106,9 @@
           "selectors": [
             "a[href='/explore/']",
             "a[href^='/explore/']"
+          ],
+          "pathSelectors": [
+            { "pathPrefix": "/explore/", "selectors": ["main"] }
           ]
         },
         "hideSuggested": {
@@ -127,6 +134,10 @@
             "a[aria-label='Reels']",
             "div[aria-label='Reels']",
             "div[data-pagelet*='Reels']"
+          ],
+          "pathSelectors": [
+            { "pathPrefix": "/reel/", "selectors": ["video", "main", "div[role='main']"] },
+            { "pathPrefix": "/reels/", "selectors": ["video", "main", "div[role='main']"] }
           ],
           "textMarkers": ["Reels and short videos"]
         }

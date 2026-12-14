@@ -168,3 +168,14 @@ test("applyDynamicDomRules hides X 'For you' tab and Instagram suggested posts a
   assert.equal(r2.hidden, 0);
   assert.equal(forYou.style.display, "");
 });
+
+test("path-scoped selectors hide Instagram/Facebook reel and explore pages only on those paths", () => {
+  const d = Engine.normalizeSettings(null);
+  const now = new Date();
+  assert.ok(Engine.buildActiveCss("instagram", d, ruleset, now, "/reels/abc/").includes("main video"));
+  assert.ok(Engine.buildActiveCss("instagram", d, ruleset, now, "/reel/abc/").includes("main video"));
+  assert.ok(Engine.buildActiveCss("instagram", d, ruleset, now, "/explore/").includes(",\nmain"));
+  assert.ok(!Engine.buildActiveCss("instagram", d, ruleset, now, "/").includes("main video"));
+  assert.ok(Engine.buildActiveCss("facebook", d, ruleset, now, "/reel/123").includes("video"));
+  assert.ok(!Engine.buildActiveCss("facebook", d, ruleset, now, "/").includes("div[role='main']"));
+});

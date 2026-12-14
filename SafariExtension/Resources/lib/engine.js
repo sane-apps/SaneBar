@@ -138,7 +138,7 @@
     return null;
   }
 
-  function buildActiveCss(siteId, rawSettings, ruleset, nowDate) {
+  function buildActiveCss(siteId, rawSettings, ruleset, nowDate, pathname) {
     const settings = normalizeSettings(rawSettings);
     if (!settings.globalEnabled) return "";
     if (!isFocusScheduleActive(settings.focusSchedule, nowDate)) return "";
@@ -154,6 +154,14 @@
         for (const sel of ruleDef.selectors) {
           if (typeof sel === "string" && sel.trim().length > 0) {
             selectors.push(sel.trim());
+          }
+        }
+      }
+      if (siteSettings[ruleKey] && Array.isArray(ruleDef.pathSelectors) && typeof pathname === "string") {
+        for (const entry of ruleDef.pathSelectors) {
+          if (!entry || typeof entry.pathPrefix !== "string" || !pathname.startsWith(entry.pathPrefix)) continue;
+          for (const sel of entry.selectors || []) {
+            if (typeof sel === "string" && sel.trim().length > 0) selectors.push(sel.trim());
           }
         }
       }
