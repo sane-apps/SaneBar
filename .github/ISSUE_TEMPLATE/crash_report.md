@@ -1,24 +1,22 @@
 ---
 name: Crash Report
-about: SaneBar crashes on launch or during use
+about: SaneBar or its Safari extension crashes or stops working
 title: "[Crash]: "
 labels: bug, crash
 ---
 
-> **Heads-up:** SaneBar is community-maintained now, so new issues are auto-closed with a note explaining why. **Pull requests are still reviewed and merged** — if you can fix it, please open a PR (the README shows how, even if you do not code).
-
 **SaneBar Version:**
-<!-- e.g. 1.0.17 (check About screen or download filename) -->
+<!-- e.g. 3.0.0 (shown in the SaneBar app and on the App Store page) -->
 
-**macOS Version:**
-<!-- e.g. Sequoia 15.2 / Tahoe 26.1 -->
+**Device and OS:**
+<!-- e.g. iPhone 16, iOS 26.2 / iPad Air, iPadOS 26.1 / MacBook Air M3, macOS 26.2 -->
 
-**Mac Model & Chip:**
-<!-- e.g. MacBook Pro M4, Mac Mini M2 -->
+**Safari Version:**
+<!-- Settings > Safari on iPhone and iPad, or Safari > About Safari on Mac -->
 
-## When does it crash?
+## When does it crash or stop working?
 
-<!-- e.g. On launch, when clicking menu bar icon, when opening Settings, random -->
+<!-- e.g. opening the SaneBar app, turning on the extension, loading a YouTube page -->
 
 ## Steps to Reproduce
 
@@ -26,11 +24,10 @@ labels: bug, crash
 2. 
 3. 
 
-## Crash Log (optional)
+## Details (optional)
 
-<!-- Open Console.app > Crash Reports > SaneBar, or run: log show --predicate 'process == "SaneBar"' --last 5m -->
 <!-- GitHub issues are public. Remove usernames, local paths, customer data, and screenshots or videos you do not want public. Email hi@saneapps.com for sensitive reports. -->
-<!-- If you used Report a Bug in the app, paste the copied diagnostics here and drag any prepared files into this issue. For large videos, paste a file-sharing link instead of emailing or attaching the video. -->
+<!-- On Mac, crash logs are in Console.app > Crash Reports > SaneBar. On iPhone and iPad: Settings > Privacy & Security > Analytics & Improvements > Analytics Data. -->
 
 ```
 
@@ -38,6 +35,6 @@ labels: bug, crash
 
 ## Troubleshooting Tried
 
-- [ ] Deleted ~/Library/Preferences/com.sanebar.app.plist and relaunched
-- [ ] Granted Accessibility permission in System Settings
-- [ ] Tried downloading fresh from sanebar.com
+- [ ] Checked the SaneBar extension is turned on and allowed for the site in Safari settings
+- [ ] Quit and reopened Safari
+- [ ] Updated SaneBar from the App Store

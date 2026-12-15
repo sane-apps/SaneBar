@@ -4,8 +4,7 @@
 
 ## Supported Versions
 
-Only the latest SaneBar 3 release on the App Store receives fixes. The retired
-menu bar app (v2.1.91 and earlier) receives none.
+Only the latest SaneBar release on the App Store receives fixes.
 
 ---
 
@@ -51,14 +50,6 @@ convenience, not a security boundary against someone who controls the device:
 a person with the device passcode or Mac admin rights can remove the app or
 turn the extension off in Safari. Pair it with Apple Screen Time for kids'
 devices.
-
----
-
-## Retired Menu Bar App
-
-The retired macOS menu bar icon manager (v2.1.91 and earlier, branch
-`legacy-menubar`, tag `v2.1.91-menubar`) is closed and receives no fixes,
-security or otherwise. Its old audits and notes are in git history.
 
 ---
 

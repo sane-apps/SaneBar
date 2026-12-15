@@ -29,7 +29,4 @@ person must do this tick).
 |--------|---------|
 | `SaneMaster.rb` | Build/test/launch dispatcher: uses private SaneApps infra when available, falls back to standalone mode |
 | `SaneMaster_standalone.rb` | Minimal standalone build/test helper (plain `xcodebuild`) for contributors |
-| `uninstall_sanebar.sh` | Old uninstall script written for the retired menu bar app (v2.1.91). Do not run it: it resets macOS privacy permissions |
 | `customer_ui_action_sweep.rb` | Presses every customer control in `Tests/CustomerUIActions.yml` on the maintainer's Mac and writes a receipt |
-
-The retired menu bar app's QA harness is only in git history; it does not apply to SaneBar 3.

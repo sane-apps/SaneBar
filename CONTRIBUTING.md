@@ -73,10 +73,8 @@ will silently vanish from the CI build. After adding or removing files:
 
 ### Before You Start
 
-Heads-up: because SaneBar is community-maintained, **new GitHub issues are
-auto-closed by a bot** (with a friendly note explaining why). That's expected.
-Put your reproduction, reasoning, and discussion directly in the pull request
-description instead — the PR is the record.
+For a bug or a site layout change, open an issue first so I can confirm it, or
+put your reproduction and reasoning directly in the pull request description.
 
 ### Pull Request Process
 
@@ -134,9 +132,6 @@ Site selectors live in `SafariExtension/Resources/rules.json`. See
 "Changing Site Rules" in [DEVELOPMENT.md](DEVELOPMENT.md). SaneBar needs no
 Accessibility or other macOS privacy permission; do not add one.
 
-The retired menu bar app (v2.1.91 and earlier) is closed. Pull requests for it
-are not accepted.
-
 ---
 
 ## Documentation
@@ -157,9 +152,8 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md). Please be r
 
 ## Questions?
 
-Put questions in your pull request description, or email
-**hi@saneapps.com**. (New GitHub issues are auto-closed by the sunset bot —
-see above.)
+Open an issue, put questions in your pull request description, or email
+**hi@saneapps.com**.
 
 Thank you for contributing!
 
@@ -192,8 +186,7 @@ Please do this for me:
 Important:
 - Keep it focused on this one issue/idea.
 - Do not make unrelated changes.
-- Do not open a GitHub issue — new issues are auto-closed; the pull request
-  itself is the report.
+- Put the reproduction in the pull request description.
 ```
 
 If needed, you can also just email the pull request link to hi@saneapps.com.

@@ -2,7 +2,7 @@ product: SaneBar
 updated: "2026-12-12"
 positioning:
   one_liner: "Safari extension for Mac, iPhone and iPad that hides YouTube Shorts, Instagram Reels and endless feeds. One purchase, no subscription, no tracking."
-  status_note: "SaneBar 3.0 is an active product, live on the App Store for iPhone and iPad at $4.99 once (released 2026-12-09, version 3.0.0). The Mac version is waiting on Apple review. The retired menu-bar SaneBar 2.1.91 stays on the legacy-menubar branch and its appcast."
+  status_note: "SaneBar 3.0 is an active product, live on the App Store for iPhone and iPad at $4.99 once (released 2026-12-09, version 3.0.0). The Mac version is waiting on Apple review."
 public_posting_policy:
   approval_required: true
   disclosure_required: "Always say 'I built SaneBar' when recommending it in public replies. State the Safari-only limit."

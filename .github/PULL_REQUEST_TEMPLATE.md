@@ -14,7 +14,8 @@ Fixes #(issue number)
 ## Testing
 
 - [ ] Ran `./Scripts/SaneMaster.rb verify` (build + tests pass)
-- [ ] Tested manually on macOS
+- [ ] Ran `node --test SafariExtension/tests/engine.test.mjs`
+- [ ] Tested manually in Safari (Mac, iPhone or iPad)
 - [ ] Added/updated tests for new functionality
 
 ## Screenshots (if UI changes)

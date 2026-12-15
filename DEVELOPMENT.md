@@ -6,10 +6,6 @@ Everything you need to build, test, and change SaneBar: the Safari extension
 that hides short-video and endless feeds in Safari on Mac, iPhone and iPad.
 For how it works inside, read [ARCHITECTURE.md](ARCHITECTURE.md).
 
-> **Not this app:** the retired macOS menu bar icon manager (v2.1.91 and
-> earlier) is closed and gone. Its code is only on the `legacy-menubar` branch
-> and `v2.1.91-menubar` tag. Do not build, install, run, test or fix it.
-
 ---
 
 ## Quick Start
@@ -97,8 +93,8 @@ SaneBar 3 ships only through the App Store as one universal purchase
 (Mac, iPhone, iPad). The maintainer signs and submits releases.
 
 - Pull requests must never touch `docs/appcast.xml`, `docs/_redirects`, or
-  release artifacts. The appcast belongs to the retired menu-bar app and is
-  not part of SaneBar 3.
+  release artifacts. SaneBar ships through the App Store; `docs/appcast.xml`
+  is an empty feed with no updates.
 
 ## Troubleshooting
 

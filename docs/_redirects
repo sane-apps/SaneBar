@@ -1,4 +1,28 @@
-/download https://dist.sanebar.com/updates/SaneBar-2.1.91.zip 302
+# SaneBar 3 is sold on the App Store only.
+/download https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256 301
+# Removed pages (15 Dec 2026). Send old links to the closest current page.
+/guides.html /articles.html 301
+/guides /articles.html 301
+/thanks.html / 301
+/thanks / 301
+/how-to-auto-show-menu-bar-icons-mac.html / 301
+/how-to-auto-show-menu-bar-icons-mac / 301
+/how-to-automate-menu-bar-icons-applescript.html / 301
+/how-to-automate-menu-bar-icons-applescript / 301
+/how-to-customize-menu-bar-appearance-mac.html / 301
+/how-to-customize-menu-bar-appearance-mac / 301
+/how-to-fix-menu-bar-icons-behind-notch-mac.html / 301
+/how-to-fix-menu-bar-icons-behind-notch-mac / 301
+/how-to-hide-menu-bar-icons-mac.html / 301
+/how-to-hide-menu-bar-icons-mac / 301
+/how-to-hide-menu-bar-icons-on-macos-27.html / 301
+/how-to-hide-menu-bar-icons-on-macos-27 / 301
+/how-to-lock-menu-bar-icons-touch-id.html / 301
+/how-to-lock-menu-bar-icons-touch-id / 301
+/how-to-migrate-from-bartender-to-sanebar.html / 301
+/how-to-migrate-from-bartender-to-sanebar / 301
+/how-to-reorder-menu-bar-icons-mac.html / 301
+/how-to-reorder-menu-bar-icons-mac / 301
 /videos/dave-vs-the-feed-ch1-b-16x9.mp4 /videos/dave-vs-the-feed-ch1-d-16x9.mp4 302
 /videos/dave-vs-the-feed-ch1-b-9x16.mp4 /videos/dave-vs-the-feed-ch1-c-9x16.mp4 302
 /videos/dave-vs-the-feed-ch1-poster-open-9x16.webp /videos/dave-vs-the-feed-ch1-poster-c-9x16.webp 302

@@ -5,8 +5,6 @@ title: "[Bug]: "
 labels: bug
 ---
 
-> **Heads-up:** SaneBar is community-maintained now, so new issues are auto-closed with a note explaining why. **Pull requests are still reviewed and merged** — if you can fix it, please open a PR (the README shows how, even if you do not code).
-
 ## What happened?
 
 <!-- Tell me what you saw in plain language -->
@@ -21,11 +19,12 @@ labels: bug
 2.
 3.
 
-## App + Mac details
+## Device details
 
-- App version:
-- macOS version:
-- Mac model / chip:
+- SaneBar version (Settings or the App Store page):
+- Device (Mac, iPhone or iPad) and OS version:
+- Safari version:
+- Site and page (for example youtube.com home or a /shorts/ link):
 
 ## Optional diagnostics (helps a lot)
 

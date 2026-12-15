@@ -7,11 +7,6 @@ container app. It hides YouTube Shorts, Instagram and Facebook Reels, X's
 "For you" feed, and the Reddit and LinkedIn home feeds in Safari on Mac,
 iPhone and iPad.
 
-> **Not this app:** the retired macOS menu bar icon manager (v2.1.91 and
-> earlier) is closed. Its code lives only on the `legacy-menubar` branch and
-> `v2.1.91-menubar` tag. Do not build, install, run, test or document it.
-> Nothing in this file describes it.
-
 ## Targets
 
 | Target | Platform | What it is |
@@ -75,7 +70,7 @@ The settings JSON schema is documented in
 | `SaneBarStore.swift` | Load/save settings, native message handling, Kids Lock rules, optional iCloud key-value copy, Safari extension state |
 | `KidsLockKeychain.swift` | Stores the salted SHA-256 hash of the Kids Lock PIN in the local Keychain (`AfterFirstUnlockThisDeviceOnly`) |
 | `OnboardingModel.swift` | First-run steps |
-| `LegacyLoginItemCleanup.swift` | Once per install, removes the "open at login" entry the retired menu-bar app could leave under the same bundle ID |
+| `LegacyLoginItemCleanup.swift` | Once per install, removes the "open at login" entry an earlier SaneBar version could leave under the same bundle ID |
 | `SaneBarSafariBridge.m` | Reads whether the Mac extension is turned on in Safari (Objective-C, works around an SDK threading bug) |
 
 ## Kids Lock

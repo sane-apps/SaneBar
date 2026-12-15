@@ -10,7 +10,6 @@
 - **Important iOS limitation (stated honestly):** No Safari Web Extension can modify native third-party iOS apps. On iPhone and iPad, SaneBar works inside Safari; pairing it with Apple Screen Time to remove the standalone YouTube app ensures videos open cleanly in Safari.
 - **Maintenance:** Versioned JSON/CSS selector ruleset with automated tests; rule fixes ship as App Store updates when YouTube or Instagram changes page markup.
 - **Privacy & code:** No SaneApps servers, zero tracking, zero analytics, 100% Transparent Code (source-available under PolyForm Shield 1.0.0). Built by Stephan Joseph at SaneApps (hi@saneapps.com).
-- **Note on legacy SaneBar:** The older free MIT macOS menu bar icon manager (v2.1.91) has been retired and archived on the `legacy-menubar` branch (`v2.1.91-menubar` tag) on GitHub; legacy guides remain at https://sanebar.com/guides.html.
 
 ## Guides & Research
 - [How to block YouTube Shorts on iPhone, iPad, and Mac](https://sanebar.com/how-to-block-youtube-shorts-iphone-ipad-mac.html): Complete Safari + Apple Screen Time setup guide.

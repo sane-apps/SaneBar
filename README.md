@@ -1,5 +1,7 @@
 # SaneBar
 
+![SaneBar: Bring sanity to your browser. Hides Shorts, Reels and endless feeds in Safari on Mac, iPhone and iPad.](docs/images/og-image.png)
+
 **Bring sanity to your browser.**
 
 Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and LinkedIn feeds in Safari on Mac, iPhone, and iPad. One **$4.99** universal App Store purchase — no subscription, no account, no analytics, **100% Transparent Code** (source-available under [PolyForm Shield License 1.0.0](LICENSE)).
@@ -10,8 +12,7 @@ Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and L
 [![Pricing](https://img.shields.io/badge/Pricing-%244.99%20one--time%20universal-green.svg?style=flat-square)](https://sanebar.com)
 [![Privacy: Zero Tracking](https://img.shields.io/badge/Privacy-Zero%20Tracking-success.svg?style=flat-square)](PRIVACY.md)
 
-> **Looking for the retired free MIT macOS menu bar organizer (v2.1.91)?**
-> The original macOS 14–26 menu bar icon manager remains permanently preserved under the MIT license on the [`legacy-menubar`](https://github.com/sane-apps/SaneBar/tree/legacy-menubar) branch and [`v2.1.91-menubar`](https://github.com/sane-apps/SaneBar/tree/v2.1.91-menubar) tag. Legacy guides remain available at [sanebar.com/guides](https://sanebar.com/guides.html).
+[**Get SaneBar on the App Store**](https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256) · [sanebar.com](https://sanebar.com)
 
 ---
 
@@ -41,8 +42,6 @@ node --test SafariExtension/tests/engine.test.mjs
 ## License
 
 SaneBar (Safari Web Extension and universal macOS/iOS/iPadOS container app) is **source-available (100% Transparent Code)** under the **[PolyForm Shield License 1.0.0](LICENSE)**. You may inspect, audit, and build the code for personal or non-competing use; you may not use it to ship a competing product.
-
-The retired macOS menu bar organizer (`v2.1.91` and earlier) remains licensed under the **MIT License** on branch [`legacy-menubar`](https://github.com/sane-apps/SaneBar/tree/legacy-menubar) / tag [`v2.1.91-menubar`](https://github.com/sane-apps/SaneBar/tree/v2.1.91-menubar).
 
 ---
 
