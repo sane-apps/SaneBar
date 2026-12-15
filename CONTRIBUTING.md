@@ -24,8 +24,8 @@ are needed to build and test — the tracked Xcode project builds as-is.
 
 ### Requirements
 
-- **Xcode 16+** (needs macOS 15 Sequoia or later to build; the app itself runs on macOS 14.0+)
-- **Apple Silicon** (arm64 only)
+- **Xcode 16+** (needs macOS 15 Sequoia or later to build; the app runs on macOS 14+, iOS 18+ and iPadOS 18+)
+- **Node.js 18+** for the Safari extension tests
 - **Ruby 3+** for the helper scripts (macOS ships one)
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) — only needed when you add or remove source files
 
@@ -63,9 +63,9 @@ will silently vanish from the CI build. After adding or removing files:
 
 1. Run `xcodegen generate` and commit the regenerated project
 2. Follow existing naming patterns:
-   - Services: `*Service.swift` in `Core/Services/`
-   - Models: `*Model.swift` in `Core/Models/`
-   - Views: `*View.swift` in `UI/`
+   - App screens: `*View.swift` in `App/`
+   - Code shared by the app and the extension: `Shared/`
+   - Extension scripts, popup and site rules: `SafariExtension/Resources/`
 
 ---
 
@@ -105,39 +105,37 @@ Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`
 
 ## Testing
 
-SaneBar uses **Swift Testing** (not XCTest):
+SaneBar has two test suites:
+
+- Extension engine, site rules and popup: `node --test SafariExtension/tests/*.test.mjs`
+- App and shared Swift code: **Swift Testing** (not XCTest) in `Tests/SaneBarUniversalTests.swift`
 
 ```swift
 import Testing
 @testable import SaneBar
 
-@Test("Hiding service toggles state correctly")
-func hidesAndShows() async {
-    let service = HidingService()
-    #expect(service.isHidden == false)
-
-    await service.hide()
-    #expect(service.isHidden == true)
+@Test("Site activeRuleCount drops to zero when the site is disabled")
+func siteOff() {
+    var settings = SaneBarSettings.default
+    settings.sites.youtube.enabled = false
+    #expect(settings.sites.youtube.activeRuleCount == 0)
 }
 ```
 
-Run tests with `./Scripts/SaneMaster.rb verify`. A test must be able to fail
-for the real bug it guards — see the Testing section of
-[DEVELOPMENT.md](DEVELOPMENT.md), including what to do when a
-`RuntimeGuard*` source-fingerprint test fails after an intentional edit.
+Run the Swift tests with `./Scripts/SaneMaster.rb verify`. A test must be able
+to fail for the real bug it guards — see the Testing section of
+[DEVELOPMENT.md](DEVELOPMENT.md).
 
 ---
 
-## Accessibility API Notes
+## Site Rules
 
-SaneBar uses macOS Accessibility APIs extensively. Key things to know:
+Site selectors live in `SafariExtension/Resources/rules.json`. See
+"Changing Site Rules" in [DEVELOPMENT.md](DEVELOPMENT.md). SaneBar needs no
+Accessibility or other macOS privacy permission; do not add one.
 
-- The app requires **Accessibility permission** to function
-- Use `AXIsProcessTrusted()` to check permission status
-- Verify AX API shapes against Apple's documentation before coding — several
-  "obvious" properties don't exist
-
-The old deep-dive notes in `docs/` were removed in 2.1.91 and are in git history.
+The retired menu bar app (v2.1.91 and earlier) is closed. Pull requests for it
+are not accepted.
 
 ---
 

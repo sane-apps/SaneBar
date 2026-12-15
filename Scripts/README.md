@@ -20,9 +20,8 @@ These work for everyone on a fresh clone (no private infrastructure needed):
 (maintainers only) and otherwise falls back to `SaneMaster_standalone.rb`,
 which wraps plain `xcodebuild`. Only the verbs above exist in standalone mode.
 
-Note: SaneBar launches in `ProdDebug` mode by default because some machines
-fail to render the menu bar item reliably from unsigned `Debug` launches out
-of DerivedData.
+After launch, turn the extension on in Safari > Settings > Extensions (a
+person must do this tick).
 
 ## Project-Specific Scripts
 
@@ -30,6 +29,7 @@ of DerivedData.
 |--------|---------|
 | `SaneMaster.rb` | Build/test/launch dispatcher: uses private SaneApps infra when available, falls back to standalone mode |
 | `SaneMaster_standalone.rb` | Minimal standalone build/test helper (plain `xcodebuild`) for contributors |
-| `uninstall_sanebar.sh` | Clean uninstall (remove prefs, login items) |
+| `uninstall_sanebar.sh` | Old uninstall script written for the retired menu bar app (v2.1.91). Do not run it: it resets macOS privacy permissions |
+| `customer_ui_action_sweep.rb` | Presses every customer control in `Tests/CustomerUIActions.yml` on the maintainer's Mac and writes a receipt |
 
-The maintainer QA harness (qa.rb, smokes, probes, sweeps) was removed in 2.1.91 and is in git history.
+The retired menu bar app's QA harness is only in git history; it does not apply to SaneBar 3.

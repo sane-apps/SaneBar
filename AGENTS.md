@@ -2,6 +2,11 @@
 
 This repository is public. Keep agent instructions public-safe and do not commit local handoffs, private memory, generated agent state, local machine paths, support transcripts, or release secrets.
 
+## What SaneBar Is
+
+- SaneBar (version 3 and later, branch `main`) is the Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, X "For you", and the Reddit and LinkedIn home feeds in Safari on Mac, iPhone and iPad. One $4.99 universal App Store purchase. When anyone says "SaneBar", this is the product.
+- The old macOS menu bar icon manager (v2.1.91 and earlier) is retired, closed and gone. Never build, install, launch, test, fix, market or support it, and never check out `legacy-menubar` or `v2.1.91-menubar` to work on it. Do not run `Scripts/uninstall_sanebar.sh` (written for the old app).
+
 ## Source Of Truth
 
 - Product behavior and setup: `README.md`
