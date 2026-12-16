@@ -45,6 +45,10 @@ ext.runtime.onInstalled.addListener(() => {
   syncFromNativeApp();
 });
 
+// Each start of this worker (the extension switched on, Safari opened) messages the app,
+// which is how the app's setup guide learns the extension is on.
+syncFromNativeApp();
+
 ext.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (!message || typeof message !== "object") return false;
 

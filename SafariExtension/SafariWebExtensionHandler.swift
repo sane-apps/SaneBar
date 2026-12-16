@@ -11,6 +11,7 @@ public final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandli
             message = request?.userInfo?["message"] as? [String: Any] ?? [:]
         }
 
+        SaneBarSharedStorage.recordExtensionReport(at: SaneBarSharedStorage.extensionReportFileURL())
         let replyPayload = SaneBarSharedStorage.handleNativeMessage(
             message,
             defaults: SaneBarSharedStorage.defaults(),

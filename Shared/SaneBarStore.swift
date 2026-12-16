@@ -10,6 +10,36 @@ public enum SafariExtensionState: Equatable, Sendable {
     case disabled
 }
 
+#if DEBUG
+/// Debug builds only: `-SANEBAR_FAKE_SAFARI_QUERY on|off|none` stands in for Safari's extension-state
+/// query, so the setup guide's own logic can be driven from a test run. `none` is Safari giving no
+/// answer, which is the case the app has to resolve from the extension's own report.
+/// The whole type and its one caller sit inside `#if DEBUG`, so a Release build has no such switch.
+enum FakeSafariQuery: String, Sendable {
+    case on
+    case off
+    case noAnswer = "none"
+
+    static let argument = "-SANEBAR_FAKE_SAFARI_QUERY"
+
+    /// Safari's answer this stands for: nil means Safari could not answer.
+    var answer: Bool? {
+        switch self {
+        case .on: return true
+        case .off: return false
+        case .noAnswer: return nil
+        }
+    }
+
+    init?(arguments: [String]) {
+        guard let i = arguments.firstIndex(of: Self.argument), arguments.indices.contains(i + 1),
+              let parsed = FakeSafariQuery(rawValue: arguments[i + 1].lowercased())
+        else { return nil }
+        self = parsed
+    }
+}
+#endif
+
 public enum SettingsMutationResult: Equatable, Sendable {
     case applied
     case blockedByKidsLock
@@ -44,6 +74,40 @@ public struct SaneBarSharedStorage: Sendable {
         FileManager.default
             .containerURL(forSecurityApplicationGroupIdentifier: SaneBarSettings.appGroupID)?
             .appendingPathComponent("sanebar-settings.json", isDirectory: false)
+    }
+
+    /// File in the app-group container that the Safari extension rewrites each time it messages the app.
+    /// Safari runs only an enabled extension, so a recent file shows SaneBar is switched on. The app reads it
+    /// when Safari's state query cannot answer: while Safari is open the query can fail with
+    /// "no extension found" (SFErrorDomain 1) even though the extension is on.
+    public static func extensionReportFileURL() -> URL? {
+        FileManager.default
+            .containerURL(forSecurityApplicationGroupIdentifier: SaneBarSettings.appGroupID)?
+            .appendingPathComponent("extension-reported", isDirectory: false)
+    }
+
+    public static func recordExtensionReport(at url: URL?) {
+        guard let url else { return }
+        try? Data().write(to: url, options: .atomic)
+    }
+
+    /// How long a report from the extension counts. Switching SaneBar on starts its background
+    /// worker, which reports at once; every page load on the six sites reports again. A switched-off
+    /// extension cannot report, so an old file must not keep saying it is on.
+    public static let extensionReportLifetime: TimeInterval = 5 * 60
+
+    /// Safari's answer wins. When Safari gives none, a fresh report from the extension means it is on;
+    /// otherwise the last answer Safari did give stands.
+    public static func resolveExtensionState(
+        queried: Bool?,
+        reportedFresh: Bool,
+        previous: SafariExtensionState
+    ) -> SafariExtensionState {
+        switch queried {
+        case true?: return .enabled
+        case false?: return .disabled
+        case nil: return reportedFresh ? .enabled : previous
+        }
     }
 
     /// Newest of the defaults copy and the file copy.
@@ -184,6 +248,7 @@ public final class SaneBarStore {
 
     private let defaults: UserDefaults
     private let settingsFile: URL?
+    private let extensionReportFile: URL?
     private let iCloud: (any CloudKeyValueStoring)?
     private let pinManager: KidsLockPINManager
     private var cloudObserver: NSObjectProtocol?
@@ -204,6 +269,7 @@ public final class SaneBarStore {
     public init(
         defaults injectedDefaults: UserDefaults? = nil,
         settingsFile injectedFile: URL? = nil,
+        extensionReportFile injectedReportFile: URL? = nil,
         useICloud: Bool = SaneBarStore.isICloudKVAvailable,
         cloudStore: (any CloudKeyValueStoring)? = nil,
         pinManager: KidsLockPINManager = KidsLockPINManager()
@@ -213,6 +279,7 @@ public final class SaneBarStore {
         let file = injectedDefaults == nil ? SaneBarSharedStorage.groupSettingsFileURL() : injectedFile
         self.defaults = defaults
         self.settingsFile = file
+        self.extensionReportFile = injectedDefaults == nil ? SaneBarSharedStorage.extensionReportFileURL() : injectedReportFile
         self.iCloud = cloudStore ?? (useICloud ? NSUbiquitousKeyValueStore.default : nil)
         self.pinManager = pinManager
         self.pinLockoutUntil = pinManager.lockoutUntil
@@ -336,15 +403,18 @@ public final class SaneBarStore {
     }
 
     public func refreshSafariExtensionState() {
+        #if DEBUG
+        // Debug builds only: stand in for Safari's answer so the guide's own state logic can be
+        // driven without switching the real extension on. A Release build has no such switch.
+        if let fake = FakeSafariQuery(arguments: ProcessInfo.processInfo.arguments) {
+            applySafariExtensionQuery(fake.answer)
+            return
+        }
+        #endif
         #if os(macOS)
         Self.fetchSafariExtensionEnabled(identifier: SaneBarSharedStorage.extensionBundleID) { [weak self] isEnabled in
             Task { @MainActor [weak self] in
-                guard let self else { return }
-                if let isEnabled {
-                    self.safariExtensionState = isEnabled ? .enabled : .disabled
-                } else {
-                    self.safariExtensionState = .unknown
-                }
+                self?.applySafariExtensionQuery(isEnabled)
             }
         }
         #elseif os(iOS)
@@ -367,6 +437,20 @@ public final class SaneBarStore {
         #else
         safariExtensionState = .unknown
         #endif
+    }
+
+    /// Takes Safari's answer (nil when it could not give one) and settles the extension state.
+    func applySafariExtensionQuery(_ isEnabled: Bool?, now: Date = Date()) {
+        // Safari says off: an older report from the extension no longer counts.
+        if isEnabled == false, let file = extensionReportFile {
+            try? FileManager.default.removeItem(at: file)
+        }
+        let reportedAt = extensionReportFile
+            .flatMap { try? FileManager.default.attributesOfItem(atPath: $0.path)[.modificationDate] as? Date }
+        let fresh = reportedAt.map { now.timeIntervalSince($0) < SaneBarSharedStorage.extensionReportLifetime } ?? false
+        safariExtensionState = SaneBarSharedStorage.resolveExtensionState(
+            queried: isEnabled, reportedFresh: fresh, previous: safariExtensionState
+        )
     }
 
     #if os(iOS)
