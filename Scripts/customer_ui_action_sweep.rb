@@ -544,6 +544,12 @@ module SaneBarCustomerUISweep
       b.exists(APP, 'button', 'onboarding.openSettings', proves: 0)
       b.shotwin(APP, 'a11-guide-turn-on')
       b.segment('guide-turn-on-screen', 1)
+      # Safari needs a running process for the extension settings handoff.
+      # The app button must still open the pane and expose the checkbox.
+      b.activate(SAFARI)
+      b.wait(3)
+      b.activate(APP)
+      b.wait(1)
       b.press(APP, 'button', 'onboarding.openSettings', proves: 1)
       b.wait(5)
       b.exists(SAFARI, 'checkbox', EXTENSION_CHECKBOX, proves: 1, key: :ext_checkbox)
