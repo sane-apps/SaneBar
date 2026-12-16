@@ -66,6 +66,78 @@ appstore:
   privacy_policy_url: "https://sanebar.com/privacy"
   support_url: "https://sanebar.com/support"
   marketing_url: "https://sanebar.com"
+  metadata_next:
+    note: Staged 16 Dec 2026 (App Store marketing pass, RELEASE_SOP 0f). Not used by
+      appstore_submit.rb. Review, then move into appstore.metadata for the next version.
+      Subtitle lives on App Information and is shared by every platform of the app.
+    subtitle: Hide Shorts, Reels and feeds
+    platforms:
+      ios:
+        keywords: blocker,focus,kids,parental,control,screen,time,doomscroll,distraction,extension,algorithm,detox
+        description: |-
+          Open YouTube for one video, not forty minutes of Shorts.
+  
+          SaneBar is a Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, the X "For you" feed, and the Reddit and LinkedIn home feeds. Search, subscriptions, playlists and messages keep working.
+  
+          One $4.99 purchase covers iPhone, iPad and Mac. No subscription, no account, no tracking.
+  
+          WHAT IT HIDES
+          - YouTube: Shorts on Home, search and tabs; any /shorts link opens in the normal player. Optional: home feed, sidebar suggestions, end screens, comments.
+          - Instagram: Reels, Explore and suggested posts.
+          - Facebook: Reels.
+          - X: the "For you" feed.
+          - Reddit and LinkedIn: the home feed.
+          Every item is a switch.
+  
+          FOR PARENTS
+          - Kids Lock: a 4-digit PIN, kept in your Keychain, locks SaneBar's settings.
+          - Focus Hours: pick the hours when feeds disappear.
+          - A step-by-step Screen Time guide keeps the extension switched on.
+  
+          PRIVACY
+          No analytics, no SaneApps servers. 100% Transparent Code, source-available under PolyForm Shield 1.0.0.
+  
+          HONEST LIMIT
+          SaneBar works inside Safari. Apple does not let extensions change other apps, so it cannot hide Shorts in the YouTube app; the Screen Time guide shows how to limit that app on a child's device.
+      macos:
+        keywords: blocker,focus,kids,parental,control,screen,time,doomscroll,distraction,extension,algorithm,mac
+        description: |-
+          Open YouTube for one video, not forty minutes of Shorts.
+  
+          SaneBar is a Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, the X "For you" feed, and the Reddit and LinkedIn home feeds in Safari on your Mac. Search, subscriptions, playlists and messages keep working.
+  
+          One $4.99 purchase covers Mac, iPhone and iPad. No subscription, no account, no tracking.
+  
+          WHAT IT HIDES
+          - YouTube: Shorts on Home, search and tabs; any /shorts link opens in the normal player. Optional: home feed, sidebar suggestions, end screens, comments.
+          - Instagram: Reels, Explore and suggested posts.
+          - Facebook: Reels.
+          - X: the "For you" feed.
+          - Reddit and LinkedIn: the home feed.
+          Every item is a switch.
+
+          FOR PARENTS
+          - Kids Lock: a 4-digit PIN, kept in your Keychain, locks SaneBar's settings.
+          - Focus Hours: pick the hours when feeds disappear.
+
+          PRIVACY
+          No analytics, no SaneApps servers. 100% Transparent Code, source-available under PolyForm Shield 1.0.0.
+
+          HONEST LIMIT
+          SaneBar works inside Safari. It does not change other browsers or apps.
+    screenshot_plan:
+    - shot: 1
+      screen: YouTube Home in Safari with Shorts gone, normal videos visible
+      headline: YouTube, minus the Shorts
+      subline: Watch the video you came for
+    - shot: 2
+      screen: SaneBar switches list (YouTube, Instagram, Facebook, X, Reddit, LinkedIn)
+      headline: Every feed is a switch
+      subline: Reels, For you, home feeds
+    - shot: 3
+      screen: Kids Lock PIN screen with Focus Hours
+      headline: Lock it for the kids
+      subline: PIN lock and Focus Hours
   metadata:
     macos:
       subtitle: "Calm feeds in Safari"
@@ -100,7 +172,7 @@ appstore:
       marketing_url: "https://sanebar.com"
     ios:
       subtitle: "Bar the Feed. Keep the video."
-      promotional_text: "Dave opened YouTube for one video. The Feed had other plans. Mr. Sane, a cat with a monocle, has seen enough. Bar the Feed. Keep the video."
+      promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on iPhone and iPad. Keep the videos you came for. $4.99 once. No subscription, no account, no tracking."
       description: |-
         Dave opened YouTube for one video.
 
