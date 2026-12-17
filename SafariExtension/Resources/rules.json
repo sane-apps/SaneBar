@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "rulesetVersion": "2026.12.09.2",
-  "updatedAt": "2026-12-08T21:05:00Z",
+  "rulesetVersion": "2026.12.17.1",
+  "updatedAt": "2026-12-17T17:00:00Z",
   "sites": {
     "youtube": {
       "label": "YouTube",
@@ -37,6 +37,13 @@
             "ytm-video-with-context-renderer:has(a[href^='/shorts/'])",
             "grid-shelf-view-model:has(a[href^='/shorts/'])",
             "yt-chip-cloud-chip-renderer:has(yt-formatted-string[title='Shorts'])"
+          ],
+          "hideByText": [
+            {
+              "selector": "yt-chip-cloud-chip-renderer [role='tab']",
+              "text": "Shorts",
+              "closest": "yt-chip-cloud-chip-renderer"
+            }
           ]
         },
         "hideHomeFeed": {

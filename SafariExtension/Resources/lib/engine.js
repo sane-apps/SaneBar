@@ -239,6 +239,10 @@
     return { allowed: true, reason: null };
   }
 
+  function normalizeLabel(text) {
+    return String(text || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
   function applyDynamicDomRules(doc, siteId, rawSettings, ruleset, nowDate) {
     if (!doc || typeof doc.querySelectorAll !== "function") return { hidden: 0, restored: 0 };
     const settings = normalizeSettings(rawSettings);
@@ -275,6 +279,30 @@
         if (text === targetText) {
           tab.style.setProperty("display", "none", "important");
           tab.setAttribute("data-sanebar-hidden", "1");
+          hidden += 1;
+        }
+      }
+    }
+
+    // Hide elements whose text is exactly a label, for controls that carry no attribute CSS can
+    // select (e.g. YouTube's search "Shorts" filter chip: chip-shape > button[role=tab] > "Shorts").
+    // Runs on every sweep, so chips YouTube re-renders are hidden again.
+    for (const [ruleKey, ruleDef] of Object.entries(siteDef.rules || {})) {
+      if (!siteSettings[ruleKey] || !Array.isArray(ruleDef.hideByText)) continue;
+      for (const match of ruleDef.hideByText) {
+        if (!match || typeof match.selector !== "string" || typeof match.text !== "string") continue;
+        const targetText = normalizeLabel(match.text);
+        if (!targetText) continue;
+        for (const el of doc.querySelectorAll(match.selector)) {
+          if (normalizeLabel(el.textContent) !== targetText) continue;
+          let box = el;
+          if (match.closest) {
+            box = typeof el.closest === "function" ? el.closest(match.closest) : null;
+            if (!box) continue;
+          }
+          if (box.getAttribute("data-sanebar-hidden") === "1") continue;
+          box.style.setProperty("display", "none", "important");
+          box.setAttribute("data-sanebar-hidden", "1");
           hidden += 1;
         }
       }

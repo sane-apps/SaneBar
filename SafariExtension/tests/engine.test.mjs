@@ -9,6 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RES_DIR = path.resolve(__dirname, "../Resources");
 const require = createRequire(import.meta.url);
 const Engine = require(path.join(RES_DIR, "lib/engine.js"));
+import { parseHtml } from "./helpers/mini_dom.mjs";
 
 const manifest = JSON.parse(fs.readFileSync(path.join(RES_DIR, "manifest.json"), "utf8"));
 const ruleset = JSON.parse(fs.readFileSync(path.join(RES_DIR, "rules.json"), "utf8"));
@@ -256,4 +257,59 @@ test("LinkedIn hideHomeFeed covers the current signed-in feed list (data-testid=
   const on = Engine.normalizeSettings({ sites: { linkedin: { hideHomeFeed: true } } });
   assert.ok(Engine.buildActiveCss("linkedin", on, ruleset).includes("[data-testid='mainFeed']"));
   assert.equal(Engine.buildActiveCss("linkedin", Engine.normalizeSettings(null), ruleset).includes("mainFeed"), false);
+});
+
+test("YouTube Hide Shorts hides the search 'Shorts' filter chip by its text (Dec 2026 chip-shape markup), only that chip, and survives re-rendering", () => {
+  const fixture = fs.readFileSync(path.join(__dirname, "fixtures/youtube-search-chips-2026-12-17.html"), "utf8");
+  const doc = parseHtml(fixture);
+  const chip = (id) => doc.querySelector(`#${id}`);
+  const shownChips = () =>
+    doc.querySelectorAll("yt-chip-cloud-chip-renderer").filter((c) => c.style.display !== "none").map((c) => c.getAttribute("id"));
+
+  // The old attribute selector matches nothing in this markup, so CSS alone cannot hide the chip.
+  assert.equal(doc.querySelectorAll("yt-chip-cloud-chip-renderer yt-formatted-string[title='Shorts']").length, 0);
+
+  const on = Engine.normalizeSettings({ sites: { youtube: { enabled: true, hideShorts: true } } });
+  const r1 = Engine.applyDynamicDomRules(doc, "youtube", on, ruleset);
+  assert.equal(chip("chip-shorts").style.display, "none", "the 'Shorts' chip must be hidden");
+  assert.equal(chip("chip-shorts").getAttribute("data-sanebar-hidden"), "1");
+  assert.equal(r1.hidden, 1);
+  assert.deepEqual(shownChips(), ["chip-all", "chip-unwatched", "chip-videos", "chip-shorts-howto", "chip-live"]);
+  // A search result titled "Shorts" and the sidebar entry are not touched by the chip rule
+  // (the sidebar entry is hidden by the CSS selector, checked below).
+  assert.equal(doc.querySelector("#result-1").style.display, "");
+  assert.equal(doc.querySelector("ytd-guide-entry-renderer").style.display, "");
+
+  // YouTube re-renders the chip row: the old chip node is dropped and a fresh one is inserted.
+  const row = doc.querySelector("#chips");
+  chip("chip-shorts").remove();
+  const fresh = parseHtml(fixture).querySelector("#chip-shorts");
+  row.appendChild(fresh);
+  assert.equal(fresh.style.display, "");
+  Engine.applyDynamicDomRules(doc, "youtube", on, ruleset);
+  assert.equal(fresh.style.display, "none", "a re-rendered 'Shorts' chip must be hidden again");
+
+  // Switch off: the chip comes back without a reload, and nothing else stays hidden.
+  const off = Engine.normalizeSettings({ sites: { youtube: { enabled: true, hideShorts: false } } });
+  const r2 = Engine.applyDynamicDomRules(doc, "youtube", off, ruleset);
+  assert.equal(r2.hidden, 0);
+  assert.equal(fresh.style.display, "");
+  assert.equal(fresh.getAttribute("data-sanebar-hidden"), null);
+  assert.equal(shownChips().length, 6);
+
+  // YouTube switched off as a site, or SaneBar paused: the chip stays visible.
+  const siteOff = Engine.normalizeSettings({ sites: { youtube: { enabled: false, hideShorts: true } } });
+  assert.equal(Engine.applyDynamicDomRules(doc, "youtube", siteOff, ruleset).hidden, 0);
+  const paused = Engine.normalizeSettings({ globalEnabled: false });
+  assert.equal(Engine.applyDynamicDomRules(doc, "youtube", paused, ruleset).hidden, 0);
+  assert.equal(shownChips().length, 6);
+});
+
+test("YouTube Hide Shorts keeps the old chip selector as a CSS fallback and still hides the sidebar Shorts entry", () => {
+  const on = Engine.normalizeSettings({ sites: { youtube: { enabled: true, hideShorts: true } } });
+  const css = Engine.buildActiveCss("youtube", on, ruleset, new Date(), "/results");
+  assert.ok(css.includes("yt-chip-cloud-chip-renderer:has(yt-formatted-string[title='Shorts'])"));
+  assert.ok(css.includes("ytd-guide-entry-renderer:has(a[title='Shorts'])"));
+  const off = Engine.normalizeSettings({ sites: { youtube: { enabled: true, hideShorts: false } } });
+  assert.equal(Engine.buildActiveCss("youtube", off, ruleset, new Date(), "/results").includes("yt-chip-cloud-chip-renderer"), false);
 });
