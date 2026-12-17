@@ -98,10 +98,18 @@ struct ContentView: View {
             }
         }
         #endif
+        #if SETAPP
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { SetappIntegration.settingsUsed() }
+        }
+        .onChange(of: selectedTab) { _, _ in SetappIntegration.settingsUsed() }
+        #endif
         .onAppear {
             #if DEBUG
             DebugTabBridge.installOnce()
             #endif
+            // Setapp build: opening the main window counts as use; first launch after an update shows Setapp's release notes.
+            SetappIntegration.mainWindowOpened()
             store.refreshSafariExtensionState()
             #if DEBUG
             if let requested = ProcessInfo.processInfo.environment["SANEBAR_START_TAB"],
@@ -549,10 +557,15 @@ struct ContentView: View {
             .background(SaneBarPalette.navyGradient)
             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
 
+            #if !SETAPP
             parentGuideCard
+            #endif
         }
     }
 
+    #if !SETAPP
+    // Setapp build is Mac only: this guide is for a child's iPhone or iPad, where SaneBar comes from
+    // the App Store, and it names Screen Time's "App Store Purchases" setting. Setapp handles payment.
     /// Honest 60-second Screen Time guide for iPhone and iPad.
     var parentGuideCard: some View {
         sectionCard(title: "60-Second iPhone & iPad Parent Guide", icon: "ipad.and.iphone") {
@@ -579,6 +592,7 @@ struct ContentView: View {
             )
         }
     }
+    #endif
 
     // MARK: - Tab 3: Setup, Sync & Privacy
 
@@ -660,13 +674,20 @@ struct ContentView: View {
         }
     }
 
+    #if SETAPP
+    /// Setapp handles payment, so the Setapp build names no price or purchase.
+    static let aboutLine = "Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code."
+    #else
+    static let aboutLine = "One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code."
+    #endif
+
     var privacyAboutCard: some View {
         sectionCard(title: "Privacy & About", icon: "checkmark.shield.fill") {
             VStack(alignment: .leading, spacing: 8) {
                 Text("SaneBar \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") · Ruleset \(SaneBarSettings.rulesetVersion)")
                     .font(.system(size: fs(14.5), weight: .bold))
                     .foregroundStyle(SaneBarPalette.navy)
-                Text("One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code.")
+                Text(Self.aboutLine)
                     .font(.system(size: fs(13.5)))
                     .foregroundStyle(SaneBarPalette.inkMuted)
                 HStack(spacing: 16) {

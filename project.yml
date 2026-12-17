@@ -9,6 +9,14 @@ options:
 configs:
   Debug: debug
   Release: release
+  # Setapp build only (SaneBarSetapp scheme). The App Store targets never build in it.
+  Release-Setapp: release
+
+packages:
+  # Linked only by the SaneBarSetapp target. Same version as SaneHosts.
+  Setapp:
+    url: https://github.com/MacPaw/Setapp-framework.git
+    exactVersion: 5.6.0
 
 settings:
   base:
@@ -44,6 +52,21 @@ schemes:
       config: Debug
     archive:
       config: Release
+
+  # Setapp (app 1848). Archive with SaneProcess setapp_package; see Setapp/README.md.
+  SaneBarSetapp:
+    build:
+      targets:
+        SaneBarSetapp: all
+        SaneBarSafariExtensionSetapp: all
+    run:
+      config: Release-Setapp
+    profile:
+      config: Release-Setapp
+    analyze:
+      config: Release-Setapp
+    archive:
+      config: Release-Setapp
 
 targets:
   SaneBar:
@@ -83,7 +106,7 @@ targets:
     type: app-extension
     platform: macOS
     deploymentTarget: 14.0
-    sources:
+    sources: &macExtensionSources
       - path: SafariExtension/SafariWebExtensionHandler.swift
       - path: Shared
       - path: SafariExtension/PrivacyInfo.xcprivacy
@@ -210,12 +233,72 @@ targets:
           CODE_SIGN_IDENTITY: "Apple Development"
           CODE_SIGN_ENTITLEMENTS: SafariExtension/SaneBarSafariExtensioniOS.entitlements
 
+  # Setapp build of the Mac app (Setapp app 1848). Same code as SaneBar, built with the
+  # SETAPP flag: its own bundle IDs and team-prefixed app group (no provisioning profile),
+  # the Setapp framework, and no App Store purchase wording.
+  SaneBarSetapp:
+    type: application
+    platform: macOS
+    deploymentTarget: 14.0
+    sources:
+      - path: App
+      - path: Shared
+      - path: Resources/Assets.xcassets
+      - path: SaneBar/PrivacyInfo.xcprivacy
+      - path: Setapp/setappPublicKey.pem
+        buildPhase: resources
+    dependencies:
+      - target: SaneBarSafariExtensionSetapp
+        embed: true
+      - package: Setapp
+    settings:
+      base:
+        INFOPLIST_FILE: SaneBar/Info-Setapp.plist
+        PRODUCT_NAME: SaneBar
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app-setapp
+        SANEBAR_ICLOUD_ENABLED: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SETAPP"
+        ARCHS: "$(ARCHS_STANDARD)"
+        ONLY_ACTIVE_ARCH: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: SaneBar/SaneBarSetapp.entitlements
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: M78L6FXD48
+        CODE_SIGN_IDENTITY: "Developer ID Application"
+        PROVISIONING_PROFILE_SPECIFIER: ""
+
+  SaneBarSafariExtensionSetapp:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: 14.0
+    sources: *macExtensionSources
+    settings:
+      base:
+        INFOPLIST_FILE: SafariExtension/Info.plist
+        PRODUCT_NAME: SaneBarSafariExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app-setapp.SafariExtension
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SETAPP"
+        ARCHS: "$(ARCHS_STANDARD)"
+        ONLY_ACTIVE_ARCH: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: SafariExtension/SaneBarSafariExtensionSetapp.entitlements
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: M78L6FXD48
+        CODE_SIGN_IDENTITY: "Developer ID Application"
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
+
   SaneBarTests:
     type: bundle.unit-test
     platform: macOS
     deploymentTarget: 14.0
     sources:
       - path: Tests/SaneBarUniversalTests.swift
+      - path: Tests/SetappBuildSourceTests.swift
       - path: Shared
     settings:
       base:

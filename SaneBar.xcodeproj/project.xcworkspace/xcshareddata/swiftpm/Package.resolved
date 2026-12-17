@@ -1,0 +1,15 @@
+{
+  "originHash" : "3cce57dd49f5e0d485a545164d18111cf98688d987ad3e9380f99aba7062b6d2",
+  "pins" : [
+    {
+      "identity" : "setapp-framework",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/MacPaw/Setapp-framework.git",
+      "state" : {
+        "revision" : "0eac0416f4fddf8cd8b879e0a432012886ac0eb8",
+        "version" : "5.6.0"
+      }
+    }
+  ],
+  "version" : 3
+}
