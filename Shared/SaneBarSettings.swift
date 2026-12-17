@@ -248,7 +248,7 @@ public struct SaneBarSettings: Codable, Equatable, Sendable {
     public var updatedAt: TimeInterval
 
     public static let currentSchemaVersion = 1
-    public static let rulesetVersion = "2026.12.09.2"
+    public static let rulesetVersion = "2026.12.17.1"
     #if SETAPP
     /// Team-prefixed group: a Developer ID app and its extension can share it without a
     /// provisioning profile. The Setapp build never shares data with the App Store build.

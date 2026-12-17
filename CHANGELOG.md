@@ -6,6 +6,8 @@ All notable changes to SaneBar are documented here.
 
 ## Unreleased
 
+YouTube's "Hide Shorts" switch hides the "Shorts" filter chip on search results again. YouTube changed the chip's markup so it no longer carries a title to select by; SaneBar now finds it by its text, hides only that chip, and hides it again when YouTube redraws the row. Ruleset 2026.12.17.1.
+
 The setup guide has a host: Dave, the SaneBar mascot, and his cat stand at the top of each screen, and what Dave says sits in a speech bubble under him. Same five steps and the same facts. The SaneBar name is now drawn as a wordmark ("Sane" in a serif italic, "Bar" as a heavy tilted block) in the guide and in the Mac, iPhone and iPad headers.
 
 ---

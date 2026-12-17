@@ -1,0 +1,42 @@
+<!-- YouTube search results page, signed out, Safari 27.3, read from the live page on 17 Dec 2026.
+     Trimmed to the filter-chip row, the sidebar guide and one result. The "Shorts" chip has no
+     title, aria-label or yt-formatted-string: the word exists only as text in div.ytChipShapeText. -->
+<ytd-app>
+  <tp-yt-app-drawer id="guide">
+    <ytd-guide-entry-renderer class="style-scope ytd-guide-section-renderer">
+      <a id="endpoint" class="yt-simple-endpoint style-scope ytd-guide-entry-renderer" title="Home" href="/">Home</a>
+    </ytd-guide-entry-renderer>
+    <ytd-guide-entry-renderer class="style-scope ytd-guide-section-renderer">
+      <a id="endpoint" class="yt-simple-endpoint style-scope ytd-guide-entry-renderer" title="Shorts">Shorts</a>
+    </ytd-guide-entry-renderer>
+  </tp-yt-app-drawer>
+  <ytd-search>
+    <yt-chip-cloud-renderer class="style-scope ytd-search-header-renderer">
+      <div id="chips" class="style-scope yt-chip-cloud-renderer">
+        <yt-chip-cloud-chip-renderer id="chip-all" class="style-scope yt-chip-cloud-renderer" chip-style="STYLE_HOME_FILTER">
+          <div id="chip-shape-container"><chip-shape class="ytChipShapeHost" role="presentation"><button class="ytChipShapeButtonReset" role="tab" aria-selected="true"><div class="ytChipShapeChip ytChipShapeActive ytChipShapeOnlyTextPadding"><div class="ytChipShapeText">All</div></div></button></chip-shape></div>
+        </yt-chip-cloud-chip-renderer>
+        <yt-chip-cloud-chip-renderer id="chip-shorts" class="style-scope yt-chip-cloud-renderer" chip-style="STYLE_HOME_FILTER">
+          <div id="chip-shape-container"><chip-shape class="ytChipShapeHost" role="presentation"><button class="ytChipShapeButtonReset" role="tab" aria-selected="false"><div class="ytChipShapeChip ytChipShapeInactive ytChipShapeOnlyTextPadding"><div class="ytChipShapeText">
+            Shorts
+          </div></div></button></chip-shape></div>
+        </yt-chip-cloud-chip-renderer>
+        <yt-chip-cloud-chip-renderer id="chip-unwatched" class="style-scope yt-chip-cloud-renderer" chip-style="STYLE_HOME_FILTER">
+          <div id="chip-shape-container"><chip-shape class="ytChipShapeHost" role="presentation"><button class="ytChipShapeButtonReset" role="tab" aria-selected="false"><div class="ytChipShapeChip ytChipShapeInactive ytChipShapeOnlyTextPadding"><div class="ytChipShapeText">Unwatched</div></div></button></chip-shape></div>
+        </yt-chip-cloud-chip-renderer>
+        <yt-chip-cloud-chip-renderer id="chip-videos" class="style-scope yt-chip-cloud-renderer" chip-style="STYLE_HOME_FILTER">
+          <div id="chip-shape-container"><chip-shape class="ytChipShapeHost" role="presentation"><button class="ytChipShapeButtonReset" role="tab" aria-selected="false"><div class="ytChipShapeChip ytChipShapeInactive ytChipShapeOnlyTextPadding"><div class="ytChipShapeText">Videos</div></div></button></chip-shape></div>
+        </yt-chip-cloud-chip-renderer>
+        <yt-chip-cloud-chip-renderer id="chip-shorts-howto" class="style-scope yt-chip-cloud-renderer" chip-style="STYLE_HOME_FILTER">
+          <div id="chip-shape-container"><chip-shape class="ytChipShapeHost" role="presentation"><button class="ytChipShapeButtonReset" role="tab" aria-selected="false"><div class="ytChipShapeChip ytChipShapeInactive ytChipShapeOnlyTextPadding"><div class="ytChipShapeText">Shorts tutorials</div></div></button></chip-shape></div>
+        </yt-chip-cloud-chip-renderer>
+        <yt-chip-cloud-chip-renderer id="chip-live" class="style-scope yt-chip-cloud-renderer" chip-style="STYLE_HOME_FILTER">
+          <div id="chip-shape-container"><chip-shape class="ytChipShapeHost" role="presentation"><button class="ytChipShapeButtonReset" role="tab" aria-selected="false"><div class="ytChipShapeChip ytChipShapeInactive ytChipShapeOnlyTextPadding"><div class="ytChipShapeText">Live</div></div></button></chip-shape></div>
+        </yt-chip-cloud-chip-renderer>
+      </div>
+    </yt-chip-cloud-renderer>
+    <ytd-video-renderer id="result-1" class="style-scope ytd-item-section-renderer">
+      <a id="video-title" class="yt-simple-endpoint" title="Shorts" href="/watch?v=abcdefghijk">Shorts</a>
+    </ytd-video-renderer>
+  </ytd-search>
+</ytd-app>
