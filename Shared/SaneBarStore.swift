@@ -57,10 +57,17 @@ extension NSUbiquitousKeyValueStore: CloudKeyValueStoring {}
 
 /// Shared persistence helper usable from both the main app and the Safari Web Extension handler.
 public struct SaneBarSharedStorage: Sendable {
+    #if SETAPP
+    /// The Setapp build (Setapp app 1848) keeps the bundle ID that Setapp listing has always had,
+    /// so it arrives as an update for people who already have SaneBar from Setapp.
+    public static let appBundleID = "com.sanebar.app-setapp"
+    public static let extensionBundleID = "com.sanebar.app-setapp.SafariExtension"
+    #else
     /// One bundle ID for Mac, iPhone and iPad: a single App Store purchase covers all three only
     /// when every platform shares it. It is the ID the SaneBar name has always had on the App Store record.
     public static let appBundleID = "com.sanebar.app"
     public static let extensionBundleID = "com.sanebar.app.SafariExtension"
+    #endif
 
     public static func defaults() -> UserDefaults {
         UserDefaults(suiteName: SaneBarSettings.appGroupID) ?? .standard
