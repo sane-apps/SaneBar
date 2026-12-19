@@ -94,7 +94,9 @@ touches iCloud. The extension itself never talks to iCloud.
   `facebook.com`, `x.com`/`twitter.com`, `reddit.com` and `linkedin.com`.
 - Extension API permissions: `storage` and `nativeMessaging` only.
 - No Accessibility, Screen Recording, or other macOS privacy permission.
-- No network calls of its own, no analytics, no accounts.
+- No accounts. The App Store edition makes no network calls of its own and sends
+  no analytics. The Setapp edition tells Setapp that the app is being used, and
+  nothing about what you do with it.
 
 ## Tests
 

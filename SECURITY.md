@@ -38,8 +38,10 @@ app for Mac, iPhone and iPad. It:
 3. **Stores settings on the device** in the app's sandboxed App Group
    (`group.com.sanebar.app`). An optional iCloud key-value copy exists only in
    builds that turn it on, and never carries the Kids Lock.
-4. **Makes no network requests of its own**: no analytics, no accounts, no
-   update checks (updates come from the App Store).
+4. **Makes no network requests of its own** in the App Store edition: no
+   analytics, no accounts, no update checks (updates come from the App Store).
+   The Setapp edition tells Setapp that the app is being used, and nothing about
+   what you do with it.
 
 ### Kids Lock
 
@@ -55,11 +57,12 @@ devices.
 
 ## Privacy
 
-SaneBar does **not** collect or upload anything:
+SaneBar does **not** collect or upload any of your data:
 
 - No browsing history, page content, names or emails
 - No crash reporting to external services
 - No account required
-- No analytics or app counts
+- No analytics or app counts in the App Store edition. The Setapp edition tells
+  Setapp that the app is being used, and nothing about what you do with it.
 
 See [PRIVACY.md](PRIVACY.md) for the full privacy policy.

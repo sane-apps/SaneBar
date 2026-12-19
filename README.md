@@ -4,7 +4,7 @@
 
 **Bring sanity to your browser.**
 
-Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and LinkedIn feeds in Safari on Mac, iPhone, and iPad. One **$4.99** universal App Store purchase — no subscription, no account, no analytics, **100% Transparent Code** (source-available under [PolyForm Shield License 1.0.0](LICENSE)).
+Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and LinkedIn feeds in Safari on Mac, iPhone, and iPad. One **$4.99** universal App Store purchase — no subscription, no account, no analytics in the App Store edition, **100% Transparent Code** (source-available under [PolyForm Shield License 1.0.0](LICENSE)).
 
 [![GitHub stars](https://img.shields.io/github/stars/sane-apps/SaneBar?style=flat-square)](https://github.com/sane-apps/SaneBar/stargazers)
 [![License: PolyForm Shield 1.0.0](https://img.shields.io/badge/License-PolyForm%20Shield%201.0.0-blue.svg?style=flat-square)](LICENSE)
@@ -28,7 +28,7 @@ Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and L
 
 ## Privacy & Architecture
 
-- **100% on-device:** No remote servers, no analytics, no telemetry, no browsing history collection.
+- **100% on-device:** No SaneApps servers and no browsing history collection. The App Store edition sends no analytics or telemetry. The Setapp edition tells Setapp that the app is being used, and nothing about what you do with it.
 - **Least-privilege permissions:** Safari host permissions are scoped strictly to the six supported sites (`youtube.com`, `instagram.com`, `facebook.com`, `x.com`/`twitter.com`, `reddit.com`, `linkedin.com`).
 - **Safari scope note:** On iPhone and iPad, Safari Web Extensions only apply inside Safari (not inside native third-party apps like the YouTube app). Kids Mode includes a 60-second Apple Screen Time walkthrough to hide native video apps on kids' devices.
 

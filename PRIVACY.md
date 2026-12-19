@@ -4,8 +4,8 @@ SaneBar is built to protect your attention without collecting your data.
 
 ## The Short Version (SaneBar 3.0 — Safari Extension for Mac, iPhone, and iPad)
 
-- **Zero accounts, zero analytics, zero tracking:** SaneBar does not collect browsing history, URLs, search queries, usage metrics, crash telemetry, or personal identifiers.
-- **No SaneApps servers:** The extension and universal app run 100% on your device. SaneBar makes zero network requests to SaneApps or third-party servers.
+- **Zero accounts, zero tracking:** SaneBar does not collect browsing history, URLs, search queries, crash telemetry, or personal identifiers. The App Store edition sends no analytics or usage counts. The Setapp edition tells Setapp that the app is being used, and nothing about what you do with it.
+- **No SaneApps servers:** The extension and universal app run 100% on your device. SaneBar makes zero network requests to SaneApps servers, and the App Store edition makes none to anyone else.
 - **Least-privilege Safari permissions:** The Safari Web Extension requests access strictly to the six websites you choose to filter (`youtube.com`, `instagram.com`, `facebook.com`, `x.com`/`twitter.com`, `reddit.com`, and `linkedin.com`). It never asks for access to banking, email, shopping, or all-websites permissions.
 - **Local Keychain Kids Lock:** When you set a 4-digit Kids Lock PIN, SaneBar stores only a randomly salted SHA-256 hash inside your local Apple Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`). The PIN is never saved in plaintext and never leaves your device.
 - **Saved on your device:** Toggle preferences and the Focus Hours schedule are saved on your device. SaneBar does not send them to SaneApps servers.

@@ -9,7 +9,7 @@
 - **Family & focus features:** Local Keychain-backed 4-digit Kids Lock PIN, Focus Hours schedules, and a 60-second Apple Screen Time guide for hiding native YouTube/Instagram apps on kids' iPads and iPhones.
 - **Important iOS limitation (stated honestly):** No Safari Web Extension can modify native third-party iOS apps. On iPhone and iPad, SaneBar works inside Safari; pairing it with Apple Screen Time to remove the standalone YouTube app ensures videos open cleanly in Safari.
 - **Maintenance:** Versioned JSON/CSS selector ruleset with automated tests; rule fixes ship as App Store updates when YouTube or Instagram changes page markup.
-- **Privacy & code:** No SaneApps servers, zero tracking, zero analytics, 100% Transparent Code (source-available under PolyForm Shield 1.0.0). Built by Stephan Joseph at SaneApps (hi@saneapps.com).
+- **Privacy & code:** No SaneApps servers, zero tracking, no analytics in the App Store edition (the Setapp edition tells Setapp that the app is being used, and nothing about what you do with it), 100% Transparent Code (source-available under PolyForm Shield 1.0.0). Built by Stephan Joseph at SaneApps (hi@saneapps.com).
 
 ## Guides & Research
 - [How to block YouTube Shorts on iPhone, iPad, and Mac](https://sanebar.com/how-to-block-youtube-shorts-iphone-ipad-mac.html): Complete Safari + Apple Screen Time setup guide.
