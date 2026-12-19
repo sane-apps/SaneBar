@@ -258,7 +258,7 @@ struct ContentView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(SaneBarPalette.teal)
-                    Text("Safari extension is turned off. Enable it once to bar Shorts and Reels.")
+                    Text(ProtectionStatus.turnOnHint)
                         .font(.system(size: fs(13), weight: .medium))
                         .foregroundStyle(Color.white)
                     Spacer()
@@ -297,11 +297,13 @@ struct ContentView: View {
     }
 
     var statusIndicator: some View {
-        HStack(spacing: 5) {
+        let status = store.protectionStatus
+        let isWorking = status == .active || (status == .locked && store.settings.globalEnabled)
+        return HStack(spacing: 5) {
             Circle()
-                .fill(store.settings.globalEnabled ? SaneBarPalette.teal : Color.orange)
+                .fill(isWorking ? SaneBarPalette.teal : Color.orange)
                 .frame(width: 8, height: 8)
-            Text(store.isKidsLocked ? "Status: PIN Locked" : (store.settings.globalEnabled ? "Status: Active" : "Status: Paused"))
+            Text(status.label)
                 .font(.system(size: fs(13), weight: .bold))
                 .foregroundStyle(SaneBarPalette.teal)
         }
@@ -312,6 +314,12 @@ struct ContentView: View {
     }
 
     var statusSubtitle: String {
+        if store.protectionStatus == .extensionOff {
+            return "Nothing is barred until the Safari extension is on."
+        }
+        if store.protectionStatus == .checkSafari {
+            return "Make sure SaneBar is on in Safari's Extensions settings."
+        }
         if !store.settings.globalEnabled {
             return "All rules paused. Flip the switch to bar distractions."
         }

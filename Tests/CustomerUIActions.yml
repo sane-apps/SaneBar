@@ -17,7 +17,7 @@ actions:
   - Click the main switch again.
   assertions:
   - The switch moves on each click.
-  - 'The header status reads Status: Paused when off and Status: Active when on.'
+  - 'With the Safari extension on, the header status reads Status: Paused when off and Status: Active when on. With the extension off it reads Status: Off.'
   - The subtitle says All rules paused while off.
   evidence:
   - One driver screenshot taken during this action (unique file per action)

@@ -531,6 +531,34 @@ struct SaneBarUniversalTests {
         #expect(store.safariExtensionState == .disabled)
     }
 
+    @Test("The header says Active only when the Safari extension is known to be on", arguments: [
+        (SafariExtensionState.enabled, true, false, "Status: Active"),
+        (.disabled, true, false, "Status: Off"),
+        (.unknown, true, false, "Check Safari settings"),
+        (.enabled, false, false, "Status: Paused"),
+        (.disabled, false, false, "Status: Off"),
+        (.unknown, false, false, "Status: Paused"),
+        (.enabled, true, true, "Status: PIN Locked"),
+        (.disabled, true, true, "Status: Off"),
+        (.unknown, true, true, "Status: PIN Locked"),
+    ])
+    func headerStatusFollowsTheExtension(state: SafariExtensionState, on: Bool, locked: Bool, label: String) {
+        #expect(ProtectionStatus(extensionState: state, globalEnabled: on, kidsLocked: locked).label == label)
+    }
+
+    @Test("The store's header status follows Safari's answer: can't tell yet, on, then off")
+    @MainActor
+    func storeStatusFollowsSafari() {
+        let store = SaneBarStore(defaults: makeDefaults(), extensionReportFile: nil, useICloud: false,
+                                 pinManager: KidsLockPINManager(keychain: InMemoryKeychain()))
+        store.applySafariExtensionQuery(nil)
+        #expect(store.protectionStatus == .checkSafari)
+        store.applySafariExtensionQuery(true)
+        #expect(store.protectionStatus == .active)
+        store.applySafariExtensionQuery(false)
+        #expect(store.protectionStatus == .extensionOff)
+    }
+
     @Test("An old report does not keep a switched-off extension looking on; Safari's last answer stands")
     @MainActor
     func staleExtensionReportIsIgnored() throws {

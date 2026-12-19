@@ -178,7 +178,7 @@
                 let message = HStack(spacing: 10) {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(SaneBarPalette.teal)
-                    Text("Safari extension is turned off. Turn it on once to bar Shorts and Reels.")
+                    Text(ProtectionStatus.turnOnHint)
                         .font(.system(size: stacked ? 15 : 13, weight: .medium))
                         .foregroundStyle(Color.white)
                         .fixedSize(horizontal: false, vertical: true)

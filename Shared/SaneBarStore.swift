@@ -10,6 +10,41 @@ public enum SafariExtensionState: Equatable, Sendable {
     case disabled
 }
 
+/// What the header says, with the same words on iPhone, iPad and Mac. Only a Safari extension that is
+/// known to be on may be called active.
+public enum ProtectionStatus: Equatable, Sendable {
+    case extensionOff
+    case locked
+    case paused
+    case checkSafari
+    case active
+
+    public init(extensionState: SafariExtensionState, globalEnabled: Bool, kidsLocked: Bool) {
+        if extensionState == .disabled {
+            self = .extensionOff
+        } else if kidsLocked {
+            self = .locked
+        } else if !globalEnabled {
+            self = .paused
+        } else {
+            self = extensionState == .enabled ? .active : .checkSafari
+        }
+    }
+
+    public var label: String {
+        switch self {
+        case .extensionOff: "Status: Off"
+        case .locked: "Status: PIN Locked"
+        case .paused: "Status: Paused"
+        case .checkSafari: "Check Safari settings"
+        case .active: "Status: Active"
+        }
+    }
+
+    /// How to turn the extension on. True on every platform.
+    public static let turnOnHint = "Turn on SaneBar in Safari's Extensions settings."
+}
+
 #if DEBUG
 /// Debug builds only: `-SANEBAR_FAKE_SAFARI_QUERY on|off|none` stands in for Safari's extension-state
 /// query, so the setup guide's own logic can be driven from a test run. `none` is Safari giving no
@@ -407,6 +442,10 @@ public final class SaneBarStore {
         persist(settings)
         reloadFromStorage()
         lastSyncedAt = Date()
+    }
+
+    public var protectionStatus: ProtectionStatus {
+        ProtectionStatus(extensionState: safariExtensionState, globalEnabled: settings.globalEnabled, kidsLocked: isKidsLocked)
     }
 
     public func refreshSafariExtensionState() {
