@@ -186,6 +186,48 @@ struct SetappBuildSourceTests {
         }
     }
 
+    /// The lines a build sees, with every `#if SETAPP` and `#if !SETAPP` choice made. Other conditions keep both sides.
+    private static func visibleSource(_ source: String, setapp: Bool) -> String {
+        var branches: [Bool?] = [] // nil: a condition that is not about Setapp
+        return source.split(separator: "\n", omittingEmptySubsequences: false).filter { line in
+            let text = line.trimmingCharacters(in: .whitespaces)
+            if text.hasPrefix("#if ") {
+                branches.append(text == "#if SETAPP" ? setapp : (text == "#if !SETAPP" ? !setapp : nil))
+            } else if text.hasPrefix("#else"), let last = branches.popLast() {
+                branches.append(last.map { !$0 })
+            } else if text.hasPrefix("#endif") {
+                _ = branches.popLast()
+            }
+            return !branches.contains(false)
+        }
+        .joined(separator: "\n")
+    }
+
+    @Test("The Setapp build never claims to send nothing, because it tells Setapp that the app is being used")
+    func setappPrivacyWording() throws {
+        let banned = ["no analytics", "zero analytics", "never sends anything"]
+        let swift = try ["App", "Shared"].flatMap { folder in
+            try FileManager.default.contentsOfDirectory(atPath: Self.projectRoot.appendingPathComponent(folder).path)
+                .filter { $0.hasSuffix(".swift") }.map { "\(folder)/\($0)" }
+        }
+        #expect(swift.contains("App/OnboardingView.swift") && swift.contains("App/ContentView.swift"))
+        for path in swift + ["SafariExtension/Resources/popup.html", "SafariExtension/Resources/popup.js", "SafariExtension/Resources/manifest.json"] {
+            let source = try Self.read(path)
+            let shown = Self.visibleSource(source, setapp: true).replacingOccurrences(of: "\\u{00A0}", with: " ").lowercased()
+            for phrase in banned { #expect(!shown.contains(phrase), "\(path) says \"\(phrase)\" in the Setapp build") }
+        }
+
+        let guide = try Self.read("App/OnboardingView.swift")
+        let promise = "SaneBar never sends the pages you visit or your settings off your device. It only tells Setapp that the app is being used."
+        #expect(Self.visibleSource(guide, setapp: true).contains(promise))
+        // The App Store build keeps its own words.
+        let appStoreGuide = Self.visibleSource(guide, setapp: false)
+        #expect(appStoreGuide.contains("SaneBar never sends anything off your device. No servers, no analytics, no account."))
+        #expect(!appStoreGuide.contains(promise))
+        // "Your settings" holds only while the Setapp build has no iCloud copy.
+        #expect(try Self.yamlTarget("SaneBarSetapp", in: Self.read("project.yml")).contains("SANEBAR_ICLOUD_ENABLED: \"NO\""))
+    }
+
     @Test("This test bundle builds without SETAPP, so it sees the App Store IDs")
     func appStoreIdentifiersUnchanged() {
         #expect(SaneBarSharedStorage.appBundleID == "com.sanebar.app")

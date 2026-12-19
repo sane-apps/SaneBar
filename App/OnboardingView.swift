@@ -420,7 +420,11 @@ struct OnboardingView: View {
         scene(.reassure, small: true) {
             title("About that scary", chip: "warning.")
             body("Safari says SaneBar can \"read and alter webpages and see browsing history\". That is Safari's standard wording for any extension that works on websites.")
+            #if SETAPP
+            body("SaneBar never sends the pages you visit or your settings off your device. It only tells Setapp that the app is being used.")
+            #else
             body("SaneBar never sends anything off your device. No servers, no analytics, no account. It only hides parts of pages.")
+            #endif
             Link("Read our privacy promise", destination: URL(string: "https://sanebar.com/privacy")!)
                 .font(isPadWide ? .system(size: 24, weight: .semibold) : .body.weight(.semibold))
                 .foregroundStyle(SaneBarPalette.tealLink)

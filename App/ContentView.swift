@@ -702,7 +702,7 @@ struct ContentView: View {
 
     #if SETAPP
     /// Setapp handles payment, so the Setapp build names no price or purchase.
-    static let aboutLine = "Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code."
+    static let aboutLine = "Zero accounts, no SaneApps servers, 100% Transparent Code."
     #else
     static let aboutLine = "One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100%\u{00A0}Transparent Code."
     #endif
