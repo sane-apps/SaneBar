@@ -188,7 +188,7 @@ h1 {
   .sb-card { padding: 6px 16px; margin: 12px 14px; }
   .sb-schedule { font-size: 15px; min-height: 48px; }
   .sb-row { padding: 0; }
-  .sb-toggle { min-height: 48px; }
+  .sb-toggle { min-height: 48px; padding: 6px 0; }
   .sb-toggle input { width: 51px; height: 31px; }
   .sb-toggle input::after { width: 25px; height: 25px; }
   .sb-toggle input:checked::after { transform: translateX(20px); }

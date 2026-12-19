@@ -333,6 +333,16 @@ struct OnboardingView: View {
         return [GridItem(.adaptive(minimum: isPadWide ? 210 : 128), spacing: gap)]
     }
 
+    /// Upright on an iPhone, every tile is as tall as one with two lines, so all three rows match.
+    private var tileMinHeight: CGFloat {
+        if isPadWide { return 126 }
+        #if os(iOS)
+        return isSideways ? 84 : 94
+        #else
+        return 84
+        #endif
+    }
+
     private var sites: some View {
         scene(.present, small: true) {
             title("Six sites.", chip: "Calmer.")
@@ -350,7 +360,7 @@ struct OnboardingView: View {
                             .multilineTextAlignment(.center)
                     }
                     // Filling the row keeps the tiles beside each other the same height when one of them wraps.
-                    .frame(maxWidth: .infinity, minHeight: isPadWide ? 126 : 84, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: tileMinHeight, maxHeight: .infinity)
                     .padding(.horizontal, isPadWide ? 14 : 4)
                     .padding(.vertical, isPadWide ? 14 : 8)
                     .background(SaneBarPalette.surface, in: tile)

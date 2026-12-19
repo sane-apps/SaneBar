@@ -589,7 +589,7 @@ struct ContentView: View {
             guideStep(
                 number: 1,
                 title: "Remove the standalone YouTube app",
-                detail: "Touch and hold the YouTube icon on your child's iPad or iPhone, then tap Remove App."
+                detail: "Touch and hold the YouTube icon on your child's iPad or iPhone, then tap Remove\u{00A0}App."
             )
             stepDivider
             guideStep(
