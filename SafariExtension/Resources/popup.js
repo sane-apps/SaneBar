@@ -15,11 +15,15 @@
   let settings = Engine.normalizeSettings(null);
   let activeSiteId = null;
 
+  function formatTime(hour, minute) {
+    return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour >= 12 ? "PM" : "AM"}`;
+  }
+
+  // Same words as the schedule line in the app.
   function formatSchedule(sched) {
-    if (!sched || sched.mode === "always") return "Schedule: Always On";
-    const pad = (n) => String(n).padStart(2, "0");
-    const label = sched.mode.charAt(0).toUpperCase() + sched.mode.slice(1);
-    return `Schedule: ${label} ${pad(sched.startHour)}:${pad(sched.startMinute)}–${pad(sched.endHour)}:${pad(sched.endMinute)}`;
+    if (!sched || sched.mode === "always") return "Always On";
+    const days = { daily: "Every day", weekdays: "Mon-Fri", weekends: "Sat-Sun" }[sched.mode];
+    return `${days}, ${formatTime(sched.startHour, sched.startMinute)} to ${formatTime(sched.endHour, sched.endMinute)}`;
   }
 
   function render() {
@@ -33,7 +37,7 @@
     const siteId = activeSiteId && ruleset.sites[activeSiteId] ? activeSiteId : "youtube";
     const siteDef = ruleset.sites[siteId];
     const siteState = settings.sites[siteId];
-    siteLabelEl.textContent = activeSiteId ? `${siteDef.label} (current tab)` : `${siteDef.label} (open SaneBar app for all sites)`;
+    siteLabelEl.textContent = activeSiteId ? `${siteDef.label} (current tab)` : `${siteDef.label} (open the SaneBar app for all sites)`;
 
     const items = [];
     for (const [k, def] of Object.entries(siteDef.redirects || {})) {

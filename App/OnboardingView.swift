@@ -16,9 +16,14 @@ struct OnboardingView: View {
     @State private var step: OnboardingStep
     @State private var iosConfirmed = false
     @State private var celebrate = false
+    /// A small window or a short iPhone: Dave shrinks on the screens with a list so the list fits.
+    @State private var isShort = false
+    /// An iPad on its side: the longest list tightens up so its button stays on screen.
+    @State private var isPadShort = false
     /// Headline size in the speech bubble on iPhone and Mac; follows the person's text size setting.
     @ScaledMetric(relativeTo: .title) private var compactTitleSize: CGFloat = 27
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     /// iPhone, or an iPad in a narrow Split View: the buttons span the screen so a thumb reaches them.
     private var isCompact: Bool {
@@ -28,6 +33,18 @@ struct OnboardingView: View {
         return false
         #endif
     }
+
+    /// An iPhone on its side: too short for Dave above his words, so he stands beside them.
+    private var isSideways: Bool {
+        #if os(iOS)
+        return verticalSizeClass == .compact
+        #else
+        return false
+        #endif
+    }
+
+    /// Buttons span an upright iPhone; everywhere else a full-width pill is an oversized bar.
+    private var spansButtons: Bool { isCompact && !isSideways }
 
     /// iPad at full width: the guide uses the larger screen with iPad-sized type and buttons
     /// instead of an iPhone-sized column in the middle.
@@ -55,22 +72,28 @@ struct OnboardingView: View {
     var body: some View {
         ZStack {
             SaneBarPalette.navyGradient.ignoresSafeArea()
-            VStack(spacing: 18) {
+            VStack(spacing: isSideways ? 8 : (isShort ? 14 : 18)) {
                 topBar
                 GeometryReader { geo in
                     ScrollView {
                         VStack(spacing: isPadWide ? 28 : 20) { content }
-                            .frame(maxWidth: isPadWide ? 820 : 560)
+                            .frame(maxWidth: isPadWide ? 820 : (isSideways ? 840 : 512))
                             .padding(.horizontal, 24)
-                            .padding(.bottom, 12)
+                            .padding(.top, scrollFade)
+                            .padding(.bottom, max(scrollFade, 12))
                             // On iPad the content sits in the middle of the screen, not under the top bar.
                             .frame(maxWidth: .infinity, minHeight: isPadWide ? geo.size.height : nil)
+                    }
+                    .mask { scrollMask }
+                    .onChange(of: geo.size.height, initial: true) { _, height in
+                        isShort = !isPadWide && height < 470
+                        isPadShort = isPadWide && height < 850
                     }
                 }
                 dots
                 bottomBar
             }
-            .padding(.vertical, 20)
+            .padding(.vertical, isSideways ? 10 : 20)
         }
         .onReceive(poll) { _ in
             // On iPhone and iPad this reports something only on iOS 26.2 and later; earlier it stays unknown.
@@ -80,6 +103,23 @@ struct OnboardingView: View {
     }
 
     // MARK: Chrome
+
+    /// On iPhone and iPad a page that scrolls fades out at its edges instead of being cut off square.
+    private var scrollFade: CGFloat {
+        #if os(iOS)
+        return 14
+        #else
+        return 0
+        #endif
+    }
+
+    private var scrollMask: some View {
+        VStack(spacing: 0) {
+            LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: scrollFade)
+            Color.black
+            LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: scrollFade)
+        }
+    }
 
     private var topBar: some View {
         HStack(spacing: isPadWide ? 14 : 10) {
@@ -97,6 +137,8 @@ struct OnboardingView: View {
                     .accessibilityHint("Closes the setup guide. You can open it again from the Setup tab.")
             }
         }
+        // The last screen has no Skip; keep the bar the same height so the logo does not jump.
+        .frame(minHeight: 44)
         .padding(.horizontal, 24)
     }
 
@@ -116,16 +158,16 @@ struct OnboardingView: View {
         HStack(spacing: 14) {
             if step.previous != nil {
                 Button("Back") { go(step.previous) }
-                    .buttonStyle(OnboardingButtonStyle(filled: false, fullWidth: isCompact, large: isPadWide))
+                    .buttonStyle(OnboardingButtonStyle(filled: false, fullWidth: spansButtons, large: isPadWide))
                     .accessibilityIdentifier("onboarding.back")
             }
             if step.isLast {
                 Button("Done") { finish() }
-                    .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact, large: isPadWide))
+                    .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: spansButtons, large: isPadWide))
                     .accessibilityIdentifier("onboarding.done")
             } else {
                 Button(step == .welcome ? "Let's go" : "Next") { go(step.next) }
-                    .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact, large: isPadWide))
+                    .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: spansButtons, large: isPadWide))
                     .accessibilityIdentifier("onboarding.next")
             }
         }
@@ -167,9 +209,14 @@ struct OnboardingView: View {
 
     /// Dave is smaller on the screens that carry a list, so the list fits without scrolling.
     private func mascotHeight(small: Bool, tight: Bool = false) -> CGFloat {
-        if isPadWide { return small ? 250 : 320 }
+        if isPadWide {
+            if tight && isPadShort { return 150 }
+            return small ? 250 : 320
+        }
+        if isSideways { return 140 }
         // `tight` is for the one screen with the longest list, so its button stays on screen on an iPhone.
         if tight && isCompact { return 100 }
+        if small && isShort { return 100 }
         return small ? 140 : 200
     }
 
@@ -185,37 +232,43 @@ struct OnboardingView: View {
                 Circle()
                     .fill(RadialGradient(
                         colors: [SaneBarPalette.teal.opacity(0.42), SaneBarPalette.teal.opacity(0.14), SaneBarPalette.teal.opacity(0)],
-                        center: .center, startRadius: 0, endRadius: height * 0.6
+                        center: .center, startRadius: 0, endRadius: height * 0.5
                     ))
-                    .frame(width: height * 1.2, height: height * 1.2)
+                    .frame(width: height, height: height)
             }
             .accessibilityHidden(true)
     }
 
     private func bubble<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        VStack(spacing: isPadWide ? 18 : 12) { content() }
+        VStack(spacing: isPadWide ? (isPadShort ? 14 : 18) : 12) { content() }
             .padding(.horizontal, isPadWide ? 30 : 18)
             .padding(.vertical, isPadWide ? 28 : 18)
             .frame(maxWidth: .infinity)
             .background(Color.white, in: RoundedRectangle(cornerRadius: isPadWide ? 30 : 24, style: .continuous))
-            .overlay(alignment: .top) {
+            .overlay(alignment: isSideways ? .topLeading : .top) {
+                // Points up at Dave, or left at him when he stands beside the bubble.
                 BubbleTail()
                     .fill(Color.white)
                     .frame(width: 30, height: 15)
-                    .offset(y: -14)
+                    .rotationEffect(.degrees(isSideways ? -90 : 0))
+                    .offset(x: isSideways ? -21.5 : 0, y: isSideways ? 50 : -14)
                     .accessibilityHidden(true)
             }
             .compositingGroup()
             .shadow(color: Color.black.opacity(0.35), radius: 16, y: 10)
-            .padding(.top, 14)
+            .padding(isSideways ? .leading : .top, 14)
     }
 
     /// One guide screen: Dave on top, what he says in the bubble under him.
     private func scene<Content: View>(_ pose: Pose, small: Bool = false, tight: Bool = false, @ViewBuilder _ content: () -> Content) -> some View {
-        VStack(spacing: 0) {
+        sceneLayout {
             mascot(pose, small: small, tight: tight)
             bubble(content)
         }
+    }
+
+    private var sceneLayout: AnyLayout {
+        isSideways ? AnyLayout(HStackLayout(alignment: .top, spacing: 6)) : AnyLayout(VStackLayout(spacing: 0))
     }
 
     /// A headline in the bubble. `chip` is the one word drawn as a tilted navy block in a serif italic,
@@ -268,33 +321,53 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         scene(.wave) {
-            title("Hi, I'm Dave. Let's bring some", chip: "sanity", "to Safari.")
-            body("I opened YouTube for one video. It was 2 AM when I looked up. My cat, Mr. Sane, was not impressed. SaneBar hides Shorts, Reels, and home feeds on the six sites that pull you in.")
+            title("Hi, I'm Dave. Let's bring some", chip: "sanity", "to\u{00A0}Safari.")
+            body("I opened YouTube for one video. It was 2 AM when I looked up. My cat, Mr.\u{00A0}Sane, was not impressed. SaneBar hides Shorts, Reels, and home feeds on the six sites that pull you in.")
         }
+    }
+
+    /// Six tiles make even rows of two or three; an iPhone on its side is wide enough for four, which left two over.
+    private var siteColumns: [GridItem] {
+        let gap: CGFloat = isPadWide ? 14 : 10
+        if isSideways { return Array(repeating: GridItem(.flexible(), spacing: gap), count: 3) }
+        return [GridItem(.adaptive(minimum: isPadWide ? 210 : 128), spacing: gap)]
     }
 
     private var sites: some View {
         scene(.present, small: true) {
             title("Six sites.", chip: "Calmer.")
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: isPadWide ? 210 : 128), spacing: isPadWide ? 14 : 10)], spacing: isPadWide ? 14 : 10) {
+            LazyVGrid(columns: siteColumns, spacing: isPadWide ? 14 : 10) {
                 ForEach(OnboardingSite.all, id: \.name) { site in
                     VStack(spacing: 5) {
                         Image(systemName: site.symbol)
                             .font(isPadWide ? .system(size: 34) : .title2)
                             .foregroundStyle(SaneBarPalette.navy)
+                            // One height for every symbol, so the names line up across a row.
+                            .frame(height: isPadWide ? 40 : 24)
                         Text(site.name).font(isPadWide ? .system(size: 24, weight: .bold) : .headline).foregroundStyle(SaneBarPalette.navy)
-                        Text("Hides: \(site.hides)").font(isPadWide ? .system(size: 20) : .subheadline)
+                        Text("Hides: \(site.hides)").font(isPadWide ? .system(size: 20) : tileDetailFont)
                             .foregroundStyle(SaneBarPalette.navy)
                             .multilineTextAlignment(.center)
                     }
-                    .frame(maxWidth: .infinity, minHeight: isPadWide ? 126 : 84)
-                    .padding(isPadWide ? 14 : 8)
+                    // Filling the row keeps the tiles beside each other the same height when one of them wraps.
+                    .frame(maxWidth: .infinity, minHeight: isPadWide ? 126 : 84, maxHeight: .infinity)
+                    .padding(.horizontal, isPadWide ? 14 : 4)
+                    .padding(.vertical, isPadWide ? 14 : 8)
                     .background(SaneBarPalette.surface, in: tile)
                     .overlay(tile.stroke(SaneBarPalette.border, lineWidth: 1))
                     .accessibilityElement(children: .combine)
                 }
             }
         }
+    }
+
+    /// The Mac's subheadline is 11 points, too small to read comfortably.
+    private var tileDetailFont: Font {
+        #if os(macOS)
+        return .body
+        #else
+        return .subheadline
+        #endif
     }
 
     private func numbered(_ n: Int, _ symbol: String, _ text: String) -> some View {
@@ -314,7 +387,7 @@ struct OnboardingView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(isPadWide ? 18 : (isCompact ? 10 : 12))
+        .padding(isPadWide ? (isPadShort ? 14 : 18) : (isCompact ? 10 : (isShort ? 8 : 12)))
         .background(SaneBarPalette.surface, in: tile)
         .overlay(tile.stroke(SaneBarPalette.border, lineWidth: 1))
         .accessibilityElement(children: .combine)
@@ -325,19 +398,19 @@ struct OnboardingView: View {
         scene(.phone, small: true, tight: true) {
             title("Turn it", chip: "on")
             #if os(macOS)
-            numbered(1, "safari", "Open Safari, then choose Safari > Settings > Extensions.")
+            numbered(1, "safari", "Open Safari, then choose Safari\u{00A0}> Settings\u{00A0}> Extensions.")
             numbered(2, "checkmark.square.fill", "Tick SaneBar.")
             numbered(3, "globe", "Allow it on the six sites, or pick Always Allow on Every Website.")
             Button("Open Safari Settings") { store.openSafariExtensionPreferences() }
                 .buttonStyle(OnboardingButtonStyle(filled: true, onLight: true))
                 .accessibilityIdentifier("onboarding.openSettings")
             #else
-            numbered(1, "gearshape.fill", "Open Settings > Apps > Safari > Extensions > SaneBar.")
+            numbered(1, "gearshape.fill", "Open Settings\u{00A0}> Apps\u{00A0}> Safari\u{00A0}> Extensions\u{00A0}> SaneBar.")
             numbered(2, "togglepower", "Switch on Allow Extension.")
             numbered(3, "globe", "Set each of the six sites to Allow.")
-            numbered(4, "textformat.size", "Or in Safari, tap the aA menu > Manage Extensions > SaneBar.")
+            numbered(4, "textformat.size", "Or in Safari, tap the aA menu\u{00A0}> Manage Extensions\u{00A0}> SaneBar.")
             Button("Open Settings") { SaneBarSafariSettings.open() }
-                .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact, large: isPadWide, onLight: true))
+                .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: spansButtons, large: isPadWide, onLight: true))
                 .accessibilityIdentifier("onboarding.openSettings")
             #endif
         }
@@ -374,14 +447,14 @@ struct OnboardingView: View {
     }
 
     private var celebration: some View {
-        VStack(spacing: 0) {
+        sceneLayout {
             ZStack {
                 ForEach(0..<14, id: \.self) { i in
                     Circle()
                         .fill([SaneBarPalette.teal, Color.white, Color.yellow, Color.pink][i % 4])
                         .frame(width: 10, height: 10)
-                        .offset(x: celebrate ? CGFloat(cos(Double(i) * 0.45) * 150) : 0,
-                                y: celebrate ? CGFloat(sin(Double(i) * 0.9) * 100 - 20) : 0)
+                        .offset(x: celebrate ? CGFloat(cos(Double(i) * 0.45) * (isSideways ? 70 : 150)) : 0,
+                                y: celebrate ? CGFloat(sin(Double(i) * 0.9) * (isSideways ? 60 : 88) - 4) : 0)
                         .opacity(celebrate ? 0.9 : 0)
                 }
                 .accessibilityHidden(true)
@@ -391,7 +464,7 @@ struct OnboardingView: View {
             .onAppear { withAnimation(.spring(response: 0.6, dampingFraction: 0.6)) { celebrate = true } }
             bubble {
                 title("You're all set. Go open", chip: "YouTube.")
-                body("Watch your one video. Then go to bed. Mr. Sane insists.")
+                body("Watch your one video. Then go to bed. Mr.\u{00A0}Sane insists.")
                 #if os(macOS)
                 Button("Open Safari") { openSafari() }
                     .buttonStyle(OnboardingButtonStyle(filled: false, onLight: true))
@@ -405,7 +478,7 @@ struct OnboardingView: View {
     private var waiting: some View {
         scene(.phone) {
             title("Waiting for", chip: "Safari…")
-            body("Once you tick SaneBar in Safari's Extensions settings, this screen notices on its own.")
+            body("Once you tick SaneBar in Safari's Extensions settings, this screen notices on\u{00A0}its\u{00A0}own.")
             Button("Open Safari Settings") { store.openSafariExtensionPreferences() }
                 .buttonStyle(OnboardingButtonStyle(filled: true, onLight: true))
                 .accessibilityIdentifier("onboarding.openSettings")
@@ -421,9 +494,9 @@ struct OnboardingView: View {
     private var iosWaiting: some View {
         scene(.phone) {
             title("Waiting for", chip: "Safari…")
-            body("Once you switch SaneBar on in Settings, this screen notices on its own.")
+            body("Once you switch SaneBar on in Settings, this screen notices on\u{00A0}its\u{00A0}own.")
             Button("Open Settings") { SaneBarSafariSettings.open() }
-                .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact, large: isPadWide, onLight: true))
+                .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: spansButtons, large: isPadWide, onLight: true))
                 .accessibilityIdentifier("onboarding.openSettings")
         }
     }
@@ -431,13 +504,17 @@ struct OnboardingView: View {
     private var iosCheck: some View {
         scene(.phone) {
             title("Did it", chip: "work?")
-            body("I can't see Safari's switch from here. Tell me when you've turned SaneBar on.")
-            Button("I turned it on") { withAnimation { iosConfirmed = true } }
-                .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: isCompact, large: isPadWide, onLight: true))
-                .accessibilityIdentifier("onboarding.confirm")
-            Button("Show me again") { go(.turnOn) }
-                .buttonStyle(OnboardingButtonStyle(filled: false, fullWidth: isCompact, large: isPadWide, onLight: true))
-                .accessibilityIdentifier("onboarding.showAgain")
+            body("I can't see Safari's switch from here. Tell me when you've turned SaneBar\u{00A0}on.")
+            // Stacked buttons share one width: the wider of the two, or the whole bubble on an upright iPhone.
+            VStack(spacing: 12) {
+                Button("I turned it on") { withAnimation { iosConfirmed = true } }
+                    .buttonStyle(OnboardingButtonStyle(filled: true, fullWidth: true, large: isPadWide, onLight: true))
+                    .accessibilityIdentifier("onboarding.confirm")
+                Button("Show me again") { go(.turnOn) }
+                    .buttonStyle(OnboardingButtonStyle(filled: false, fullWidth: true, large: isPadWide, onLight: true))
+                    .accessibilityIdentifier("onboarding.showAgain")
+            }
+            .fixedSize(horizontal: !spansButtons, vertical: false)
         }
     }
     #endif

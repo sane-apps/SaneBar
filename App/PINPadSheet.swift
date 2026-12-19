@@ -58,7 +58,18 @@ struct PINPadSheet: View {
         self.onComplete = onComplete
     }
 
-    private var keySize: CGFloat { embedded ? 80 : 68 }
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    /// An iPhone on its side is too short for the words above the keys, so they sit side by side.
+    private var isShort: Bool {
+        #if os(iOS)
+        return verticalSizeClass == .compact
+        #else
+        return false
+        #endif
+    }
+
+    private var keySize: CGFloat { embedded ? 80 : (isShort ? 54 : 68) }
 
     /// A sheet closes itself; a built-in pad stays and the screen around it shows the new state.
     private func close() {
@@ -92,7 +103,7 @@ struct PINPadSheet: View {
                     SaneBarPalette.navyGradient.ignoresSafeArea()
                 }
 
-                VStack(spacing: 22) {
+                VStack(spacing: isShort ? 14 : 22) {
                     if !embedded || onClose != nil {
                         HStack {
                             Spacer()
@@ -105,68 +116,84 @@ struct PINPadSheet: View {
                         }
                     }
 
-                    VStack(spacing: 8) {
-                        Image(systemName: "lock.shield.fill")
-                            .font(.system(size: 36))
-                            .foregroundStyle(SaneBarPalette.teal)
+                    let layout = isShort ? AnyLayout(HStackLayout(spacing: 32)) : AnyLayout(VStackLayout(spacing: 14))
+                    layout {
+                        VStack(spacing: 22) {
+                            VStack(spacing: 8) {
+                                Image(systemName: "lock.shield.fill")
+                                    .font(.system(size: 36))
+                                    .foregroundStyle(SaneBarPalette.teal)
 
-                        Text(firstEntry == nil ? mode.title : "Confirm Your 4-Digit PIN")
-                            .font(.system(size: 21, weight: .bold, design: .rounded))
-                            .foregroundStyle(Color.white)
-                            .multilineTextAlignment(.center)
+                                Text(firstEntry == nil ? mode.title : "Confirm Your 4-Digit PIN")
+                                    .font(.system(size: 21, weight: .bold, design: .rounded))
+                                    .foregroundStyle(Color.white)
+                                    .multilineTextAlignment(.center)
 
-                        Text(firstEntry == nil ? mode.subtitle : "Enter the same 4 digits one more time.")
-                            .font(.system(size: 14))
-                            .foregroundStyle(Color.white)
-                            .multilineTextAlignment(.center)
-                    }
+                                // The taller of the two lines holds the space, so the keys stay put between the two steps.
+                                ZStack(alignment: .top) {
+                                    subtitleLine(mode.subtitle).hidden()
+                                    subtitleLine(firstEntry == nil ? mode.subtitle : "Enter the same 4 digits one more time.")
+                                }
+                            }
 
-                    HStack(spacing: 18) {
-                        ForEach(0..<4, id: \.self) { index in
-                            Circle()
-                                .fill(index < entry.count ? SaneBarPalette.teal : Color.white.opacity(0.18))
-                                .frame(width: 16, height: 16)
-                                .overlay(
-                                    Circle()
-                                        .stroke(SaneBarPalette.teal.opacity(0.6), lineWidth: 1.5)
-                                )
-                                .scaleEffect(index < entry.count ? 1.12 : 1.0)
-                                .animation(.spring(response: 0.2, dampingFraction: 0.7), value: entry.count)
+                            VStack(spacing: 6) {
+                                HStack(spacing: 18) {
+                                    ForEach(0..<4, id: \.self) { index in
+                                        Circle()
+                                            .fill(index < entry.count ? SaneBarPalette.teal : Color.white.opacity(0.18))
+                                            .frame(width: 16, height: 16)
+                                            .overlay(
+                                                Circle()
+                                                    .stroke(SaneBarPalette.teal.opacity(0.6), lineWidth: 1.5)
+                                            )
+                                            .scaleEffect(index < entry.count ? 1.12 : 1.0)
+                                            .animation(.spring(response: 0.2, dampingFraction: 0.7), value: entry.count)
+                                    }
+                                }
+                                .padding(.vertical, 6)
+
+                                Group {
+                                    if isPaused {
+                                        Text("Too many wrong PINs. Try again in \(KidsLockPINManager.formatPauseDuration(pauseRemaining)).")
+                                    } else {
+                                        Text(errorMessage ?? " ")
+                                    }
+                                }
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(SaneBarPalette.teal)
+                                .multilineTextAlignment(.center)
+                                .frame(minHeight: 36)
+                                .transition(.opacity)
+                            }
                         }
-                    }
-                    .padding(.vertical, 6)
+                        .frame(maxWidth: .infinity)
 
-                    if isPaused {
-                        Text("Too many wrong PINs. Try again in \(KidsLockPINManager.formatPauseDuration(pauseRemaining)).")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(SaneBarPalette.teal)
-                            .multilineTextAlignment(.center)
-                            .transition(.opacity)
-                    } else if let errorMessage {
-                        Text(errorMessage)
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(SaneBarPalette.teal)
-                            .multilineTextAlignment(.center)
-                            .transition(.opacity)
-                    } else {
-                        Text(" ").font(.system(size: 13))
-                    }
-
-                    VStack(spacing: 12) {
-                        ForEach(rows, id: \.self) { row in
-                            HStack(spacing: 18) {
-                                ForEach(row, id: \.self) { key in
-                                    keyButton(key, disabled: isPaused)
+                        VStack(spacing: isShort ? 8 : 12) {
+                            ForEach(rows, id: \.self) { row in
+                                HStack(spacing: 18) {
+                                    ForEach(row, id: \.self) { key in
+                                        keyButton(key, disabled: isPaused)
+                                    }
                                 }
                             }
                         }
                     }
-                    Spacer(minLength: 8)
+                    // Built into a pane, the pad sits in the middle of its card, so the space above and below matches.
+                    if !embedded { Spacer(minLength: 8) }
                 }
-                .padding(24)
+                .padding(isShort ? 16 : 24)
             }
         }
-        .frame(minWidth: 340, minHeight: 470)
+        .frame(minWidth: 340, minHeight: isShort ? nil : 470)
+    }
+
+    private func subtitleLine(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 14))
+            .foregroundStyle(Color.white)
+            .multilineTextAlignment(.center)
+            // On a small iPhone the sheet is tight and the line was cut short instead of wrapping.
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder

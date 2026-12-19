@@ -12,6 +12,7 @@
 		040A312CC9618D1A47275F3E /* PINPadSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5A7343D79B4D02FB9F596D /* PINPadSheet.swift */; };
 		04F5A22B4D2A724D61CF06E2 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */; };
 		05C90C4971C2D41E0301E435 /* rules.json in Resources */ = {isa = PBXBuildFile; fileRef = AE7C7A6ADA38561BA0607559 /* rules.json */; };
+		073DF5E5C5A4606A78304F2C /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		08DFCBD6E03A4819010F8A32 /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 4C84DF40BC844330E3BC5B11 /* lib */; };
 		0D0B907D80D15DA7ABF63F87 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = F17F5A78A727AFFA1486B6B9 /* popup.css */; };
 		0D825B74992BF3AEC28B2700 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */; };
@@ -26,6 +27,7 @@
 		1FEE3AA9C4FF4B9C96D09711 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B04B9C3A0DDD88F0F213E74F /* ContentView.swift */; };
 		22A575CE753C43572935B3DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0752D3D1CCD73101C00C78C2 /* Assets.xcassets */; };
 		253AA9AE978F6FDA1D9C0DC1 /* rules.json in Resources */ = {isa = PBXBuildFile; fileRef = AE7C7A6ADA38561BA0607559 /* rules.json */; };
+		2656D9A2E470FC942115146F /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		268D314D4DC92A3B562F3282 /* SaneBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A5579284326630D666C09 /* SaneBarStore.swift */; };
 		27955D83C3EB25D51016E251 /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
 		289FB46F89192DB2066A7F53 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = F17F5A78A727AFFA1486B6B9 /* popup.css */; };
@@ -57,6 +59,7 @@
 		59C9184222E73BC2070AEBC3 /* Setapp in Frameworks */ = {isa = PBXBuildFile; productRef = CF526E6D696F4014D00EDAF7 /* Setapp */; };
 		5CABCA111F2CE7FDE7DDA33B /* SaneBarUniversalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB3B78427EAB2735705F986 /* SaneBarUniversalApp.swift */; };
 		615A86372185FEC7B434CA20 /* SaneBarTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B6DA8C70CBF5DCFA26DAAC /* SaneBarTheme.swift */; };
+		62AF6F25CD0FF7BD86CE6B8F /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		66C24DBFFCEA9A2F29EF9B98 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */; };
 		68F93430B0E8F63F1F912642 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B04B9C3A0DDD88F0F213E74F /* ContentView.swift */; };
 		6D856D8DA88D9FFA8FC3D247 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5715CF0BB14DF050F8E1395C /* OnboardingView.swift */; };
@@ -64,6 +67,7 @@
 		6EB7446F127E9CC48E6F7635 /* SaneBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A5579284326630D666C09 /* SaneBarStore.swift */; };
 		73CC2DBF449E9BA2BC3929DD /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = D6AB16C548A66F9DEB588EAE /* content.js */; };
 		74D7B7EE25667950F976D47B /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 8B32B042EA1D3EEE884B1E9C /* manifest.json */; };
+		75842B10DB77C47BC0A0EF3B /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		77C3DA324BC569DCAD95A6D9 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = F8969C8C3D83A79792265EF1 /* popup.html */; };
 		802C8C8C546706508445A4B2 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */; };
 		8360113B50937F93D8BBAD36 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 25CA7756A3A1EE8AFDE3FE28 /* PrivacyInfo.xcprivacy */; };
@@ -81,6 +85,7 @@
 		A3879DABF005D9779C42A14D /* SetappIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E62E967D54B1162E94C033F /* SetappIntegration.swift */; };
 		A47A4F8F67D333935B4DA1FC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 49AD837B4A85821F8C05833D /* PrivacyInfo.xcprivacy */; };
 		A6F803EEB030899BC7679F40 /* KidsLockKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = E782406ADBB2BC950834D688 /* KidsLockKeychain.swift */; };
+		A7BB6DDE78DD5CC89178EDDA /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		A7D7ED325A3BFF72C80A682B /* SaneBarSafariBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */; };
 		A8B2B6F65DA6214298B3AA49 /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
 		AB3135D6016F6C404955473C /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = D6AB16C548A66F9DEB588EAE /* content.js */; };
@@ -90,6 +95,7 @@
 		BAA6E31206CB242C7159D8EC /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = F8969C8C3D83A79792265EF1 /* popup.html */; };
 		BE7651DDEE531390714FA6E4 /* SaneBarTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B6DA8C70CBF5DCFA26DAAC /* SaneBarTheme.swift */; };
 		C2B2AC365F28D815E4C84098 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = D6931DC5652F4D9F38214FFE /* popup.js */; };
+		C3C8362D9A006B830F9420CE /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		C68697CBDE93A280260482DD /* SaneBarSafariBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */; };
 		C775A78FF0750C1D689146F6 /* SaneBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A5579284326630D666C09 /* SaneBarStore.swift */; };
 		C7D75835BF6A5D53167E67CC /* PINPadSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5A7343D79B4D02FB9F596D /* PINPadSheet.swift */; };
@@ -101,6 +107,7 @@
 		D16043B1720FD0618632BC2B /* ContentView+iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5F4AF752900676908432B5 /* ContentView+iOS.swift */; };
 		D7CA065B1F131D151427A2A3 /* ContentView+iPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0D82620531C59BD947412B /* ContentView+iPad.swift */; };
 		DB5EFE132858FA15EF5A1AFB /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 4C84DF40BC844330E3BC5B11 /* lib */; };
+		DB6A23E16F5FFDC1EE426DCC /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		DBCF2DF3294C9154D1F03F56 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = F8969C8C3D83A79792265EF1 /* popup.html */; };
 		DDBDBDDAE392C7969657D9FA /* SaneBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A5579284326630D666C09 /* SaneBarStore.swift */; };
 		DF8716EB762FE0D9C1760DF7 /* SaneBarUniversalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB3B78427EAB2735705F986 /* SaneBarUniversalApp.swift */; };
@@ -186,6 +193,7 @@
 		0B4CC3E84F0167CDF3EA24C3 /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = SafariExtension/Resources/images; sourceTree = SOURCE_ROOT; };
 		2379A7A7D501E20C3C6A48B1 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
 		25CA7756A3A1EE8AFDE3FE28 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitWhileSheetOpen.swift; sourceTree = "<group>"; };
 		49AD837B4A85821F8C05833D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4BBE4A2BE657A5FA805CF4B6 /* SaneBarSafariExtensionSetapp.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SaneBarSafariExtensionSetapp.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C84DF40BC844330E3BC5B11 /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = SafariExtension/Resources/lib; sourceTree = SOURCE_ROOT; };
@@ -239,6 +247,7 @@
 				E782406ADBB2BC950834D688 /* KidsLockKeychain.swift */,
 				783273797B35E586DDD9B566 /* LegacyLoginItemCleanup.swift */,
 				B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */,
+				3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */,
 				6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */,
 				C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */,
 				C99A5579284326630D666C09 /* SaneBarStore.swift */,
@@ -347,6 +356,13 @@
 				67AFF893E4BCBB6A30235E67 /* SaneBarTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		"TEMP_70C5E7B2-87C0-402A-9EE5-066F48E50366" /* .claude */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = .claude;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -630,6 +646,7 @@
 				802C8C8C546706508445A4B2 /* OnboardingModel.swift in Sources */,
 				380F86738574A971C0997312 /* OnboardingView.swift in Sources */,
 				FDAFA4DB90FB0B614DCD0D90 /* PINPadSheet.swift in Sources */,
+				62AF6F25CD0FF7BD86CE6B8F /* QuitWhileSheetOpen.swift in Sources */,
 				F75F4AABE8D69A2B0B6B33D7 /* SaneBarSafariBridge.m in Sources */,
 				34AAC3639BDE127CE1D9305C /* SaneBarSettings.swift in Sources */,
 				28B7B8A86252C04652537AEC /* SaneBarStore.swift in Sources */,
@@ -646,6 +663,7 @@
 				8EF54A609AA8DCE5A6D75BC8 /* KidsLockKeychain.swift in Sources */,
 				3D6DE5B131B93B7B145C8242 /* LegacyLoginItemCleanup.swift in Sources */,
 				AEBB343F9B484AC741863D68 /* OnboardingModel.swift in Sources */,
+				A7BB6DDE78DD5CC89178EDDA /* QuitWhileSheetOpen.swift in Sources */,
 				EF2D9CA2A2FCEDB4D7955D86 /* SafariWebExtensionHandler.swift in Sources */,
 				4E5DC4FE88D428F9CBB06CAD /* SaneBarSafariBridge.m in Sources */,
 				87733FAF59AD036AA7AB1C0C /* SaneBarSettings.swift in Sources */,
@@ -660,6 +678,7 @@
 				6E8D8E4C6749B3C76D721F55 /* KidsLockKeychain.swift in Sources */,
 				370E8EB79ACEFCD90FEC0ACF /* LegacyLoginItemCleanup.swift in Sources */,
 				0D825B74992BF3AEC28B2700 /* OnboardingModel.swift in Sources */,
+				2656D9A2E470FC942115146F /* QuitWhileSheetOpen.swift in Sources */,
 				CB203B0A7D421F7C5355DEE1 /* SafariWebExtensionHandler.swift in Sources */,
 				C68697CBDE93A280260482DD /* SaneBarSafariBridge.m in Sources */,
 				A8B2B6F65DA6214298B3AA49 /* SaneBarSettings.swift in Sources */,
@@ -674,6 +693,7 @@
 				E51631EA976A99B632B5331A /* KidsLockKeychain.swift in Sources */,
 				EDD7A6FB30C8C87418BE671E /* LegacyLoginItemCleanup.swift in Sources */,
 				66C24DBFFCEA9A2F29EF9B98 /* OnboardingModel.swift in Sources */,
+				75842B10DB77C47BC0A0EF3B /* QuitWhileSheetOpen.swift in Sources */,
 				1E3FBD593E85C33C218DB168 /* SaneBarSafariBridge.m in Sources */,
 				32652D5A953F566E3472BDB3 /* SaneBarSettings.swift in Sources */,
 				6EB7446F127E9CC48E6F7635 /* SaneBarStore.swift in Sources */,
@@ -689,6 +709,7 @@
 				3E6A757E73FF50D9B444A606 /* KidsLockKeychain.swift in Sources */,
 				F6D5F2B7252AC70F81FC05F0 /* LegacyLoginItemCleanup.swift in Sources */,
 				86D1481DE4C236A3F5F84099 /* OnboardingModel.swift in Sources */,
+				DB6A23E16F5FFDC1EE426DCC /* QuitWhileSheetOpen.swift in Sources */,
 				FE4D32FE5A9EE705C39ADC58 /* SafariWebExtensionHandler.swift in Sources */,
 				CCF61BA626CE8EA994CBC8FF /* SaneBarSafariBridge.m in Sources */,
 				27955D83C3EB25D51016E251 /* SaneBarSettings.swift in Sources */,
@@ -708,6 +729,7 @@
 				04F5A22B4D2A724D61CF06E2 /* OnboardingModel.swift in Sources */,
 				0FE558BC345E619C769A3C62 /* OnboardingView.swift in Sources */,
 				040A312CC9618D1A47275F3E /* PINPadSheet.swift in Sources */,
+				073DF5E5C5A4606A78304F2C /* QuitWhileSheetOpen.swift in Sources */,
 				3E33D7012B82BEBB69D92E4E /* SaneBarSafariBridge.m in Sources */,
 				2FB1A0AB398C35231BCAB985 /* SaneBarSettings.swift in Sources */,
 				E4F8D8C593BDD608560A2364 /* SaneBarStore.swift in Sources */,
@@ -729,6 +751,7 @@
 				0295C4634ED68B2F458FAEF9 /* OnboardingModel.swift in Sources */,
 				6D856D8DA88D9FFA8FC3D247 /* OnboardingView.swift in Sources */,
 				C7D75835BF6A5D53167E67CC /* PINPadSheet.swift in Sources */,
+				C3C8362D9A006B830F9420CE /* QuitWhileSheetOpen.swift in Sources */,
 				A7D7ED325A3BFF72C80A682B /* SaneBarSafariBridge.m in Sources */,
 				EE736CCA2D88DB1B98B8F714 /* SaneBarSettings.swift in Sources */,
 				268D314D4DC92A3B562F3282 /* SaneBarStore.swift in Sources */,

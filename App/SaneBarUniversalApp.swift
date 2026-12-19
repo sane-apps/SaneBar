@@ -16,6 +16,7 @@ struct SaneBarUniversalApp: App {
             isRegistered: { SMAppService.mainApp.status == .enabled },
             unregister: { try SMAppService.mainApp.unregister() }
         )
+        QuitWhileSheetOpen.shared.install()
         #endif
     }
 

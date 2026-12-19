@@ -19,6 +19,11 @@
                     padDetail(wide: geo.size.width >= 700)
                 }
                 .background(SaneBarPalette.surface.ignoresSafeArea())
+                // Rows scroll away under this strip instead of showing through behind the clock and battery.
+                .overlay(alignment: .top) {
+                    Color.clear.frame(height: 0)
+                        .background(SaneBarPalette.surface.ignoresSafeArea(edges: .top))
+                }
             }
         }
 
@@ -94,7 +99,6 @@
                 .font(.system(size: 13, weight: .heavy))
                 .kerning(0.8)
                 .foregroundStyle(SaneBarPalette.inkMuted)
-                .padding(.horizontal, 12)
                 .padding(.top, 6)
         }
 
@@ -226,7 +230,7 @@
                     }
                 }
                 padColumns(rules(for: site).map { AnyView(padRuleCard($0)) }, wide: wide)
-                    .opacity(siteOn ? (store.isKidsLocked ? 0.65 : 1) : 0.45)
+                    .opacity(siteOn ? 1 : 0.45)
                     .disabled(!siteOn)
             }
         }
@@ -257,7 +261,6 @@
                         .foregroundStyle(SaneBarPalette.navy)
                 }
                 ruleRow(rules(for: site)[0])
-                    .opacity(store.isKidsLocked ? 0.65 : 1)
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 14)

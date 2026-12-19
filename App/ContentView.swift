@@ -241,6 +241,8 @@ struct ContentView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
                 }
+                // The switch is flexible too; without this it takes half the row and the line shrinks.
+                .layoutPriority(1)
 
                 Spacer(minLength: 6)
 
@@ -300,7 +302,7 @@ struct ContentView: View {
                 .fill(store.settings.globalEnabled ? SaneBarPalette.teal : Color.orange)
                 .frame(width: 8, height: 8)
             Text(store.isKidsLocked ? "Status: PIN Locked" : (store.settings.globalEnabled ? "Status: Active" : "Status: Paused"))
-                .font(.system(size: fs(12), weight: .bold))
+                .font(.system(size: fs(13), weight: .bold))
                 .foregroundStyle(SaneBarPalette.teal)
         }
         .padding(.horizontal, 10)
@@ -375,9 +377,9 @@ struct ContentView: View {
                                 .foregroundStyle(selected ? SaneBarPalette.teal : SaneBarPalette.navy)
                                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(SegmentButtonStyle())
                         .disabled(store.isKidsLocked)
-                        .opacity(store.isKidsLocked ? 0.55 : 1)
+                        .opacity(store.isKidsLocked && !selected ? 0.6 : 1)
                     }
                 }
                 .padding(4)
@@ -416,15 +418,15 @@ struct ContentView: View {
                 enabled: binding(\.sites.youtube.enabled)
             ) {
                 toggleRow("Hide Shorts (shelf, tab, search)", icon: "rectangle.stack.badge.minus", isOn: binding(\.sites.youtube.hideShorts))
-                Divider()
+                rowDivider
                 toggleRow("Open /shorts links in normal player", icon: "arrow.uturn.right.circle", isOn: binding(\.sites.youtube.redirectShorts))
-                Divider()
+                rowDivider
                 toggleRow("Hide Home feed", icon: "square.grid.2x2", isOn: binding(\.sites.youtube.hideHomeFeed))
-                Divider()
+                rowDivider
                 toggleRow("Hide sidebar recommendations", icon: "sidebar.right", isOn: binding(\.sites.youtube.hideSidebar))
-                Divider()
+                rowDivider
                 toggleRow("Hide end screens", icon: "rectangle.on.rectangle.slash", isOn: binding(\.sites.youtube.hideEndScreens))
-                Divider()
+                rowDivider
                 toggleRow("Hide comments", icon: "text.bubble", isOn: binding(\.sites.youtube.hideComments))
             }
 
@@ -436,25 +438,28 @@ struct ContentView: View {
                 enabled: binding(\.sites.instagram.enabled)
             ) {
                 toggleRow("Hide Reels", icon: "film.stack", isOn: binding(\.sites.instagram.hideReels))
-                Divider()
+                rowDivider
                 toggleRow("Hide Explore grid", icon: "safari", isOn: binding(\.sites.instagram.hideExplore))
-                Divider()
+                rowDivider
                 toggleRow("Hide suggested posts", icon: "sparkles", isOn: binding(\.sites.instagram.hideSuggested))
             }
 
             // Facebook, X, Reddit, LinkedIn
             sectionCard(title: "Facebook, X, Reddit & LinkedIn", icon: "globe") {
-                toggleRow("Hide Facebook Reels", icon: "play.square.stack", isOn: binding(\.sites.facebook.hideReels))
                 Divider()
-                toggleRow("Hide X \"For you\" timeline", icon: "text.alignleft", isOn: binding(\.sites.x.hideForYou))
-                Divider()
-                toggleRow("Hide Reddit home feed", icon: "list.bullet.rectangle", isOn: binding(\.sites.reddit.hideHomeFeed))
-                Divider()
-                toggleRow("Hide LinkedIn home feed", icon: "briefcase", isOn: binding(\.sites.linkedin.hideHomeFeed))
+                VStack(spacing: 10) {
+                    toggleRow("Hide Facebook Reels", icon: "play.square.stack", isOn: binding(\.sites.facebook.hideReels))
+                    rowDivider
+                    toggleRow("Hide X \"For you\" timeline", icon: "text.alignleft", isOn: binding(\.sites.x.hideForYou))
+                    rowDivider
+                    toggleRow("Hide Reddit home feed", icon: "list.bullet.rectangle", isOn: binding(\.sites.reddit.hideHomeFeed))
+                    rowDivider
+                    toggleRow("Hide LinkedIn home feed", icon: "briefcase", isOn: binding(\.sites.linkedin.hideHomeFeed))
+                }
             }
 
             Text("Saved on this device · Zero tracking · Ruleset \(SaneBarSettings.rulesetVersion)")
-                .font(.system(size: fs(12.5), weight: .medium))
+                .font(.system(size: fs(13), weight: .medium))
                 .foregroundStyle(SaneBarPalette.inkMuted)
                 .padding(.top, 4)
         }
@@ -464,7 +469,7 @@ struct ContentView: View {
         HStack(spacing: 12) {
             Image(systemName: "lock.fill")
                 .foregroundStyle(SaneBarPalette.teal)
-            Text("Kids Lock is ON. Unlock with your 4-digit PIN to change switches.")
+            Text("Kids Lock is ON. Unlock with your 4\u{2011}digit PIN to change switches.")
                 .font(.system(size: fs(13.5), weight: .semibold))
                 .foregroundStyle(Color.white)
             Spacer()
@@ -498,7 +503,7 @@ struct ContentView: View {
                         Text(store.isKidsLocked ? "Kids Lock is Active" : "Kids Lock is Off")
                             .font(.system(size: fs(20), weight: .heavy, design: .rounded))
                             .foregroundStyle(Color.white)
-                        Text("Protect your toggles with a 4-digit PIN stored in your device Keychain.")
+                        Text("Protect your toggles with a 4\u{2011}digit PIN stored in your device Keychain.")
                             .font(.system(size: fs(14)))
                             .foregroundStyle(Color.white)
                     }
@@ -578,17 +583,17 @@ struct ContentView: View {
                 title: "Remove the standalone YouTube app",
                 detail: "Touch and hold the YouTube icon on your child's iPad or iPhone, then tap Remove App."
             )
-            Divider()
+            stepDivider
             guideStep(
                 number: 2,
                 title: "Lock App Store installs in Screen Time",
-                detail: "Open Settings > Screen Time > Content & Privacy Restrictions > App Store Purchases > Installing Apps > Don't Allow."
+                detail: "Open Settings\u{00A0}> Screen Time\u{00A0}> Content & Privacy Restrictions\u{00A0}> App Store Purchases\u{00A0}> Installing Apps\u{00A0}> Don't Allow."
             )
-            Divider()
+            stepDivider
             guideStep(
                 number: 3,
                 title: "Add youtube.com to the Home Screen",
-                detail: "Open youtube.com in Safari, tap Share > Add to Home Screen, and turn Kids Lock ON above."
+                detail: "Open youtube.com in Safari, tap Share\u{00A0}> Add to Home Screen, and turn Kids Lock ON above."
             )
         }
     }
@@ -600,7 +605,7 @@ struct ContentView: View {
         VStack(spacing: 18) {
             sectionCard(title: "Enable SaneBar in Safari", icon: "safari.fill") {
                 #if os(macOS)
-                HStack {
+                HStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(store.safariExtensionState == .enabled ? "Safari extension is enabled" : "Turn on SaneBar in Safari Settings")
                             .font(.system(size: fs(15), weight: .bold))
@@ -608,8 +613,9 @@ struct ContentView: View {
                         Text("Open Safari Extensions, check SaneBar, and click Always Allow on the 6 supported sites.")
                             .font(.system(size: fs(13.5)))
                             .foregroundStyle(SaneBarPalette.inkMuted)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    Spacer()
+                    Spacer(minLength: 0)
                     Button("Open Safari Settings") {
                         store.openSafariExtensionPreferences()
                     }
@@ -620,20 +626,21 @@ struct ContentView: View {
                     .foregroundStyle(SaneBarPalette.teal)
                     .clipShape(Capsule())
                     .buttonStyle(.plain)
+                    .fixedSize()
                 }
                 #else
                 guideStep(
                     number: 1,
                     title: "Open the Settings app",
-                    detail: "Tap Apps > Safari > Extensions > SaneBar."
+                    detail: "Tap Apps\u{00A0}> Safari\u{00A0}> Extensions\u{00A0}> SaneBar."
                 )
-                Divider()
+                stepDivider
                 guideStep(
                     number: 2,
                     title: "Switch Allow Extension ON",
                     detail: "Set youtube.com, instagram.com, facebook.com, x.com, reddit.com, and linkedin.com to Allow."
                 )
-                Divider()
+                stepDivider
                 guideStep(
                     number: 3,
                     title: "Open Safari and enjoy the calm",
@@ -658,6 +665,17 @@ struct ContentView: View {
                 .foregroundStyle(SaneBarPalette.tealLink)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
+                // The finger-sized row reaches into the card's own margins instead of adding empty space.
+                .padding(.vertical, -12)
+                #else
+                // Same shape as the "Open Safari Settings" button on this page.
+                .padding(.horizontal, 16)
+                .padding(.vertical, 9)
+                .background(SaneBarPalette.surface)
+                .foregroundStyle(SaneBarPalette.navy)
+                .clipShape(Capsule())
+                .overlay(Capsule().stroke(SaneBarPalette.border, lineWidth: 1))
+                .buttonStyle(.plain)
                 #endif
                 .accessibilityIdentifier("setup.showGuide")
         }
@@ -678,7 +696,7 @@ struct ContentView: View {
     /// Setapp handles payment, so the Setapp build names no price or purchase.
     static let aboutLine = "Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code."
     #else
-    static let aboutLine = "One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100% Transparent Code."
+    static let aboutLine = "One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100%\u{00A0}Transparent Code."
     #endif
 
     var privacyAboutCard: some View {
@@ -711,10 +729,12 @@ struct ContentView: View {
         @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
+            HStack(spacing: 10) {
                 Image(systemName: icon)
-                    .font(.system(size: fs(15), weight: .bold))
+                    .font(.system(size: fs(16), weight: .bold))
+                    .symbolRenderingMode(.monochrome)
                     .foregroundStyle(SaneBarPalette.navy)
+                    .frame(width: fs(24))
                 Text(title)
                     .font(.system(size: fs(16), weight: .bold, design: .rounded))
                     .foregroundStyle(SaneBarPalette.navy)
@@ -744,13 +764,13 @@ struct ContentView: View {
                     Image(systemName: icon)
                         .font(.system(size: fs(16), weight: .bold))
                         .foregroundStyle(SaneBarPalette.navy)
-                        .frame(width: 24)
+                        .frame(width: fs(24))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
                             .font(.system(size: fs(16), weight: .bold, design: .rounded))
                             .foregroundStyle(SaneBarPalette.navy)
                         Text(subtitle)
-                            .font(.system(size: fs(12.5)))
+                            .font(.system(size: fs(13)))
                             .foregroundStyle(SaneBarPalette.inkMuted)
                     }
                 }
@@ -762,7 +782,6 @@ struct ContentView: View {
                 VStack(spacing: 10) {
                     content()
                 }
-                .opacity(store.isKidsLocked ? 0.65 : 1.0)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -781,7 +800,7 @@ struct ContentView: View {
                 Image(systemName: icon)
                     .font(.system(size: fs(14), weight: .semibold))
                     .foregroundStyle(SaneBarPalette.tealLink)
-                    .frame(width: 22)
+                    .frame(width: fs(24))
                 Text(label)
                     .font(.system(size: fs(14.5), weight: .medium))
                     .foregroundStyle(SaneBarPalette.navy)
@@ -794,7 +813,7 @@ struct ContentView: View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(label)
-                    .font(.system(size: fs(12), weight: .semibold))
+                    .font(.system(size: fs(13), weight: .semibold))
                     .foregroundStyle(SaneBarPalette.inkMuted)
                 Text(FocusSchedule.formatTime(hour.wrappedValue, 0))
                     .font(.system(size: fs(14), weight: .bold))
@@ -811,6 +830,15 @@ struct ContentView: View {
         .padding(.vertical, 8)
         .background(SaneBarPalette.surface)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+
+    /// Lines between rows start under the words, not under the icon.
+    var rowDivider: some View {
+        Divider().padding(.leading, fs(24) + 10)
+    }
+
+    var stepDivider: some View {
+        Divider().padding(.leading, 28 + 12)
     }
 
     func guideStep(number: Int, title: String, detail: String) -> some View {
@@ -842,5 +870,14 @@ struct ContentView: View {
                 }
             }
         )
+    }
+}
+
+/// The plain style fades a locked control, which would grey out the schedule in force.
+private struct SegmentButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.75 : 1)
     }
 }

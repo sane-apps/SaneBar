@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Testing
 
@@ -668,5 +669,34 @@ struct SaneBarUniversalTests {
         #expect(store.safariExtensionState == .enabled)
         store.applySafariExtensionQuery(FakeSafariQuery.on.answer)
         #expect(store.safariExtensionState == .enabled)
+    }
+}
+
+/// Stands in for an open sheet, so the test puts nothing on screen.
+@MainActor
+private final class OpenSheet: NSWindow {
+    override var isSheet: Bool { true }
+}
+
+@MainActor
+struct QuitWhileSheetOpenTests {
+    @Test("Quit works while a sheet or question is open, even after macOS blocks it again")
+    func sheetDoesNotBlockQuit() {
+        QuitWhileSheetOpen.shared.install()
+        let sheet = OpenSheet()
+        for _ in 1 ... 2 {
+            sheet.preventsApplicationTerminationWhenModal = true
+            NotificationCenter.default.post(name: NSWindow.didUpdateNotification, object: sheet)
+            #expect(!sheet.preventsApplicationTerminationWhenModal)
+        }
+    }
+
+    @Test("Ordinary windows are left alone")
+    func ordinaryWindowIsLeftAlone() {
+        QuitWhileSheetOpen.shared.install()
+        let window = NSWindow()
+        window.preventsApplicationTerminationWhenModal = true
+        NotificationCenter.default.post(name: NSWindow.didUpdateNotification, object: window)
+        #expect(window.preventsApplicationTerminationWhenModal)
     }
 }

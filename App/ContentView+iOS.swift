@@ -175,7 +175,7 @@
         /// for the iPad sidebar, which is too narrow for both side by side.
         @ViewBuilder func extensionOffBanner(stacked: Bool) -> some View {
             if store.safariExtensionState == .disabled {
-                let message = HStack(alignment: .top, spacing: 10) {
+                let message = HStack(spacing: 10) {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(SaneBarPalette.teal)
                     Text("Safari extension is turned off. Turn it on once to bar Shorts and Reels.")
@@ -236,7 +236,8 @@
                 VStack(spacing: 14) { content() }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 16)
-                    .frame(maxWidth: 640)
+                    // Wide enough that on an iPhone on its side the cards line up with the header above them.
+                    .frame(maxWidth: 840)
                     .frame(maxWidth: .infinity)
             }
             .background(SaneBarPalette.surface)
@@ -265,7 +266,7 @@
             .padding(.top, 8)
             .padding(.bottom, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(SaneBarPalette.navyGradient.ignoresSafeArea(edges: .top))
+            .background(SaneBarPalette.navyGradient.ignoresSafeArea(edges: [.top, .horizontal]))
         }
 
         var phoneTitle: some View {
@@ -282,7 +283,12 @@
         }
 
         var savedFootnote: some View {
-            Text("Saved on this device · Zero tracking · Ruleset \(SaneBarSettings.rulesetVersion)")
+            // One line where it fits; on a narrow iPhone it breaks before "Ruleset", never in the middle of it.
+            ViewThatFits(in: .horizontal) {
+                Text("Saved on this device · Zero tracking · Ruleset \(SaneBarSettings.rulesetVersion)")
+                    .lineLimit(1)
+                Text("Saved on this device · Zero tracking\nRuleset \(SaneBarSettings.rulesetVersion)")
+            }
                 .font(.system(size: fs(13), weight: .medium))
                 .foregroundStyle(SaneBarPalette.inkMuted)
                 .multilineTextAlignment(.center)
@@ -310,7 +316,7 @@
                                 )
                         }
                         .buttonStyle(.plain)
-                        .opacity(store.isKidsLocked ? 0.55 : 1)
+                        .opacity(store.isKidsLocked && !selected ? 0.6 : 1)
                         .accessibilityAddTraits(selected ? .isSelected : [])
                         .accessibilityIdentifier("schedule.\(mode.rawValue)")
                     }
@@ -343,11 +349,11 @@
                             if isOpen { expandedSites.remove(site) } else { expandedSites.insert(site) }
                         }
                     } label: {
-                        HStack(spacing: 12) {
+                        HStack(spacing: 10) {
                             Image(systemName: site.icon)
                                 .font(.system(size: 17, weight: .bold))
                                 .foregroundStyle(SaneBarPalette.navy)
-                                .frame(width: 28)
+                                .frame(width: 24)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(site.title)
                                     .font(.system(size: 17, weight: .bold, design: .rounded))
@@ -380,10 +386,10 @@
                         .accessibilityLabel(opens ? site.title : siteRules[0].label)
                         .accessibilityIdentifier("site.\(site.rawValue).toggle")
                 }
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 18)
 
                 if opens, isOpen {
-                    Divider().padding(.horizontal, 14)
+                    Divider().padding(.horizontal, 18)
                     VStack(spacing: 0) {
                         if let keeps = site.keeps {
                             Text(keeps)
@@ -393,13 +399,13 @@
                                 .padding(.top, 10)
                         }
                         ForEach(Array(siteRules.enumerated()), id: \.element.id) { index, rule in
-                            if index > 0 { Divider() }
+                            if index > 0 { rowDivider }
                             ruleRow(rule)
                         }
                     }
-                    .padding(.horizontal, 14)
+                    .padding(.horizontal, 18)
                     .padding(.bottom, 4)
-                    .opacity(siteOn ? (store.isKidsLocked ? 0.65 : 1) : 0.45)
+                    .opacity(siteOn ? 1 : 0.45)
                     .disabled(!siteOn)
                 }
             }
@@ -429,6 +435,8 @@
                                 .foregroundStyle(SaneBarPalette.inkMuted)
                         }
                     }
+                    // Keeps a wrapped label off the line above and below it.
+                    .padding(.vertical, 8)
                 }
             }
             .toggleStyle(switchStyle)
@@ -466,7 +474,7 @@
                         Text(store.isKidsLocked ? "Kids Lock is Active" : "Kids Lock is Off")
                             .font(.system(size: fs(20), weight: .heavy, design: .rounded))
                             .foregroundStyle(Color.white)
-                        Text("Protect your toggles with a 4-digit PIN stored in your device Keychain.")
+                        Text("Protect your toggles with a 4\u{2011}digit PIN stored in your device Keychain.")
                             .font(.system(size: fs(14)))
                             .foregroundStyle(Color.white)
                             .fixedSize(horizontal: false, vertical: true)
@@ -511,15 +519,15 @@
                 guideStep(
                     number: 1,
                     title: "Open the Settings app",
-                    detail: "Tap Apps > Safari > Extensions > SaneBar."
+                    detail: "Tap Apps\u{00A0}> Safari\u{00A0}> Extensions\u{00A0}> SaneBar."
                 )
-                Divider()
+                stepDivider
                 guideStep(
                     number: 2,
                     title: "Switch Allow Extension ON",
                     detail: "Set youtube.com, instagram.com, facebook.com, x.com, reddit.com, and linkedin.com to Allow."
                 )
-                Divider()
+                stepDivider
                 guideStep(
                     number: 3,
                     title: "Open Safari and enjoy the calm",

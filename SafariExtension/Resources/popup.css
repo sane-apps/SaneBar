@@ -23,19 +23,15 @@ body {
   line-height: 1.45;
 }
 
+/* Logo, name and status share a line; the site name has the full width under them, so it never wraps. */
 .sb-header {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
+  gap: 6px 10px;
   padding: 14px 16px;
   background: linear-gradient(145deg, #0C0D22 0%, #162248 100%);
   color: #FFFFFF;
-}
-
-.sb-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
 }
 
 .sb-logo {
@@ -52,16 +48,17 @@ h1 {
 }
 
 .sb-sub {
-  margin: 1px 0 0;
+  grid-column: 1 / -1;
+  margin: 0;
   color: var(--teal);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .sb-pill {
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   background: rgba(98, 248, 255, 0.16);
   color: var(--teal);
@@ -77,12 +74,12 @@ h1 {
 
 .sb-banner {
   margin: 12px 14px 0;
-  padding: 9px 12px;
+  padding: 9px 14px;
   border-radius: 10px;
   background: var(--navy);
   color: #FFFFFF;
-  border-left: 3px solid var(--teal);
-  font-size: 12px;
+  border: 1px solid var(--teal);
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -96,12 +93,15 @@ h1 {
 
 .sb-schedule {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  font-size: 12.5px;
+  gap: 0 12px;
+  font-size: 13px;
 }
 
 .sb-schedule strong {
+  white-space: nowrap;
   color: var(--navy);
 }
 
@@ -110,7 +110,7 @@ h1 {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 5.5px 0;
+  padding: 6px 0;
 }
 
 .sb-row + .sb-row {
@@ -121,6 +121,7 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   width: 100%;
   cursor: pointer;
   font-weight: 500;
@@ -131,6 +132,7 @@ h1 {
   appearance: none;
   -webkit-appearance: none;
   position: relative;
+  margin: 2px 0;
   width: 42px;
   height: 24px;
   border-radius: 999px;
@@ -170,7 +172,7 @@ h1 {
 .sb-footer {
   text-align: center;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   padding: 0 14px 12px;
 }
 
