@@ -81,7 +81,7 @@ appstore:
     submission: omit
   retired_product_ids:
     - com.sanebar.app.pro.unlock
-  name: "SaneBar: Calm Safari Feeds"
+  name: "SaneBar"
   category: public.app-category.productivity
   age_rating: "4+"
   age_rating_declaration:
@@ -170,7 +170,7 @@ appstore:
       subline: PIN lock and Focus Hours
   metadata:
     macos:
-      subtitle: "Calm feeds in Safari"
+      subtitle: "Hide Shorts, Reels and feeds"
       promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on your Mac. No subscription, no account, no tracking."
       description: |-
         Open YouTube for one video, not forty minutes of Shorts.
@@ -201,7 +201,7 @@ appstore:
       support_url: "https://sanebar.com/support"
       marketing_url: "https://sanebar.com"
     ios:
-      subtitle: "Bar the Feed. Keep the video."
+      subtitle: "Hide Shorts, Reels and feeds"
       promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on iPhone and iPad. Keep the videos you came for. $4.99 once. No subscription, no account, no tracking."
       description: |-
         Dave opened YouTube for one video.
