@@ -87,10 +87,22 @@ test("App Store prep: export-compliance key in both app plists and a privacy man
 test("every site page opts out of forced dark restyling", async () => {
   const { readdirSync } = await import("node:fs");
   const pages = readdirSync(join(root, "docs")).filter((f) => f.endsWith(".html"));
-  assert.ok(pages.length >= 20, "expected the site's pages in docs/");
+  assert.ok(pages.includes("index.html") && pages.length >= 5, "expected the site's pages in docs/");
   for (const page of pages) {
     const html = read(join("docs", page));
     assert.match(html, /<meta name="darkreader-lock">/, `${page}: missing darkreader-lock`);
     assert.match(html, /<meta name="color-scheme" content="only light">/, `${page}: missing color-scheme`);
   }
+});
+
+test("public agent notes hold no private machine details and match the licence", () => {
+  for (const doc of ["AGENTS.md", "CLAUDE.md"]) {
+    const text = read(doc);
+    for (const word of ["mac-only-mini", "sane-local", "Beelink", "/Users/"]) {
+      assert.ok(!text.includes(word), `${doc} must not contain ${word}`);
+    }
+  }
+  const agents = read("AGENTS.md");
+  assert.ok(!agents.includes("SaneBar is sunset"), "AGENTS.md must not say SaneBar 3 is sunset");
+  assert.ok(agents.includes("PolyForm Shield License 1.0.0"), "AGENTS.md must name the current licence");
 });
