@@ -51,7 +51,6 @@
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
-                        padSidebarLabel("Focus Schedule")
                         focusScheduleGrid
                             .padding(.bottom, 10)
 

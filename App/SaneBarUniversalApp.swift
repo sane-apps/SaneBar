@@ -6,11 +6,10 @@ import ServiceManagement
 @main
 struct SaneBarUniversalApp: App {
     @State private var store = SaneBarStore()
+    @State private var entitlementManager = SaneBarEntitlementManager()
 
     init() {
         #if os(macOS)
-        // The retired menu-bar app shared this bundle ID and could open itself at login.
-        // macOS keeps that setting by bundle ID, so remove it once: this app has nothing to do at login.
         LegacyLoginItemCleanup.runOnce(
             defaults: .standard,
             isRegistered: { SMAppService.mainApp.status == .enabled },
@@ -22,13 +21,25 @@ struct SaneBarUniversalApp: App {
 
     var body: some Scene {
         WindowGroup("SaneBar") {
-            ContentView(store: store)
+            ContentView(store: store, entitlementManager: entitlementManager)
                 #if os(macOS)
                 .frame(minWidth: 560, idealWidth: 680, minHeight: 620, idealHeight: 760)
                 #endif
         }
         #if os(macOS)
         .defaultSize(width: 680, height: 760)
+        .commands {
+            CommandGroup(replacing: .help) {
+                #if !SETAPP
+                Button("Rate SaneBar on the App Store…") {
+                    ReviewPromptManager.shared.openAppStoreReviewPage()
+                }
+                Divider()
+                #endif
+                Link("Guides & Help", destination: URL(string: "https://sanebar.com/articles.html")!)
+                Link("Email Support", destination: URL(string: "mailto:hi@saneapps.com")!)
+            }
+        }
         #endif
     }
 }

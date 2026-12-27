@@ -55,12 +55,14 @@ private enum DebugTabBridge {
 
 struct ContentView: View {
     @Bindable var store: SaneBarStore
+    @Bindable var entitlementManager: SaneBarEntitlementManager
     @State var selectedTab: SaneBarTab = .sites
     @State var activePINMode: PINPadMode?
     let onboardingOptions = OnboardingLaunchOptions(arguments: ProcessInfo.processInfo.arguments)
     @State var showingOnboarding: Bool
-    /// iPhone and iPad only: the site whose switches the iPad shows first, the site rows the iPhone
-    /// has opened, and whether the iPad's built-in PIN pad is asking for the PIN in order to remove it.
+    #if !SETAPP
+    @State var showingPaywall: Bool = false
+    #endif
     #if os(iOS)
     @State var selectedSite: SaneBarSite = .youtube
     @State var expandedSites: Set<SaneBarSite> = []
@@ -69,8 +71,9 @@ struct ContentView: View {
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.scenePhase) var scenePhase
 
-    init(store: SaneBarStore) {
+    init(store: SaneBarStore, entitlementManager: SaneBarEntitlementManager) {
         self.store = store
+        self.entitlementManager = entitlementManager
         let options = OnboardingLaunchOptions(arguments: ProcessInfo.processInfo.arguments)
         _showingOnboarding = State(initialValue: OnboardingProgress.shouldShow(
             defaults: SaneBarSharedStorage.defaults(), options: options
@@ -108,9 +111,13 @@ struct ContentView: View {
             #if DEBUG
             DebugTabBridge.installOnce()
             #endif
-            // Setapp build: opening the main window counts as use; first launch after an update shows Setapp's release notes.
             SetappIntegration.mainWindowOpened()
             store.refreshSafariExtensionState()
+            #if !SETAPP
+            if store.safariExtensionState == .enabled && store.settings.globalEnabled {
+                ReviewPromptManager.shared.recordSuccessfulUse()
+            }
+            #endif
             #if DEBUG
             if let requested = ProcessInfo.processInfo.environment["SANEBAR_START_TAB"],
                let tab = SaneBarTab(rawValue: requested) {
@@ -130,6 +137,11 @@ struct ContentView: View {
             .presentationDragIndicator(.visible)
             #endif
         }
+        #if !SETAPP
+        .sheet(isPresented: $showingPaywall) {
+            PaywallView(entitlementManager: entitlementManager)
+        }
+        #endif
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: DebugTabBridge.notification)) { note in
             guard let raw = note.object as? String else { return }
@@ -219,6 +231,20 @@ struct ContentView: View {
         case .removePIN:
             return store.attemptRemoveKidsLockPIN(verifyingCurrentPIN: pin)
         }
+    }
+
+    var isPro: Bool {
+        entitlementManager.isPro
+    }
+
+    func requirePro(for feature: ProFeature, then action: () -> Void) {
+        #if !SETAPP
+        guard entitlementManager.canUseFeature(feature) else {
+            showingPaywall = true
+            return
+        }
+        #endif
+        action()
     }
 
     // MARK: - Top Protective Status Bar (always clear at a glance)
@@ -370,12 +396,14 @@ struct ContentView: View {
             }
 
             // Focus Schedule Card
-            sectionCard(title: "Focus Schedule", icon: "clock.fill") {
+            proSectionCard(title: "Focus Schedule", icon: "clock.fill", feature: .focusSchedule) {
                 HStack(spacing: 6) {
                     ForEach(FocusScheduleMode.allCases) { mode in
                         let selected = store.settings.focusSchedule.mode == mode
                         Button {
-                            _ = store.mutate { $0.focusSchedule.mode = mode }
+                            requirePro(for: .focusSchedule) {
+                                _ = store.mutate { $0.focusSchedule.mode = mode }
+                            }
                         } label: {
                             Text(mode.title)
                                 .font(.system(size: fs(13.5), weight: selected ? .bold : .semibold))
@@ -386,8 +414,8 @@ struct ContentView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }
                         .buttonStyle(SegmentButtonStyle())
-                        .disabled(store.isKidsLocked)
-                        .opacity(store.isKidsLocked && !selected ? 0.6 : 1)
+                        .disabled(store.isKidsLocked || !isPro)
+                        .opacity((store.isKidsLocked || !isPro) && !selected ? 0.6 : 1)
                     }
                 }
                 .padding(4)
@@ -429,13 +457,13 @@ struct ContentView: View {
                 rowDivider
                 toggleRow("Open /shorts links in normal player", icon: "arrow.uturn.right.circle", isOn: binding(\.sites.youtube.redirectShorts))
                 rowDivider
-                toggleRow("Hide Home feed", icon: "square.grid.2x2", isOn: binding(\.sites.youtube.hideHomeFeed))
+                proToggleRow("Hide Home feed", icon: "square.grid.2x2", feature: .youtubeHomeFeed, isOn: binding(\.sites.youtube.hideHomeFeed))
                 rowDivider
-                toggleRow("Hide sidebar recommendations", icon: "sidebar.right", isOn: binding(\.sites.youtube.hideSidebar))
+                proToggleRow("Hide sidebar recommendations", icon: "sidebar.right", feature: .youtubeSidebar, isOn: binding(\.sites.youtube.hideSidebar))
                 rowDivider
-                toggleRow("Hide end screens", icon: "rectangle.on.rectangle.slash", isOn: binding(\.sites.youtube.hideEndScreens))
+                proToggleRow("Hide end screens", icon: "rectangle.on.rectangle.slash", feature: .youtubeEndScreens, isOn: binding(\.sites.youtube.hideEndScreens))
                 rowDivider
-                toggleRow("Hide comments", icon: "text.bubble", isOn: binding(\.sites.youtube.hideComments))
+                proToggleRow("Hide comments", icon: "text.bubble", feature: .youtubeComments, isOn: binding(\.sites.youtube.hideComments))
             }
 
             // Instagram
@@ -449,7 +477,7 @@ struct ContentView: View {
                 rowDivider
                 toggleRow("Hide Explore grid", icon: "safari", isOn: binding(\.sites.instagram.hideExplore))
                 rowDivider
-                toggleRow("Hide suggested posts", icon: "sparkles", isOn: binding(\.sites.instagram.hideSuggested))
+                proToggleRow("Hide suggested posts", icon: "sparkles", feature: .instagramSuggested, isOn: binding(\.sites.instagram.hideSuggested))
             }
 
             // Facebook, X, Reddit, LinkedIn
@@ -460,9 +488,9 @@ struct ContentView: View {
                     rowDivider
                     toggleRow("Hide X \"For you\" timeline", icon: "text.alignleft", isOn: binding(\.sites.x.hideForYou))
                     rowDivider
-                    toggleRow("Hide Reddit home feed", icon: "list.bullet.rectangle", isOn: binding(\.sites.reddit.hideHomeFeed))
+                    proToggleRow("Hide Reddit home feed", icon: "list.bullet.rectangle", feature: .redditHomeFeed, isOn: binding(\.sites.reddit.hideHomeFeed))
                     rowDivider
-                    toggleRow("Hide LinkedIn home feed", icon: "briefcase", isOn: binding(\.sites.linkedin.hideHomeFeed))
+                    proToggleRow("Hide LinkedIn home feed", icon: "briefcase", feature: .linkedinHomeFeed, isOn: binding(\.sites.linkedin.hideHomeFeed))
                 }
             }
 
@@ -508,9 +536,14 @@ struct ContentView: View {
                         .foregroundStyle(SaneBarPalette.teal)
 
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(store.isKidsLocked ? "Kids Lock is Active" : "Kids Lock is Off")
-                            .font(.system(size: fs(20), weight: .heavy, design: .rounded))
-                            .foregroundStyle(Color.white)
+                        HStack(spacing: 8) {
+                            Text(store.isKidsLocked ? "Kids Lock is Active" : "Kids Lock is Off")
+                                .font(.system(size: fs(20), weight: .heavy, design: .rounded))
+                                .foregroundStyle(Color.white)
+                            if !isPro {
+                                proBadge
+                            }
+                        }
                         Text("Protect your toggles with a 4\u{2011}digit PIN stored in your device Keychain.")
                             .font(.system(size: fs(14)))
                             .foregroundStyle(Color.white)
@@ -552,8 +585,10 @@ struct ContentView: View {
                         .clipShape(Capsule())
                         .buttonStyle(.plain)
                     } else {
-                        Button("Set 4-Digit Kids Lock PIN") {
-                            activePINMode = .createNew
+                        Button(isPro ? "Set 4-Digit Kids Lock PIN" : "Upgrade to Pro to Use Kids Lock") {
+                            requirePro(for: .kidsLock) {
+                                activePINMode = .createNew
+                            }
                         }
                         .font(.system(size: fs(15), weight: .bold))
                         .padding(.horizontal, 20)
@@ -759,6 +794,55 @@ struct ContentView: View {
         )
     }
 
+    func proSectionCard<Content: View>(
+        title: String,
+        icon: String,
+        feature: ProFeature,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .font(.system(size: fs(16), weight: .bold))
+                    .symbolRenderingMode(.monochrome)
+                    .foregroundStyle(SaneBarPalette.navy)
+                    .frame(width: fs(24))
+                Text(title)
+                    .font(.system(size: fs(16), weight: .bold, design: .rounded))
+                    .foregroundStyle(SaneBarPalette.navy)
+                if !isPro {
+                    proBadge
+                }
+            }
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(SaneBarPalette.canvas)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(SaneBarPalette.border, lineWidth: 1)
+        )
+        .onTapGesture {
+            if !isPro {
+                #if !SETAPP
+                showingPaywall = true
+                #endif
+            }
+        }
+    }
+
+    var proBadge: some View {
+        Text("PRO")
+            .font(.system(size: fs(10), weight: .heavy))
+            .foregroundStyle(SaneBarPalette.navyDeep)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(SaneBarPalette.teal)
+            .clipShape(Capsule())
+    }
+
     func siteSectionCard<Content: View>(
         title: String,
         subtitle: String,
@@ -815,6 +899,35 @@ struct ContentView: View {
             }
         }
         .toggleStyle(switchStyle)
+    }
+
+    func proToggleRow(_ label: String, icon: String, feature: ProFeature, isOn: Binding<Bool>) -> some View {
+        let gatedBinding = Binding<Bool>(
+            get: { isOn.wrappedValue },
+            set: { newValue in
+                requirePro(for: feature) {
+                    isOn.wrappedValue = newValue
+                }
+            }
+        )
+        return Toggle(isOn: gatedBinding) {
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .font(.system(size: fs(14), weight: .semibold))
+                    .foregroundStyle(SaneBarPalette.tealLink)
+                    .frame(width: fs(24))
+                Text(label)
+                    .font(.system(size: fs(14.5), weight: .medium))
+                    .foregroundStyle(SaneBarPalette.navy)
+                if !isPro {
+                    Spacer()
+                    proBadge
+                }
+            }
+        }
+        .toggleStyle(switchStyle)
+        .disabled(!isPro)
+        .opacity(isPro ? 1 : 0.7)
     }
 
     func hourStepper(label: String, hour: Binding<Int>) -> some View {
