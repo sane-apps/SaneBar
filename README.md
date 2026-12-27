@@ -9,10 +9,9 @@ Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and L
 [![GitHub stars](https://img.shields.io/github/stars/sane-apps/SaneBar?style=flat-square)](https://github.com/sane-apps/SaneBar/stargazers)
 [![License: PolyForm Shield 1.0.0](https://img.shields.io/badge/License-PolyForm%20Shield%201.0.0-blue.svg?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%2014%2B%20%7C%20iOS%2018%2B%20%7C%20iPadOS%2018%2B-0D7F85.svg?style=flat-square)](https://sanebar.com)
-[![Pricing](https://img.shields.io/badge/Pricing-%2414.99%20once-green.svg?style=flat-square)](https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256)
 [![Privacy: Zero Tracking](https://img.shields.io/badge/Privacy-Zero%20Tracking-success.svg?style=flat-square)](PRIVACY.md)
 
-[**Get SaneBar on the App Store**](https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256) · [sanebar.com](https://sanebar.com)
+[**Get SaneBar on the App Store · $14.99 once**](https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256) · [sanebar.com](https://sanebar.com)
 
 ---
 
