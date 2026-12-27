@@ -4,7 +4,7 @@
 
 **Bring sanity to your browser.**
 
-Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and LinkedIn feeds in Safari on Mac, iPhone, and iPad. One **$4.99** universal App Store purchase — no subscription, no account, no analytics in the App Store edition, **100% Transparent Code** (source-available under [PolyForm Shield License 1.0.0](LICENSE)).
+Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and LinkedIn feeds in Safari on Mac, iPhone, and iPad. One **$14.99** universal App Store purchase — no subscription, no account, no analytics in the App Store edition, **100% Transparent Code** (source-available under [PolyForm Shield License 1.0.0](LICENSE)).
 
 [![GitHub stars](https://img.shields.io/github/stars/sane-apps/SaneBar?style=flat-square)](https://github.com/sane-apps/SaneBar/stargazers)
 [![License: PolyForm Shield 1.0.0](https://img.shields.io/badge/License-PolyForm%20Shield%201.0.0-blue.svg?style=flat-square)](LICENSE)

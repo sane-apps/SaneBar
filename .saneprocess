@@ -109,7 +109,7 @@ appstore:
   
           SaneBar is a Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, the X "For you" feed, and the Reddit and LinkedIn home feeds. Search, subscriptions, playlists and messages keep working.
   
-          One $4.99 purchase covers iPhone, iPad and Mac. No subscription, no account, no tracking.
+          One $14.99 purchase covers iPhone, iPad and Mac. No subscription, no account, no tracking.
   
           WHAT IT HIDES
           - YouTube: Shorts on Home, search and tabs; any /shorts link opens in the normal player. Optional: home feed, sidebar suggestions, end screens, comments.
@@ -136,7 +136,7 @@ appstore:
   
           SaneBar is a Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, the X "For you" feed, and the Reddit and LinkedIn home feeds in Safari on your Mac. Search, subscriptions, playlists and messages keep working.
   
-          One $4.99 purchase covers Mac, iPhone and iPad. No subscription, no account, no tracking.
+          One $14.99 purchase covers Mac, iPhone and iPad. No subscription, no account, no tracking.
   
           WHAT IT HIDES
           - YouTube: Shorts on Home, search and tabs; any /shorts link opens in the normal player. Optional: home feed, sidebar suggestions, end screens, comments.
@@ -202,7 +202,7 @@ appstore:
       marketing_url: "https://sanebar.com"
     ios:
       subtitle: "Hide Shorts, Reels and feeds"
-      promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on iPhone and iPad. Keep the videos you came for. $4.99 once. No subscription, no account, no tracking."
+      promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on iPhone and iPad. Keep the videos you came for. No subscription, no account, no tracking."
       description: |-
         Dave opened YouTube for one video.
 
@@ -249,7 +249,7 @@ appstore:
       support_url: "https://sanebar.com/support"
       marketing_url: "https://sanebar.com"
   review_notes: |-
-    This submission is the Mac version of SaneBar, a Safari web extension delivered in this container app. The iPhone and iPad version will be submitted separately. It is one paid purchase ($4.99) with no account, no in-app purchase and no subscription. Every feature is included. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Hours).
+    This submission is the Mac version of SaneBar, a Safari web extension delivered in this container app. The iPhone and iPad version will be submitted separately. It is one paid purchase ($14.99) with no account, no in-app purchase and no subscription. Every feature is included. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Hours).
 
     This version replaces an earlier SaneBar Mac submission (2.1.24) on this record that was never released. The in-app purchase record left over from that submission ("SaneBar Pro Unlock") is retired: it is not offered, not in this build and not part of this submission.
 
@@ -273,7 +273,7 @@ appstore:
     Works the same in all regions.
   review_notes_by_platform:
     ios: |-
-      This submission is the iPhone and iPad version of SaneBar, a Safari web extension delivered in this container app. The Mac version of the same app (same record, same one-time purchase) was submitted separately on December 9, 2026. It is one paid purchase ($4.99) with no account, no in-app purchase and no subscription. Every feature is included. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Schedule).
+      This submission is the iPhone and iPad version of SaneBar, a Safari web extension delivered in this container app. The Mac version of the same app (same record, same one-time purchase) was submitted separately on December 9, 2026. It is one paid purchase ($14.99) with no account, no in-app purchase and no subscription. Every feature is included. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Schedule).
 
       An in-app purchase record left over from an earlier, never released Mac submission ("SaneBar Pro Unlock") is retired: it is not offered, not in this build and not part of this submission.
 

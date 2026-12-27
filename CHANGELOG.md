@@ -14,4 +14,4 @@ The setup guide has a host: Dave, the SaneBar mascot, and his cat stand at the t
 
 ## [3.0.0] - 2026-12-09
 
-SaneBar 3: a Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, X's "For you" feed, and the Reddit and LinkedIn home feeds in Safari on Mac, iPhone and iPad. Includes Kids Lock (a 4-digit PIN), Focus Hours schedules and an Apple Screen Time walkthrough for kids' devices. One $4.99 universal purchase on the App Store.
+SaneBar 3: a Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, X's "For you" feed, and the Reddit and LinkedIn home feeds in Safari on Mac, iPhone and iPad. Includes Kids Lock (a 4-digit PIN), Focus Hours schedules and an Apple Screen Time walkthrough for kids' devices. One universal purchase on the App Store.
