@@ -4,6 +4,7 @@ import path from "node:path";
 import http from "node:http";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
+import test from "node:test";
 
 const require = createRequire(import.meta.url);
 
@@ -194,6 +195,117 @@ if (!browserPath) {
     "No Chrome, Chromium, or Brave binary found. Set BROWSER_PATH, or put chromium/google-chrome/brave on PATH."
   );
 }
+// Past customer bugs. Each test runs the shipped extension scripts in a real page built from
+// made-up markup. Every request is answered here, so nothing reaches the real sites.
+async function openWithExtension(browser, { url, html, settings, scripts }) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await ctx.route("**/*", (route) => {
+    const target = new URL(route.request().url());
+    if (target.href === url) return route.fulfill({ contentType: "text/html", body: html });
+    const file = target.pathname.startsWith("/sanebar-extension/")
+      ? path.join(EXT_DIR, target.pathname.slice("/sanebar-extension/".length))
+      : null;
+    if (!file || !fs.existsSync(file)) return route.abort();
+    const contentType = file.endsWith(".json") ? "application/json" : "text/javascript";
+    return route.fulfill({ contentType, body: fs.readFileSync(file, "utf8") });
+  });
+  const page = await ctx.newPage();
+  await page.addInitScript((saved) => {
+    const stored = {};
+    window.sanebarTest = { stored, listener: null };
+    window.browser = {
+      storage: {
+        local: {
+          get: async (key) => ({ [key]: stored[key] }),
+          set: async (values) => { Object.assign(stored, values); },
+        },
+        onChanged: { addListener() {} },
+      },
+      runtime: {
+        getURL: (name) => `${location.origin}/sanebar-extension/${name}`,
+        sendMessage: async () => ({ ok: true, settings: saved }),
+        onInstalled: { addListener() {} },
+        onMessage: { addListener(fn) { window.sanebarTest.listener = fn; } },
+        // The app cannot save: it answers with the reason and the settings still in force.
+        sendNativeMessage: async (_app, message) => (message.type === "getSettings"
+          ? { ok: true, settings: saved }
+          : { ok: false, error: "Invalid settings payload.", settings: saved }),
+      },
+    };
+  }, settings);
+  for (const name of scripts) await page.addInitScript({ path: path.join(EXT_DIR, name) });
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+  return page;
+}
+
+async function withBrowser(run) {
+  const own = await chromium.launch({ executablePath: browserPath, headless: true });
+  try {
+    await run(own);
+  } finally {
+    await own.close();
+  }
+}
+
+const CONTENT_SCRIPTS = ["lib/engine.js", "content.js"];
+const rulesApplied = (page) => page.waitForSelector("#sanebar-active-rules", { state: "attached", timeout: 10000 });
+
+await test("opening an Instagram Reels page directly shows no reels, and a friend's page still shows", () => withBrowser(async (own) => {
+  const html = `<!doctype html><html><body><nav id="menu">Menu</nav>
+    <main id="content"><div style="height:400px">Posts</div></main></body></html>`;
+  const settings = Engine.normalizeSettings(null);
+
+  const reels = await openWithExtension(own, {
+    url: "https://www.instagram.com/reels/abc123/", html, settings, scripts: CONTENT_SCRIPTS,
+  });
+  await rulesApplied(reels);
+  assert(await reels.isVisible("#menu"), "The menu must stay on a Reels page");
+  assert(!(await reels.isVisible("#content")), "Reels are still showing on a Reels page");
+
+  const friend = await openWithExtension(own, {
+    url: "https://www.instagram.com/a_friend/", html, settings, scripts: CONTENT_SCRIPTS,
+  });
+  await rulesApplied(friend);
+  assert(await friend.isVisible("#content"), "A friend's page must stay visible");
+}));
+
+await test("a new install keeps ordinary videos on YouTube Home and hides Shorts", () => withBrowser(async (own) => {
+  const page = await openWithExtension(own, {
+    url: "https://www.youtube.com/",
+    html: `<!doctype html><html><body><ytd-browse page-subtype="home">
+      <ytd-rich-grid-renderer style="display:block"><div id="contents">
+        <div id="video" style="height:200px">Ordinary video</div>
+        <ytd-reel-shelf-renderer id="shorts" style="display:block;height:200px">Shorts</ytd-reel-shelf-renderer>
+      </div></ytd-rich-grid-renderer></ytd-browse></body></html>`,
+    settings: null,
+    scripts: CONTENT_SCRIPTS,
+  });
+  await rulesApplied(page);
+  assert(await page.isVisible("#video"), "Ordinary videos vanished from YouTube Home on a new install");
+  assert(!(await page.isVisible("#shorts")), "Shorts are still showing on YouTube Home");
+}));
+
+await test("a setting the app could not save is reported as not saved", () => withBrowser(async (own) => {
+  const saved = Engine.normalizeSettings(null);
+  const wanted = Engine.normalizeSettings({ sites: { youtube: { hideComments: true } } });
+  const page = await openWithExtension(own, {
+    url: "https://extension.test/",
+    html: `<!doctype html><html><body><script type="module" src="/sanebar-extension/background.js"></script></body></html>`,
+    settings: saved,
+    scripts: [],
+  });
+  await page.waitForFunction(() => window.sanebarTest.listener !== null, null, { timeout: 10000 });
+  const { reply, stored } = await page.evaluate(async (settings) => {
+    const answer = await new Promise((resolve) => {
+      window.sanebarTest.listener({ type: "updateSettings", settings }, null, resolve);
+    });
+    return { reply: answer, stored: window.sanebarTest.stored.sanebarSettings };
+  }, wanted);
+  assert(reply.ok === false && reply.error, `A failed save was reported as saved: ${JSON.stringify(reply.ok)}`);
+  assert(reply.settings.sites.youtube.hideComments === false, "The popup must show the setting still in force");
+  assert(stored.sites.youtube.hideComments === false, "Safari must keep the setting still in force");
+}));
+
 const browser = await chromium.launch({
   executablePath: browserPath,
   headless: true,
@@ -406,7 +518,7 @@ try {
     const ct = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml" }[ext] || "application/octet-stream";
     res.writeHead(200, { "Content-Type": ct });
     fs.createReadStream(fp).pipe(res);
-  });
+  }).unref();
 
   const extSrv = makeStaticServer(EXT_DIR);
   await new Promise((r) => extSrv.listen(0, "127.0.0.1", r));
