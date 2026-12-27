@@ -470,6 +470,14 @@ try {
       brokenImgs: Array.from(document.images).filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.currentSrc || i.src),
       marqueeCards: document.querySelectorAll(".voices-track > *").length,
       buyLinks: document.querySelectorAll('a[href*="go.saneapps.com/buy"], a[href*="github.com/sponsors"]:not([data-cta="donate"])').length,
+      demoLink: document.querySelector("#dave a[href*='id6759464256']")?.href,
+      demoFits: Array.from(document.querySelectorAll(".demo-cover")).some((button) => {
+        const box = button.getBoundingClientRect();
+        return box.width > 0 && Array.from(button.children).every((item) => {
+          const rect = item.getBoundingClientRect();
+          return rect.top >= box.top && rect.bottom <= box.bottom;
+        });
+      }),
       ctaTexts: Array.from(document.querySelectorAll("a.btn-primary, a.nav-cta")).map((a) => a.textContent.trim()),
       ctaLinks: Array.from(document.querySelectorAll("a.btn-primary, a.nav-cta")).map((a) => a.href),
       parentsPColor: (() => {
@@ -484,7 +492,8 @@ try {
     assert(metrics.marqueeCards === 0, `Website ${vp.name} must not show old-app testimonials, got ${metrics.marqueeCards}`);
     assert(metrics.buyLinks === 0, `Website ${vp.name} must sell only through the App Store, got ${metrics.buyLinks}`);
     assert(metrics.ctaTexts.length > 0 && metrics.ctaTexts.every((s) => s === "Buy · $14.99"), `Website ${vp.name} CTAs must all say Buy · $14.99, got ${JSON.stringify(metrics.ctaTexts)}`);
-    assert(metrics.ctaLinks.every((h) => h.startsWith("https://apps.apple.com/")), `Website ${vp.name} CTAs must open the App Store listing, got ${JSON.stringify(metrics.ctaLinks)}`);
+    assert(metrics.demoFits, "Demo controls must fit the visible video");
+    assert([metrics.demoLink, ...metrics.ctaLinks].every((h) => h === "https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256"), `Website ${vp.name} CTAs must open the App Store listing, got ${JSON.stringify(metrics.ctaLinks)}`);
     assert(metrics.parentsPColor === "rgb(255, 255, 255)", `Website #parents text must be pure white, got ${metrics.parentsPColor}`);
     await wCtx.close();
   }

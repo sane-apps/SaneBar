@@ -489,7 +489,7 @@
       }
     }
 
-    /* Demo video section, just below the hero: 16x9 on desktop, 9x16 on mobile */
+    /* Demo video section, just below the hero: use the same price-neutral film on all screens */
     .demo-video, #demo {
       scroll-margin-top: 84px;
     }
@@ -534,20 +534,6 @@
       max-width: 960px;
       aspect-ratio: 16 / 9;
     }
-    .demo-video-tall {
-      display: none;
-      max-width: 280px;
-      aspect-ratio: 9 / 16;
-    }
-    @media (max-width: 694px) {
-      .demo-video-wide {
-        display: none;
-      }
-      .demo-video-tall {
-        display: block;
-      }
-    }
-
     /* Demo video cover: dim mask, big play button, question headline */
     .demo-video-frame {
       position: relative;
@@ -620,15 +606,19 @@
     }
     @media (max-width: 694px) {
       .demo-cover {
-        gap: 16px;
+        gap: 8px;
+        padding: 8px;
+      }
+      .demo-cover-title {
+        font-size: clamp(1rem, 4.8vw, 1.8rem);
       }
       .demo-cover-play {
-        width: 92px;
-        height: 92px;
+        width: 48px;
+        height: 48px;
       }
       .demo-cover-play svg {
-        width: 38px;
-        height: 38px;
+        width: 24px;
+        height: 24px;
       }
     }
 
@@ -1739,12 +1729,6 @@ html {scroll-padding-bottom:110px}
               </video>
               <button type="button" class="demo-cover"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">See Safari without Shorts</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
             </div>
-            <div class="demo-video-frame demo-video-tall">
-              <video playsinline preload="none" poster="/videos/dave-vs-the-feed-ch1-poster-c-9x16.webp" width="1080" height="1920">
-                <source src="/videos/dave-vs-the-feed-ch1-c-9x16.mp4" type="video/mp4">
-              </video>
-              <button type="button" class="demo-cover"><span class="demo-cover-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.03-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span><span class="demo-cover-title">See Safari without Shorts</span><span class="demo-cover-sub">Watch &middot; 50 sec</span></button>
-            </div>
             <noscript><p class="risk-note"><a href="/videos/dave-vs-the-feed-ch1-d-16x9.mp4">Play the video</a></p></noscript>
           </div>
           <details style="max-width:62ch;margin:8px auto 0;text-align:left;line-height:1.6">
@@ -1756,6 +1740,7 @@ html {scroll-padding-bottom:110px}
             <p>SaneBar. Bar the Feed. Get your freedom.</p>
           </details>
           <div class="demo-links">
+            <a href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Buy SaneBar · $14.99</a>
             <a href="https://saneapps.com/#episodes">All Dave stories</a>
             <a href="https://sanesales.com/#dave">Next story · SaneSales</a>
           </div>
