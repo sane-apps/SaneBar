@@ -86,6 +86,15 @@ struct EntitlementTests {
         #expect(PaidVersion.iOS.includes("3.0.1") == nil)
     }
 
+    @Test("New Mac and iOS downloads do not qualify as earlier paid purchases")
+    func newDownloadsStartInBasic() throws {
+        let bundle = Bundle(for: SaneBarEntitlementManager.self)
+        let version = try #require(bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
+        let build = try #require(bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String)
+        #expect(PaidVersion.mac.includes(version) == false)
+        #expect(PaidVersion.iOS.includes(build) == false)
+    }
+
     @Test("An inconclusive refresh preserves access until StoreKit supplies a decision")
     func refresh() {
         #expect(ProEntitlementReason.resolve(previous: .purchased, paid: nil, purchased: nil) == .purchased)
