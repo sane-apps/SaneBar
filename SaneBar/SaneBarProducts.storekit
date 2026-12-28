@@ -1,0 +1,85 @@
+{
+  "identifier" : "31B7F7D0-8A3E-4F1C-9E2D-5A6B8C9D0E1F",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "14.99",
+      "familyShareable" : true,
+      "internalID" : "6764F859",
+      "localizations" : [
+        {
+          "description" : "Unlock Focus Schedule, Kids Lock, and all site controls. One-time purchase for Mac, iPhone, and iPad.",
+          "displayName" : "SaneBar Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.sanebar.app.pro.unlock",
+      "referenceName" : "SaneBar Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6759464256",
+    "_developerTeamID" : "M78L6FXD48",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 756302400,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -603,7 +603,7 @@ try {
     assert(metrics.brokenImgs.length === 0, `Website ${vp.name} broken images: ${JSON.stringify(metrics.brokenImgs)}`);
     assert(metrics.marqueeCards === 0, `Website ${vp.name} must not show old-app testimonials, got ${metrics.marqueeCards}`);
     assert(metrics.buyLinks === 0, `Website ${vp.name} must sell only through the App Store, got ${metrics.buyLinks}`);
-    assert(metrics.ctaTexts.length > 0 && metrics.ctaTexts.every((s) => s === "Buy · $14.99"), `Website ${vp.name} CTAs must all say Buy · $14.99, got ${JSON.stringify(metrics.ctaTexts)}`);
+    assert(metrics.ctaTexts.length > 0 && metrics.ctaTexts.every((s) => s === "View on App Store"), `Website ${vp.name} CTAs must all say View on App Store, got ${JSON.stringify(metrics.ctaTexts)}`);
     assert(metrics.demoFits, "Demo controls must fit the visible video");
     assert([metrics.demoLink, ...metrics.ctaLinks].every((h) => h === "https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256"), `Website ${vp.name} CTAs must open the App Store listing, got ${JSON.stringify(metrics.ctaLinks)}`);
     assert(metrics.parentsPColor === "rgb(255, 255, 255)", `Website #parents text must be pure white, got ${metrics.parentsPColor}`);

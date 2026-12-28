@@ -51,7 +51,6 @@
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
-                        padSidebarLabel("Focus Schedule")
                         focusScheduleGrid
                             .padding(.bottom, 10)
 
@@ -300,7 +299,13 @@
                 if store.isKidsLocked {
                     padPINPad(.unlock)
                 } else if !store.hasConfiguredPIN {
-                    padPINPad(.createNew)
+                    if isPro {
+                        padPINPad(.createNew)
+                    } else {
+                        kidsActionButton("Upgrade to Pro to Use Kids Lock", id: "kids.setPIN", primary: true) {
+                            requirePro(for: .kidsLock) { activePINMode = .createNew }
+                        }
+                    }
                 } else if padRemovingPIN {
                     padPINPad(.removePIN, onClose: { padRemovingPIN = false })
                 } else {

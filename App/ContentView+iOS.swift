@@ -54,6 +54,7 @@
         var detail: String?
         let icon: String
         let isOn: Binding<Bool>
+        var proFeature: ProFeature?
     }
 
     /// Opens the Settings page where the person switches the extension on.
@@ -91,13 +92,13 @@
                     SaneBarRule(id: "youtube.redirectShorts", label: "Open /shorts links normally", detail: "Plays in the normal player",
                                 icon: "arrow.uturn.right.circle", isOn: binding(\.sites.youtube.redirectShorts)),
                     SaneBarRule(id: "youtube.hideHomeFeed", label: "Hide Home feed",
-                                icon: "square.grid.2x2", isOn: binding(\.sites.youtube.hideHomeFeed)),
+                                icon: "square.grid.2x2", isOn: binding(\.sites.youtube.hideHomeFeed), proFeature: .youtubeHomeFeed),
                     SaneBarRule(id: "youtube.hideSidebar", label: "Hide sidebar recommendations",
-                                icon: "sidebar.right", isOn: binding(\.sites.youtube.hideSidebar)),
+                                icon: "sidebar.right", isOn: binding(\.sites.youtube.hideSidebar), proFeature: .youtubeSidebar),
                     SaneBarRule(id: "youtube.hideEndScreens", label: "Hide end screens",
-                                icon: "rectangle.on.rectangle.slash", isOn: binding(\.sites.youtube.hideEndScreens)),
+                                icon: "rectangle.on.rectangle.slash", isOn: binding(\.sites.youtube.hideEndScreens), proFeature: .youtubeEndScreens),
                     SaneBarRule(id: "youtube.hideComments", label: "Hide comments",
-                                icon: "text.bubble", isOn: binding(\.sites.youtube.hideComments)),
+                                icon: "text.bubble", isOn: binding(\.sites.youtube.hideComments), proFeature: .youtubeComments),
                 ]
             case .instagram:
                 [
@@ -106,7 +107,7 @@
                     SaneBarRule(id: "instagram.hideExplore", label: "Hide Explore grid",
                                 icon: "safari", isOn: binding(\.sites.instagram.hideExplore)),
                     SaneBarRule(id: "instagram.hideSuggested", label: "Hide suggested posts",
-                                icon: "sparkles", isOn: binding(\.sites.instagram.hideSuggested)),
+                                icon: "sparkles", isOn: binding(\.sites.instagram.hideSuggested), proFeature: .instagramSuggested),
                 ]
             case .facebook:
                 [SaneBarRule(id: "facebook.hideReels", label: "Hide Facebook Reels",
@@ -116,10 +117,10 @@
                              icon: "text.alignleft", isOn: binding(\.sites.x.hideForYou))]
             case .reddit:
                 [SaneBarRule(id: "reddit.hideHomeFeed", label: "Hide Reddit home feed",
-                             icon: "list.bullet.rectangle", isOn: binding(\.sites.reddit.hideHomeFeed))]
+                             icon: "list.bullet.rectangle", isOn: binding(\.sites.reddit.hideHomeFeed), proFeature: .redditHomeFeed)]
             case .linkedin:
                 [SaneBarRule(id: "linkedin.hideHomeFeed", label: "Hide LinkedIn home feed",
-                             icon: "briefcase", isOn: binding(\.sites.linkedin.hideHomeFeed))]
+                             icon: "briefcase", isOn: binding(\.sites.linkedin.hideHomeFeed), proFeature: .linkedinHomeFeed)]
             }
         }
 
@@ -298,11 +299,21 @@
         /// The four schedule choices as two rows of two, so no label is squeezed.
         var focusScheduleGrid: some View {
             VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Text("Focus Schedule")
+                        .font(.system(size: 13, weight: .heavy))
+                        .foregroundStyle(SaneBarPalette.inkMuted)
+                    if !isPro {
+                        proBadge
+                    }
+                }
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                     ForEach(FocusScheduleMode.allCases) { mode in
                         let selected = store.settings.focusSchedule.mode == mode
                         Button {
-                            _ = store.mutate { $0.focusSchedule.mode = mode }
+                            requirePro(for: .focusSchedule) {
+                                _ = store.mutate { $0.focusSchedule.mode = mode }
+                            }
                         } label: {
                             Text(mode.title)
                                 .font(.system(size: fs(15), weight: selected ? .bold : .semibold))
@@ -316,7 +327,8 @@
                                 )
                         }
                         .buttonStyle(.plain)
-                        .opacity(store.isKidsLocked && !selected ? 0.6 : 1)
+                        .disabled(store.isKidsLocked)
+                        .opacity((store.isKidsLocked || !isPro) && !selected ? 0.6 : 1)
                         .accessibilityAddTraits(selected ? .isSelected : [])
                         .accessibilityIdentifier("schedule.\(mode.rawValue)")
                     }
@@ -418,29 +430,46 @@
         }
 
         func ruleRow(_ rule: SaneBarRule) -> some View {
-            Toggle(isOn: rule.isOn) {
+            let isProFeature = rule.proFeature != nil
+            let gatedBinding = Binding<Bool>(
+                get: { rule.isOn.wrappedValue },
+                set: { newValue in
+                    if let feature = rule.proFeature {
+                        requirePro(for: feature) {
+                            rule.isOn.wrappedValue = newValue
+                        }
+                    } else {
+                        rule.isOn.wrappedValue = newValue
+                    }
+                }
+            )
+            return Toggle(isOn: gatedBinding) {
                 HStack(spacing: 10) {
                     Image(systemName: rule.icon)
                         .font(.system(size: fs(15), weight: .semibold))
                         .foregroundStyle(SaneBarPalette.tealLink)
                         .frame(width: fs(24))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(rule.label)
-                            .font(.system(size: fs(15), weight: .medium))
-                            .foregroundStyle(SaneBarPalette.navy)
-                            .fixedSize(horizontal: false, vertical: true)
+                        HStack(spacing: 6) {
+                            Text(rule.label)
+                                .font(.system(size: fs(15), weight: .medium))
+                                .foregroundStyle(SaneBarPalette.navy)
+                            if isProFeature && !isPro {
+                                proBadge
+                            }
+                        }
                         if let detail = rule.detail {
                             Text(detail)
                                 .font(.system(size: fs(13)))
                                 .foregroundStyle(SaneBarPalette.inkMuted)
                         }
                     }
-                    // Keeps a wrapped label off the line above and below it.
                     .padding(.vertical, 8)
                 }
             }
             .toggleStyle(switchStyle)
             .frame(minHeight: 52)
+            .opacity(isProFeature && !isPro ? 0.7 : 1)
             .accessibilityIdentifier("rule.\(rule.id)")
         }
 
@@ -471,9 +500,14 @@
                         .font(.system(size: fs(30)))
                         .foregroundStyle(SaneBarPalette.teal)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(store.isKidsLocked ? "Kids Lock is Active" : "Kids Lock is Off")
-                            .font(.system(size: fs(20), weight: .heavy, design: .rounded))
-                            .foregroundStyle(Color.white)
+                        HStack(spacing: 8) {
+                            Text(store.isKidsLocked ? "Kids Lock is Active" : "Kids Lock is Off")
+                                .font(.system(size: fs(20), weight: .heavy, design: .rounded))
+                                .foregroundStyle(Color.white)
+                            if !isPro {
+                                proBadge
+                            }
+                        }
                         Text("Protect your toggles with a 4\u{2011}digit PIN stored in your device Keychain.")
                             .font(.system(size: fs(14)))
                             .foregroundStyle(Color.white)
@@ -488,7 +522,11 @@
                         kidsActionButton("Lock Now", id: "kids.lockNow", primary: true) { _ = store.lockWithExistingPIN() }
                         kidsActionButton("Remove PIN", id: "kids.removePIN", primary: false) { activePINMode = .removePIN }
                     } else {
-                        kidsActionButton("Set 4-Digit Kids Lock PIN", id: "kids.setPIN", primary: true) { activePINMode = .createNew }
+                        kidsActionButton(isPro ? "Set 4-Digit Kids Lock PIN" : "Upgrade to Pro to Use Kids Lock", id: "kids.setPIN", primary: true) {
+                            requirePro(for: .kidsLock) {
+                                activePINMode = .createNew
+                            }
+                        }
                     }
                 }
             }
