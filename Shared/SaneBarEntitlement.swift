@@ -54,7 +54,7 @@ extension ProEntitlementReason {
 
 /// StoreKit 2 product identifiers.
 public enum SaneBarProduct: String, CaseIterable {
-    case pro = "com.sanebar.app.pro.unlock"
+    case pro = "com.sanebar.app.pro"
 }
 
 @MainActor

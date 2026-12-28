@@ -75,10 +75,12 @@ appstore:
   platforms: [macos, ios]
   scheme: SaneBar
   ios_scheme: SaneBariOS
-  # SaneBar 3 is paid up front. There is no in-app purchase in the app.
-  iap_policy: none
+  product_id: "com.sanebar.app.pro"
   iap:
-    submission: omit
+    display_name: "SaneBar Pro"
+    price_usd: 14.99
+    description: "Focus Schedule, Kids Lock, all site controls"
+    review_note: 'In Basic, open Kids Lock and choose "Upgrade to Pro to Use Kids Lock" to see the one-time purchase and Restore Purchases.'
   retired_product_ids:
     - com.sanebar.app.pro.unlock
   name: "SaneBar"
@@ -109,7 +111,7 @@ appstore:
   
           SaneBar is a Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, the X "For you" feed, and the Reddit and LinkedIn home feeds. Search, subscriptions, playlists and messages keep working.
   
-          One $14.99 purchase covers iPhone, iPad and Mac. No subscription, no account, no tracking.
+          Basic is free. One $14.99 Pro upgrade covers iPhone, iPad and Mac. No subscription, no account, no tracking.
   
           WHAT IT HIDES
           - YouTube: Shorts on Home, search and tabs; any /shorts link opens in the normal player. Optional: home feed, sidebar suggestions, end screens, comments.
@@ -136,7 +138,7 @@ appstore:
   
           SaneBar is a Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, the X "For you" feed, and the Reddit and LinkedIn home feeds in Safari on your Mac. Search, subscriptions, playlists and messages keep working.
   
-          One $14.99 purchase covers Mac, iPhone and iPad. No subscription, no account, no tracking.
+          Basic is free. One $14.99 Pro upgrade covers Mac, iPhone and iPad. No subscription, no account, no tracking.
   
           WHAT IT HIDES
           - YouTube: Shorts on Home, search and tabs; any /shorts link opens in the normal player. Optional: home feed, sidebar suggestions, end screens, comments.
@@ -186,7 +188,7 @@ appstore:
         - Kids Lock: a 4-digit PIN stored in your Keychain locks SaneBar's settings. Pair it with Screen Time so the extension stays on.
         - Focus Hours: choose the hours when feeds disappear.
         - No SaneApps account.
-        - One purchase. No subscription.
+        - Basic is free. Pro is a one-time purchase. No subscription.
 
         PRIVACY
         No analytics, no tracking, no SaneApps servers. Source-available under PolyForm Shield 1.0.0.
@@ -229,13 +231,13 @@ appstore:
         - Focus Hours: choose the hours when feeds disappear.
 
         WHAT YOU WILL NOT FIND
-        - A subscription. You pay once.
+        - A subscription. Pro is a one-time purchase.
         - An account.
         - Tracking. No analytics, no SaneApps servers.
         - Hidden code. SaneBar is 100% Transparent Code, source-available under PolyForm Shield 1.0.0.
 
-        ONE PURCHASE
-        One purchase covers iPhone and iPad. The Mac version is included when it arrives.
+        BASIC AND PRO
+        Basic is free. One Pro upgrade covers iPhone, iPad and Mac.
 
         HONEST LIMIT
         SaneBar works inside Safari. iOS does not let extensions change other apps, so SaneBar cannot hide Shorts in the native YouTube app. A built-in Screen Time guide shows how to hide that app on a child's device.
@@ -249,7 +251,7 @@ appstore:
       support_url: "https://sanebar.com/support"
       marketing_url: "https://sanebar.com"
   review_notes: |-
-    This submission is the Mac version of SaneBar, a Safari web extension delivered in this container app. The iPhone and iPad version will be submitted separately. It is one paid purchase ($14.99) with no account, no in-app purchase and no subscription. Every feature is included. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Hours).
+    This submission is the Mac version of SaneBar, a Safari web extension delivered in this container app. Basic is free. SaneBar Pro is an optional one-time in-app purchase ($14.99) across Mac, iPhone and iPad. Previous paid customers keep Pro. No account or subscription is required. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Hours).
 
     This version replaces an earlier SaneBar Mac submission (2.1.24) on this record that was never released. The in-app purchase record left over from that submission ("SaneBar Pro Unlock") is retired: it is not offered, not in this build and not part of this submission.
 
@@ -258,7 +260,7 @@ appstore:
     How to test
     First launch shows a short setup guide that walks through turning on the extension; every screen has a Skip button. Mac: open SaneBar, follow the on-screen step to open Safari > Settings > Extensions and tick SaneBar, and allow it on all websites.
     1. In Safari, open youtube.com: the Shorts shelf and the Shorts tab are hidden. Regular videos still play.
-    2. In the SaneBar app, Sites tab, turn on "Hide Reddit home feed", then open reddit.com: the home feed is hidden, and posts opened by direct link still show.
+    2. In Basic, open Kids Lock and choose "Upgrade to Pro to Use Kids Lock". Purchase Pro or use Restore Purchases for an existing purchase. In the Sites tab, turn on "Hide Reddit home feed", then open reddit.com: the home feed is hidden, and posts opened by direct link still show.
     3. Instagram Reels, Facebook Reels, X "For you" and LinkedIn feed hiding work the same way on those sites after sign-in with any account. Steps 1 and 2 (YouTube and Reddit) need no sign-in and are enough to see the core behavior.
     4. In Safari, open the SaneBar toolbar button: the current site's switches are listed. Turn one off and reload to see the feed return.
     5. Kids Lock: there is no default PIN. In the app, set any 4-digit PIN (for example 1234), then open Safari. The switches can't be changed without the PIN. After 5 consecutive wrong PINs, entry pauses for 30 seconds; further wrong PINs extend the pause to 1 minute, then 5 minutes, then 15 minutes.
@@ -273,7 +275,7 @@ appstore:
     Works the same in all regions.
   review_notes_by_platform:
     ios: |-
-      This submission is the iPhone and iPad version of SaneBar, a Safari web extension delivered in this container app. The Mac version of the same app (same record, same one-time purchase) was submitted separately on December 9, 2026. It is one paid purchase ($14.99) with no account, no in-app purchase and no subscription. Every feature is included. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Schedule).
+      This submission is the iPhone and iPad version of SaneBar, a Safari web extension delivered in this container app. Basic is free. SaneBar Pro is an optional one-time in-app purchase ($14.99) across Mac, iPhone and iPad. Previous paid customers keep Pro. No account or subscription is required. It hides distracting feeds in Safari: YouTube Shorts, Instagram Reels, Facebook Reels, the X "For you" feed, the Reddit home feed and the LinkedIn feed. It is for adults who want calmer browsing and for parents (Kids Lock, Focus Schedule).
 
       An in-app purchase record left over from an earlier, never released Mac submission ("SaneBar Pro Unlock") is retired: it is not offered, not in this build and not part of this submission.
 
@@ -283,7 +285,7 @@ appstore:
       First launch shows a short setup guide that walks through turning on the extension; every screen has a Skip button.
       1. Turn the extension on: Settings > Apps > Safari > Extensions > SaneBar, switch on Allow Extension, and set youtube.com and reddit.com to Allow. The app's Setup tab lists the same steps. On iOS 26.2 or later it reads "Safari extension: On" once the switch is on.
       2. In Safari, open youtube.com: the Shorts tab at the bottom of the page is hidden. Regular videos still play.
-      3. In the SaneBar app, Sites tab, switch on Reddit ("Hide Reddit home feed"), then open reddit.com in Safari: the home feed is hidden, and posts opened by direct link still show.
+      3. In Basic, open Kids Lock and choose "Upgrade to Pro to Use Kids Lock". Purchase Pro or use Restore Purchases for an existing purchase. In the Sites tab, switch on Reddit ("Hide Reddit home feed"), then open reddit.com in Safari: the home feed is hidden, and posts opened by direct link still show.
       4. Instagram Reels, Facebook Reels, X "For you" and LinkedIn feed hiding work the same way on those sites after sign-in with any account, once each site is set to Allow. Steps 2 and 3 (YouTube and Reddit) need no sign-in and are enough to see the core behavior.
       5. Kids Lock tab: there is no default PIN. Set any 4-digit PIN (for example 1234). The switches can't be changed without the PIN. After 5 consecutive wrong PINs, entry pauses for 30 seconds; further wrong PINs extend the pause to 1 minute, then 5 minutes, then 15 minutes.
       6. Focus Schedule, at the top of the Sites tab: choose Daily, Weekdays or Weekends and set hours that include the current time. Feeds stay hidden during those hours.
