@@ -4,14 +4,14 @@
 
 **Bring sanity to your browser.**
 
-Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and LinkedIn feeds in Safari on iPhone and iPad. The **$14.99** one-time App Store purchase also covers the Mac version when it arrives — no subscription, no account, no analytics in the App Store edition, **100% Transparent Code** (source-available under [PolyForm Shield License 1.0.0](LICENSE)).
+Hide YouTube Shorts, Instagram Reels, Facebook Reels, X "For you", Reddit, and LinkedIn feeds in Safari on iPhone and iPad. Full access covers iPhone, iPad and the Mac version when it arrives. No subscription, no account, no analytics in the App Store edition. **100% Transparent Code** (source-available under [PolyForm Shield License 1.0.0](LICENSE)).
 
 [![GitHub stars](https://img.shields.io/github/stars/sane-apps/SaneBar?style=flat-square)](https://github.com/sane-apps/SaneBar/stargazers)
 [![License: PolyForm Shield 1.0.0](https://img.shields.io/badge/License-PolyForm%20Shield%201.0.0-blue.svg?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%2014%2B%20%7C%20iOS%2018%2B%20%7C%20iPadOS%2018%2B-0D7F85.svg?style=flat-square)](https://sanebar.com)
 [![Privacy: Zero Tracking](https://img.shields.io/badge/Privacy-Zero%20Tracking-success.svg?style=flat-square)](PRIVACY.md)
 
-[**Get SaneBar on the App Store · $14.99 once**](https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256) · [sanebar.com](https://sanebar.com)
+[**Get SaneBar on the App Store**](https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256) · [sanebar.com](https://sanebar.com)
 
 ---
 

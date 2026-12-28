@@ -177,10 +177,17 @@ struct SetappBuildSourceTests {
             #expect(!setappBranch.contains(word), "Setapp about line must not say \(word)")
         }
 
-        // Nothing in the app may sell, license, donate or self-update.
-        for path in ["App/ContentView.swift", "App/OnboardingView.swift", "App/SaneBarUniversalApp.swift", "App/SetappIntegration.swift"] {
+        // Only the App Store build can import StoreKit or present a purchase flow.
+        let paths = ["App/ContentView.swift", "App/OnboardingView.swift", "App/SaneBarUniversalApp.swift",
+                     "App/SetappIntegration.swift", "App/PaywallView.swift", "Shared/SaneBarEntitlement.swift",
+                     "Shared/ReviewPromptManager.swift"]
+        for path in paths {
             let source = try Self.read(path)
-            for banned in ["import StoreKit", "import Sparkle", "SPUStandardUpdaterController", "github.com/sponsors", "license key"] {
+            let setapp = Self.visibleSource(source, setapp: true)
+            for banned in ["import StoreKit", "PaywallView(", ".purchase()", "requestReview("] {
+                #expect(!setapp.contains(banned), "Setapp sees \(banned) in \(path)")
+            }
+            for banned in ["import Sparkle", "SPUStandardUpdaterController", "github.com/sponsors", "license key"] {
                 #expect(!source.contains(banned), "\(path) contains \(banned)")
             }
         }

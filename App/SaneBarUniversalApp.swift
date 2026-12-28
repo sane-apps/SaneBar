@@ -32,7 +32,9 @@ struct SaneBarUniversalApp: App {
             CommandGroup(replacing: .help) {
                 #if !SETAPP
                 Button("Rate SaneBar on the App Store…") {
-                    ReviewPromptManager.shared.openAppStoreReviewPage()
+                    if let url = URL(string: "https://apps.apple.com/app/id6759464256?action=write-review") {
+                        NSWorkspace.shared.open(url)
+                    }
                 }
                 Divider()
                 #endif

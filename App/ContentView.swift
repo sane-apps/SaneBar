@@ -1,4 +1,7 @@
 import SwiftUI
+#if !SETAPP
+import StoreKit
+#endif
 #if os(iOS)
 import UIKit
 #endif
@@ -61,6 +64,7 @@ struct ContentView: View {
     let onboardingOptions = OnboardingLaunchOptions(arguments: ProcessInfo.processInfo.arguments)
     @State var showingOnboarding: Bool
     #if !SETAPP
+    @Environment(\.requestReview) private var requestReview
     @State var showingPaywall: Bool = false
     #endif
     #if os(iOS)
@@ -113,11 +117,6 @@ struct ContentView: View {
             #endif
             SetappIntegration.mainWindowOpened()
             store.refreshSafariExtensionState()
-            #if !SETAPP
-            if store.safariExtensionState == .enabled && store.settings.globalEnabled {
-                ReviewPromptManager.shared.recordSuccessfulUse()
-            }
-            #endif
             #if DEBUG
             if let requested = ProcessInfo.processInfo.environment["SANEBAR_START_TAB"],
                let tab = SaneBarTab(rawValue: requested) {
@@ -138,6 +137,9 @@ struct ContentView: View {
             #endif
         }
         #if !SETAPP
+        .onChange(of: scenePhase == .active && store.safariExtensionState == .enabled && store.settings.globalEnabled && !showingOnboarding, initial: true) { _, active in
+            if active { ReviewPromptManager.recordSuccessfulUse { requestReview() } }
+        }
         .sheet(isPresented: $showingPaywall) {
             PaywallView(entitlementManager: entitlementManager)
         }
@@ -414,7 +416,7 @@ struct ContentView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }
                         .buttonStyle(SegmentButtonStyle())
-                        .disabled(store.isKidsLocked || !isPro)
+                        .disabled(store.isKidsLocked)
                         .opacity((store.isKidsLocked || !isPro) && !selected ? 0.6 : 1)
                     }
                 }
@@ -926,7 +928,6 @@ struct ContentView: View {
             }
         }
         .toggleStyle(switchStyle)
-        .disabled(!isPro)
         .opacity(isPro ? 1 : 0.7)
     }
 

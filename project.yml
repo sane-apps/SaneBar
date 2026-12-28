@@ -61,6 +61,11 @@ schemes:
       targets:
         SaneBarSetapp: all
         SaneBarSafariExtensionSetapp: all
+        SaneBarSetappTests: [test]
+    test:
+      config: Release-Setapp
+      targets:
+        - SaneBarSetappTests
     run:
       config: Release-Setapp
     profile:
@@ -111,6 +116,7 @@ targets:
     sources: &macExtensionSources
       - path: SafariExtension/SafariWebExtensionHandler.swift
       - path: Shared
+        excludes: [SaneBarEntitlement.swift, ReviewPromptManager.swift]
       - path: SafariExtension/PrivacyInfo.xcprivacy
       - path: SafariExtension/Resources/manifest.json
         buildPhase: resources
@@ -193,6 +199,7 @@ targets:
     sources:
       - path: SafariExtension/SafariWebExtensionHandler.swift
       - path: Shared
+        excludes: [SaneBarEntitlement.swift, ReviewPromptManager.swift]
       - path: SafariExtension/PrivacyInfo.xcprivacy
       - path: SafariExtension/Resources/manifest.json
         buildPhase: resources
@@ -315,3 +322,16 @@ targets:
         Release:
           DEVELOPMENT_TEAM: M78L6FXD48
           CODE_SIGN_IDENTITY: "Apple Development"
+
+  SaneBarSetappTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: 14.0
+    sources:
+      - path: Tests/EntitlementTests.swift
+      - path: Shared/SaneBarEntitlement.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app-setapp.Tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SETAPP"

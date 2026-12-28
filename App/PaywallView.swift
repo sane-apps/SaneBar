@@ -19,9 +19,8 @@ struct PaywallView: View {
             }
             .background(SaneBarPalette.surface)
         }
-        .frame(minWidth: 480, minHeight: 560)
         #if os(macOS)
-        .frame(maxWidth: 560, maxHeight: 720)
+        .frame(minWidth: 480, maxWidth: 560, minHeight: 560, maxHeight: 720)
         #endif
     }
 

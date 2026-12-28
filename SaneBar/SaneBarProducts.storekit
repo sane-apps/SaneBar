@@ -15,7 +15,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.sanebar.app.pro",
+      "productID" : "com.sanebar.app.pro.unlock",
       "referenceName" : "SaneBar Pro",
       "type" : "NonConsumable"
     }

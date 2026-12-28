@@ -27,33 +27,52 @@ public enum ProEntitlementReason: Equatable, Sendable {
 
 #if !SETAPP
 
-/// The version string of the last paid-upfront build. Users who originally purchased the app
-/// at or before this version are grandfathered into Pro for free.
-/// Version 3.0.1 (build 3005) is the last paid version; 3.1.0 (build 3100) is the first freemium version.
-private let lastPaidAppVersion = "3005"
+enum PaidVersion {
+    case mac, iOS
+
+    func includes(_ original: String) -> Bool? {
+        let parts = original.split(separator: ".", omittingEmptySubsequences: false)
+        guard parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy { $0.isASCII && $0.isNumber } && Int($0) != nil }),
+              let first = parts.first.flatMap({ Int($0) }), first > 0 else { return nil }
+        switch self {
+        case .mac:
+            guard (2...3).contains(parts.count) else { return nil }
+            return original.compare("3.0.1", options: .numeric) != .orderedDescending
+        case .iOS:
+            return parts.count == 1 ? first <= 3005 : nil
+        }
+    }
+}
+
+extension ProEntitlementReason {
+    static func resolve(previous: Self, paid: Bool?, purchased: Bool?) -> Self {
+        if paid == true || (paid == nil && previous == .grandfathered) { return .grandfathered }
+        if purchased == true || (purchased == nil && previous == .purchased) { return .purchased }
+        return .none
+    }
+}
 
 /// StoreKit 2 product identifiers.
 public enum SaneBarProduct: String, CaseIterable {
-    case pro = "com.sanebar.app.pro"
+    case pro = "com.sanebar.app.pro.unlock"
 }
 
 @MainActor
 @Observable
 public final class SaneBarEntitlementManager {
-    public private(set) var isPro: Bool = false
+    public var isPro: Bool { entitlementReason != .none }
+    private var refreshID = 0
     public private(set) var entitlementReason: ProEntitlementReason = .none
     public private(set) var proProduct: Product?
     public private(set) var purchaseInProgress: Bool = false
     public private(set) var errorMessage: String?
 
-    private var transactionListener: Task<Void, Never>?
+    @ObservationIgnored private var transactionListener: Task<Void, Never>?
 
     public init() {
         transactionListener = listenForTransactions()
-        Task {
-            await loadProducts()
-            await checkEntitlement()
-        }
+        Task { await checkEntitlement() }
+        Task { await loadProducts() }
     }
 
     deinit {
@@ -70,20 +89,14 @@ public final class SaneBarEntitlementManager {
     }
 
     public func checkEntitlement() async {
-        if await isGrandfathered() {
-            isPro = true
-            entitlementReason = .grandfathered
-            return
-        }
-
-        if await hasPurchasedPro() {
-            isPro = true
-            entitlementReason = .purchased
-            return
-        }
-
-        isPro = false
-        entitlementReason = .none
+        refreshID += 1
+        let current = refreshID
+        let purchased = await hasPurchasedPro()
+        guard current == refreshID else { return }
+        if purchased == true { entitlementReason = .purchased }
+        let paid = await isGrandfathered()
+        guard current == refreshID else { return }
+        entitlementReason = .resolve(previous: entitlementReason, paid: paid, purchased: purchased)
     }
 
     public func purchase() async throws -> Bool {
@@ -101,9 +114,10 @@ public final class SaneBarEntitlementManager {
             switch result {
             case .success(let verification):
                 let transaction = try checkVerified(verification)
-                await transaction.finish()
+                guard transaction.productID == SaneBarProduct.pro.rawValue else { return false }
                 await checkEntitlement()
-                return true
+                await transaction.finish()
+                return isPro
             case .userCancelled:
                 return false
             case .pending:
@@ -134,36 +148,29 @@ public final class SaneBarEntitlementManager {
         }
     }
 
-    private func isGrandfathered() async -> Bool {
-        do {
-            let verification = try await AppTransaction.shared
-            let appTransaction = try checkVerified(verification)
-            let originalVersion = appTransaction.originalAppVersion
-            if let originalBuild = Int(originalVersion), let lastPaidBuild = Int(lastPaidAppVersion) {
-                return originalBuild <= lastPaidBuild
-            }
-            return false
-        } catch {
-            return false
-        }
+    private func isGrandfathered() async -> Bool? {
+        guard let result = try? await AppTransaction.shared,
+              case let .verified(receipt) = result else { return nil }
+        #if os(macOS)
+        return PaidVersion.mac.includes(receipt.originalAppVersion)
+        #else
+        return PaidVersion.iOS.includes(receipt.originalAppVersion)
+        #endif
     }
 
-    private func hasPurchasedPro() async -> Bool {
-        for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result,
-               transaction.productID == SaneBarProduct.pro.rawValue {
-                return true
-            }
-        }
-        return false
+    private func hasPurchasedPro() async -> Bool? {
+        guard let result = await Transaction.currentEntitlement(for: SaneBarProduct.pro.rawValue) else { return false }
+        guard case let .verified(transaction) = result else { return nil }
+        return transaction.revocationDate == nil
     }
 
     private func listenForTransactions() -> Task<Void, Never> {
-        Task.detached { [weak self] in
+        Task { [weak self] in
             for await result in Transaction.updates {
-                if case .verified(let transaction) = result {
+                if case .verified(let transaction) = result,
+                   transaction.productID == SaneBarProduct.pro.rawValue, let self {
+                    await self.checkEntitlement()
                     await transaction.finish()
-                    await self?.checkEntitlement()
                 }
             }
         }

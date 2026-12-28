@@ -19,6 +19,7 @@ struct EntitlementTests {
     }
 
     @Test("Free features list is accurate")
+    @MainActor
     func freeFeaturesList() {
         let freeFeatures = SaneBarEntitlementManager.freeFeatures
         #expect(freeFeatures.contains("Hide YouTube Shorts"))
@@ -31,6 +32,7 @@ struct EntitlementTests {
     }
 
     @Test("Pro-only features list is accurate")
+    @MainActor
     func proOnlyFeaturesList() {
         let proFeatures = SaneBarEntitlementManager.proOnlyFeatures
         #expect(proFeatures.contains("Focus Schedule (daily, weekdays, weekends)"))
@@ -55,18 +57,29 @@ struct EntitlementTests {
     #if !SETAPP
     @Test("SaneBar product ID follows bundle ID pattern")
     func productIDPattern() {
-        #expect(SaneBarProduct.pro.rawValue == "com.sanebar.app.pro")
+        #expect(SaneBarProduct.pro.rawValue == "com.sanebar.app.pro.unlock")
         #expect(SaneBarProduct.pro.rawValue.hasPrefix(SaneBarSharedStorage.appBundleID))
     }
 
-    @Test("Grandfathering threshold is build 3005")
-    func grandfatheringThreshold() {
-        let lastPaidBuild = 3005
-        #expect(lastPaidBuild > 0)
-        #expect(3004 <= lastPaidBuild)
-        #expect(3005 <= lastPaidBuild)
-        #expect(3006 > lastPaidBuild)
-        #expect(3100 > lastPaidBuild)
+    @Test("Original paid versions use marketing versions on Mac and build numbers on iOS")
+    func paidVersions() {
+        #expect(PaidVersion.mac.includes("3.0") == true)
+        #expect(PaidVersion.mac.includes("3.0.1") == true)
+        #expect(PaidVersion.mac.includes("3.0.10") == false)
+        #expect(PaidVersion.mac.includes("3.1") == false)
+        #expect(PaidVersion.mac.includes("") == nil)
+        #expect(PaidVersion.mac.includes("3..1") == nil)
+        #expect(PaidVersion.iOS.includes("3005") == true)
+        #expect(PaidVersion.iOS.includes("3006") == false)
+        #expect(PaidVersion.iOS.includes("3.0.1") == nil)
+    }
+
+    @Test("An inconclusive refresh preserves access until StoreKit supplies a decision")
+    func refresh() {
+        #expect(ProEntitlementReason.resolve(previous: .purchased, paid: nil, purchased: nil) == .purchased)
+        #expect(ProEntitlementReason.resolve(previous: .grandfathered, paid: nil, purchased: false) == .grandfathered)
+        #expect(ProEntitlementReason.resolve(previous: .purchased, paid: nil, purchased: false) == .none)
+        #expect(ProEntitlementReason.resolve(previous: .none, paid: false, purchased: true) == .purchased)
     }
     #endif
 
@@ -81,43 +94,22 @@ struct EntitlementTests {
     #endif
 }
 
-@Suite("Review Prompt Manager Tests")
+#if !SETAPP
+@MainActor
 struct ReviewPromptTests {
-    private func makeDefaults() -> UserDefaults {
-        let suite = "com.sanebar.app.test.review.\(UUID().uuidString)"
-        let ud = UserDefaults(suiteName: suite)!
-        ud.removePersistentDomain(forName: suite)
-        return ud
-    }
-
-    @Test("Review prompt keys are namespaced")
-    func keysAreNamespaced() {
-        #expect("SaneBarLastReviewPromptDate".hasPrefix("SaneBar"))
-        #expect("SaneBarSuccessfulUseDays".hasPrefix("SaneBar"))
-        #expect("SaneBarLastRecordedDay".hasPrefix("SaneBar"))
-        #expect("SaneBarReviewPromptCount".hasPrefix("SaneBar"))
-    }
-
-    @Test("App Store ID is correct")
-    func appStoreID() {
-        let url = "https://apps.apple.com/app/id6759464256?action=write-review"
-        #expect(url.contains("6759464256"))
-        #expect(url.contains("action=write-review"))
-    }
-
-    @Test("Reset clears all review prompt state")
-    func resetClearsState() {
-        let defaults = makeDefaults()
-        defaults.set(Date().timeIntervalSince1970, forKey: "SaneBarLastReviewPromptDate")
-        defaults.set(5, forKey: "SaneBarSuccessfulUseDays")
-        defaults.set(Date().timeIntervalSince1970, forKey: "SaneBarLastRecordedDay")
-        defaults.set(2, forKey: "SaneBarReviewPromptCount")
-
-        ReviewPromptManager.resetForTesting(defaults: defaults)
-
-        #expect(defaults.double(forKey: "SaneBarLastReviewPromptDate") == 0)
-        #expect(defaults.integer(forKey: "SaneBarSuccessfulUseDays") == 0)
-        #expect(defaults.double(forKey: "SaneBarLastRecordedDay") == 0)
-        #expect(defaults.integer(forKey: "SaneBarReviewPromptCount") == 0)
+    @Test("Count distinct successful days and allow three requests in a rolling year")
+    func rateLimit() throws {
+        let suite = "SaneBar.review.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var requests: [Int] = []
+        for day in [0, 0, 1, 2, 3, 91, 92, 182, 272, 366, 367] {
+            ReviewPromptManager.recordSuccessfulUse(defaults: defaults, now: start.addingTimeInterval(Double(day) * 86400)) {
+                requests.append(day)
+            }
+        }
+        #expect(requests == [2, 92, 182, 367])
     }
 }
+#endif

@@ -327,7 +327,7 @@
                                 )
                         }
                         .buttonStyle(.plain)
-                        .disabled(store.isKidsLocked || !isPro)
+                        .disabled(store.isKidsLocked)
                         .opacity((store.isKidsLocked || !isPro) && !selected ? 0.6 : 1)
                         .accessibilityAddTraits(selected ? .isSelected : [])
                         .accessibilityIdentifier("schedule.\(mode.rawValue)")
@@ -469,7 +469,6 @@
             }
             .toggleStyle(switchStyle)
             .frame(minHeight: 52)
-            .disabled(isProFeature && !isPro)
             .opacity(isProFeature && !isPro ? 0.7 : 1)
             .accessibilityIdentifier("rule.\(rule.id)")
         }
