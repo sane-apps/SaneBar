@@ -30,3 +30,4 @@ person must do this tick).
 | `SaneMaster.rb` | Build/test/launch dispatcher: uses private SaneApps infra when available, falls back to standalone mode |
 | `SaneMaster_standalone.rb` | Minimal standalone build/test helper (plain `xcodebuild`) for contributors |
 | `customer_ui_action_sweep.rb` | Presses every customer control in `Tests/CustomerUIActions.yml` on the maintainer's Mac and writes a receipt |
+| `run_mac_driver.sh` | Runs `Tests/MacDriverUITests.swift` on a script for the sweep |

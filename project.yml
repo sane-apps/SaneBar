@@ -71,6 +71,10 @@ schemes:
       targets:
         SaneBariOS: all
         SaneBarProUITestsiOS: [test]
+    run:
+      config: Debug
+      # Without this the app on the simulator asks the real App Store for a sign-in.
+      storeKitConfiguration: SaneBar/SaneBarProducts.storekit
     test:
       # The simulator's StoreKit test service refuses Release builds. The debug-only launch switches are not used.
       config: Debug
@@ -364,6 +368,7 @@ targets:
     deploymentTarget: 14.0
     sources:
       - path: Tests/ProPurchaseUITests.swift
+      - path: Tests/MacDriverUITests.swift
       - path: SaneBar/SaneBarProducts.storekit
         buildPhase: resources
     dependencies:

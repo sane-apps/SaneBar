@@ -15,6 +15,7 @@
 		05C90C4971C2D41E0301E435 /* rules.json in Resources */ = {isa = PBXBuildFile; fileRef = AE7C7A6ADA38561BA0607559 /* rules.json */; };
 		073DF5E5C5A4606A78304F2C /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		08DFCBD6E03A4819010F8A32 /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 4C84DF40BC844330E3BC5B11 /* lib */; };
+		0A4C47861329F715798C18A2 /* MacDriverUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1DFD051C20A8C4C0B35D33 /* MacDriverUITests.swift */; };
 		0D0B907D80D15DA7ABF63F87 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = F17F5A78A727AFFA1486B6B9 /* popup.css */; };
 		0D825B74992BF3AEC28B2700 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */; };
 		0E1E6B2B4192BA283AE81D50 /* SetappIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E62E967D54B1162E94C033F /* SetappIntegration.swift */; };
@@ -237,6 +238,7 @@
 		4C84DF40BC844330E3BC5B11 /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = SafariExtension/Resources/lib; sourceTree = SOURCE_ROOT; };
 		5715CF0BB14DF050F8E1395C /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		5B6F016F5F65C4F455F5156D /* SaneBarSafariExtensioniOS.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SaneBarSafariExtensioniOS.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5D1DFD051C20A8C4C0B35D33 /* MacDriverUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacDriverUITests.swift; sourceTree = "<group>"; };
 		5E62E967D54B1162E94C033F /* SetappIntegration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetappIntegration.swift; sourceTree = "<group>"; };
 		5F74FEC70448A6E6567BADC6 /* SaneBarSafariExtensionMac.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SaneBarSafariExtensionMac.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		655CCBCF2D51C633F9506201 /* SaneBarProUITestsiOS.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SaneBarProUITestsiOS.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -319,6 +321,7 @@
 			isa = PBXGroup;
 			children = (
 				45C7A6C604CC10C1B69CAD93 /* EntitlementTests.swift */,
+				5D1DFD051C20A8C4C0B35D33 /* MacDriverUITests.swift */,
 				1CF1D55C96B3F5CD1BA5911A /* ProPurchaseUITests.swift */,
 				EA9F7B7D87E4974102F98580 /* SaneBarUniversalTests.swift */,
 				7AB6476C584E1197D3711509 /* SetappBuildSourceTests.swift */,
@@ -896,6 +899,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A4C47861329F715798C18A2 /* MacDriverUITests.swift in Sources */,
 				BED0F9683E8983421650FCA7 /* ProPurchaseUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

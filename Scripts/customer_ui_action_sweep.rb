@@ -10,7 +10,10 @@
 #      guide that is open at launch.
 #   2. Main run: ONE driver script that presses every customer control listed
 #      in Tests/CustomerUIActions.yml, checks the result after each press, and
-#      takes one screenshot per action. At the end it puts every switch,
+#      takes one screenshot per action. It starts in Basic, where Pro controls
+#      must open the paywall, buys Pro through the paywall with Apple's local
+#      StoreKit test service, runs the other actions in Pro, and refunds the
+#      test purchase last. Before the refund it puts every switch,
 #      the main switch and the schedule back to the values the probe read,
 #      removes the test PIN, closes the guide, and checks that it did.
 #   3. Receipt: reads the driver log line by line. An action passes only when
@@ -18,9 +21,9 @@
 #      and its screenshot exists with real size. Nothing from the manifest is
 #      counted as proof unless a log line backs it.
 #
-# The driver is a scripted XCUITest runner (MacDriverUITests.swift) started by
-# run-driver.sh under `SaneMaster.rb heavy_run`. Its folder comes from
-# SANEBAR_UI_DRIVER_DIR (default: outputs/mac-proof-runner in this repo).
+# The driver is a scripted XCUITest (Tests/MacDriverUITests.swift) started by
+# Scripts/run_mac_driver.sh under `SaneMaster.rb heavy_run`. It tests the copy
+# at SANEBAR_APP_PATH (default: /Applications/SaneBar.app).
 #
 # Usage:
 #   ruby Scripts/customer_ui_action_sweep.rb            # probe, main run, receipt
@@ -69,6 +72,15 @@ module SaneBarCustomerUISweep
   # Labels in the Safari popup on youtube.com (SafariExtension/Resources/rules.json).
   POPUP_YT_ROWS = YT_ROWS
   POPUP_FLIP_ROW = 'Hide comments'
+  # The rows ContentView draws with proToggleRow; in Basic their label ends in ", PRO".
+  PRO_ROWS = (YT_ROWS.drop(2) + ['Hide suggested posts', 'Hide Reddit home feed', 'Hide LinkedIn home feed']).freeze
+  FREE_ROW = 'Hide Shorts (shelf, tab, search)'
+  KIDS_UPGRADE = 'Upgrade to Pro to Use Kids Lock'
+  PAYWALL = 'Upgrade to SaneBar Pro'
+  PRO_ID = 'com.sanebar.app.pro'
+  # The test service sells at the price in the StoreKit file, which must match App Store Connect.
+  PRO_PRICE = JSON.parse(File.read(File.join(REPO_ROOT, 'SaneBar/SaneBarProducts.storekit')))
+                  .fetch('products').find { |p| p['productID'] == PRO_ID }.fetch('displayPrice')
   RELAUNCH_ROW = 'Hide Reddit home feed'
   # Same text as FocusScheduleMode.title and FocusSchedule.humanSummary (Shared/SaneBarSettings.swift).
   SCHEDULES = {
@@ -99,6 +111,27 @@ module SaneBarCustomerUISweep
       steps: ['Open the Sites tab.', 'Click the main switch once.', 'Click the main switch again.'],
       outputs: ['The main switch changes position and the status line reads Status: Paused.',
                 'The second click turns protection back on and the status line reads Status: Active.'] },
+    { id: 'basic-pro-switches', level: 'full_runtime_completion',
+      steps: ['Open the Sites tab in Basic.', 'Click each of the seven Pro switches, closing the paywall each time.',
+              'Click a free switch twice.'],
+      outputs: ['Each Pro switch carries a PRO badge.', 'Clicking a Pro switch opens the paywall.',
+                'The Pro switch stays off.', 'The free switch moves both ways without a paywall.'] },
+    { id: 'basic-focus-schedule', level: 'full_runtime_completion',
+      steps: ['Click Daily, Weekdays and Weekends in Basic, closing the paywall each time.', 'Click Always On.'],
+      outputs: ['Each timed mode opens the paywall and the schedule stays on Always On.',
+                'Always On works without a paywall.'] },
+    { id: 'basic-safari-popup', level: 'full_runtime_completion',
+      steps: ['Open the SaneBar popup on youtube.com in Basic.', 'Click a Pro switch in the popup.',
+              'Click a free switch in the popup twice.', 'Close the popup and the tab.'],
+      outputs: ['The popup marks the Pro switches PRO and says to open the app to unlock them.',
+                'The Pro switch cannot be turned on from the popup.',
+                'The free switch moves both ways in the popup.'] },
+    { id: 'buy-pro', level: 'full_runtime_completion',
+      steps: ['Open the Kids Lock tab in Basic and click Upgrade to Pro to Use Kids Lock.', 'Read the paywall.',
+              'Click the Upgrade button.', 'Open the Sites tab.', 'Quit SaneBar and open it again.'],
+      outputs: ['Kids Lock offers Pro instead of a PIN.', 'The paywall names the price and offers Restore Purchases.',
+                'One Pro purchase is made and the paywall closes.',
+                'Kids Lock offers a PIN and the PRO badges are gone.', 'Pro is still on after the relaunch.'] },
     { id: 'focus-schedule-modes', level: 'runtime_visual',
       steps: ['Open the Sites tab.', 'Click Daily in Focus Schedule.', 'Click Weekdays.', 'Click Weekends.',
               'Click Always On.', 'Click the mode that was selected before the test.'],
@@ -197,7 +230,10 @@ module SaneBarCustomerUISweep
     { id: 'kids-lock-remove-pin', level: 'full_runtime_completion',
       steps: ['Click Remove PIN.', 'Enter the PIN.'],
       outputs: ['The PIN pad asks for the current PIN.',
-                'The PIN is removed: Set 4-Digit Kids Lock PIN appears again and Remove PIN is gone.'] }
+                'The PIN is removed: Set 4-Digit Kids Lock PIN appears again and Remove PIN is gone.'] },
+    { id: 'refund-returns-basic', level: 'full_runtime_completion',
+      steps: ['Refund the test purchase while SaneBar is open.', 'Open the Kids Lock tab.', 'Open the Sites tab.'],
+      outputs: ['Kids Lock asks for Pro again.', 'The PRO badges are back.'] }
   ].freeze
 
   # ---------------------------------------------------------------------------
@@ -252,6 +288,11 @@ module SaneBarCustomerUISweep
       add("windows | #{bundle}", type: :windows, bundle: bundle, expect: { k: :observe })
     end
 
+    # what: basic, bought or refund, with Apple's local StoreKit test service.
+    def storekit(what, want: nil, proves: nil)
+      add("storekit | #{what}", type: :storekit, text: what, expect: { k: :storekit, want: want }, proves: proves)
+    end
+
     # press never aborts the run; enabled: true/false/nil (nil = do not care).
     def press(bundle, kind, text, enabled: true, proves: nil, optional: false, key: nil)
       expect = optional ? { k: :optional } : { k: :press, enabled: enabled }
@@ -298,6 +339,15 @@ module SaneBarCustomerUISweep
       add("shot | #{name}", type: :shot, text: name, expect: { k: :shot, file: "#{name}.png" })
     end
 
+    # The control just clicked must have opened the paywall; close it again.
+    def paywall_opens(proves:, shot: nil)
+      exists(APP, 'text', PAYWALL, proves: proves)
+      shotwin(APP, shot) if shot
+      press(APP, 'button', 'paywall.close')
+      wait(1.2)
+      exists(APP, 'text', PAYWALL, present: false)
+    end
+
     def tab(name)
       press(APP, 'button', name)
       wait(1)
@@ -332,6 +382,7 @@ module SaneBarCustomerUISweep
     def probe
       b = Builder.new
       b.segment('probe', 0)
+      b.storekit('basic')
       b.activate(APP)
       b.wait(3)
       b.exists(APP, 'button', 'onboarding.skip', observe: true, key: :guide_skip)
@@ -374,6 +425,7 @@ module SaneBarCustomerUISweep
 
       # Setup: app in front, guide closed, Sites tab, protection on for the duration of the run.
       b.segment('setup', 0)
+      b.storekit('basic')
       b.activate(APP)
       b.wait(3)
       b.press(APP, 'button', 'onboarding.skip', optional: true)
@@ -398,6 +450,120 @@ module SaneBarCustomerUISweep
       b.wait(1.5)
       b.exists(APP, 'checkbox', MASTER, value: '1', proves: 1)
       b.exists(APP, 'text', 'Status: Active', proves: 1)
+
+      # --- basic-pro-switches
+      if yt_on && ig_on
+        b.segment('basic-pro-switches', 0)
+        b.tab('Sites')
+        PRO_ROWS.each { |r| b.exists(APP, 'checkbox', "#{r}, PRO", proves: 0) }
+        b.segment('basic-pro-switches', 1)
+        PRO_ROWS.each do |r|
+          # A Pro switch saved as on stays on in Basic until someone turns it off.
+          b.set(APP, r, false) if rows.fetch(r)
+          b.set_refused(APP, r, false, proves: 2)
+          b.paywall_opens(proves: 1, shot: r == PRO_ROWS.first ? 'b01-basic-paywall' : nil)
+          b.exists(APP, 'checkbox', r, value: '0', proves: 2)
+        end
+        b.shotwin(APP, 'b02-basic-pro-switches')
+        b.segment('basic-pro-switches', 2)
+        b.scroll_top
+        [!rows.fetch(FREE_ROW), rows.fetch(FREE_ROW)].each { |want| b.set(APP, FREE_ROW, want, proves: 3) }
+        b.exists(APP, 'text', PAYWALL, present: false, proves: 3)
+      else
+        skipped['basic-pro-switches'] = 'The YouTube or Instagram section was off when the sweep started, ' \
+                                        'so its Pro switches were hidden.'
+      end
+
+      # --- basic-focus-schedule
+      b.segment('basic-focus-schedule', 0)
+      b.tab('Sites')
+      b.press(APP, 'button', SCHEDULES['always'][:button]) unless state[:schedule] == 'always'
+      %w[daily weekdays weekends].each do |mode|
+        b.press(APP, 'button', SCHEDULES[mode][:button], proves: 0)
+        b.wait(1)
+        b.paywall_opens(proves: 0)
+        b.exists(APP, 'text', SCHEDULES['always'][:summary], proves: 0)
+      end
+      b.segment('basic-focus-schedule', 1)
+      b.press(APP, 'button', SCHEDULES['always'][:button], proves: 1)
+      b.wait(1)
+      b.exists(APP, 'text', PAYWALL, present: false, proves: 1)
+      b.exists(APP, 'text', SCHEDULES['always'][:summary], proves: 1)
+      b.shotwin(APP, 'b03-basic-focus-schedule')
+
+      # --- basic-safari-popup
+      if yt_on && ig_on
+        free = rows.fetch(FREE_ROW)
+        b.segment('basic-safari-popup', 0)
+        b.activate(SAFARI)
+        b.wait(1.5)
+        b.key(SAFARI, 't', 'cmd')
+        b.wait(1)
+        b.url(YOUTUBE_URL)
+        b.wait(8)
+        b.exists(SAFARI, 'button', TOOLBAR_BUTTON, key: :toolbar_c)
+        b.press(SAFARI, 'button', TOOLBAR_BUTTON)
+        b.wait(4)
+        b.exists(SAFARI, 'text', 'Open the SaneBar app to unlock the PRO switches', proves: 0)
+        YT_ROWS.drop(2).each { |r| b.exists(SAFARI, 'checkbox', "#{r} PRO", value: '0', enabled: false, proves: 0) }
+        b.shotwin(SAFARI, 'b04-basic-safari-popup')
+        b.segment('basic-safari-popup', 1)
+        b.press(SAFARI, 'checkbox', POPUP_FLIP_ROW, enabled: false, proves: 1)
+        b.wait(1)
+        b.exists(SAFARI, 'checkbox', POPUP_FLIP_ROW, value: '0', proves: 1)
+        b.segment('basic-safari-popup', 2)
+        [!free, free].each do |want|
+          b.set(SAFARI, FREE_ROW, want, proves: 2)
+          b.wait(1)
+        end
+        b.segment('basic-safari-popup', 3)
+        b.key(SAFARI, 'escape')
+        b.wait(1)
+        b.exists(SAFARI, 'checkbox', POPUP_FLIP_ROW, present: false)
+        b.key(SAFARI, 'w', 'cmd', optional: true)
+        b.wait(1)
+        b.activate(APP)
+        b.wait(1.5)
+      else
+        skipped['basic-safari-popup'] = 'The YouTube or Instagram section was off when the sweep started.'
+      end
+
+      # --- buy-pro
+      b.segment('buy-pro', 0)
+      b.tab('Kids Lock')
+      b.exists(APP, 'button', 'Set 4-Digit Kids Lock PIN', present: false, proves: 0)
+      b.press(APP, 'button', KIDS_UPGRADE, proves: 0)
+      b.wait(1.5)
+      b.exists(APP, 'text', PAYWALL, proves: 0)
+      b.segment('buy-pro', 1)
+      b.exists(APP, 'button', "Upgrade for $#{PRO_PRICE}", proves: 1)
+      b.exists(APP, 'text', 'One-time purchase. No subscription.', proves: 1)
+      b.exists(APP, 'button', 'Restore Purchases', proves: 1)
+      b.shotwin(APP, 'b05-paywall')
+      b.segment('buy-pro', 2)
+      b.press(APP, 'button', "Upgrade for $#{PRO_PRICE}", proves: 2)
+      b.wait(6)
+      b.exists(APP, 'text', PAYWALL, present: false, proves: 2)
+      b.storekit('bought', want: "products=[\"#{PRO_ID}\"]", proves: 2)
+      b.exists(APP, 'button', 'Set 4-Digit Kids Lock PIN', proves: 3)
+      b.segment('buy-pro', 3)
+      b.tab('Sites')
+      b.exists(APP, 'checkbox', "#{RELAUNCH_ROW}, PRO", present: false, proves: 3)
+      b.shotwin(APP, 'b06-pro-sites')
+      b.segment('buy-pro', 4)
+      b.terminate(APP)
+      b.wait(2)
+      b.launch(APP)
+      b.wait(5)
+      b.tab('Kids Lock')
+      b.exists(APP, 'button', KIDS_UPGRADE, present: false, proves: 4)
+      b.exists(APP, 'button', 'Set 4-Digit Kids Lock PIN', proves: 4)
+
+      # Pro is on: put back the Pro switches that basic-pro-switches had to turn off.
+      b.segment('setup', 1)
+      b.tab('Sites')
+      PRO_ROWS.each { |r| b.set(APP, r, true) if rows[r] }
+      b.scroll_top
 
       # --- focus-schedule-modes
       b.segment('focus-schedule-modes', 0)
@@ -825,6 +991,19 @@ module SaneBarCustomerUISweep
       b.wait(1)
       b.scroll_top
 
+      # --- refund-returns-basic: last, because Basic cannot put a Pro switch back on.
+      b.segment('refund-returns-basic', 0)
+      b.storekit('refund', want: "product=#{PRO_ID}", proves: 0)
+      b.wait(5)
+      b.segment('refund-returns-basic', 1)
+      b.tab('Kids Lock')
+      b.exists(APP, 'button', KIDS_UPGRADE, proves: 0)
+      b.exists(APP, 'button', 'Set 4-Digit Kids Lock PIN', present: false, proves: 0)
+      b.shotwin(APP, 'b07-refund-basic')
+      b.segment('refund-returns-basic', 2)
+      b.tab('Sites')
+      b.exists(APP, 'checkbox', "#{RELAUNCH_ROW}, PRO", proves: 1)
+
       [b, skipped]
     end
   end
@@ -873,6 +1052,7 @@ module SaneBarCustomerUISweep
       when :key then ["key #{cmd[:text]}"]
       when :url then ["url #{cmd[:text]} "]
       when :scroll then ['scroll ']
+      when :storekit then ["storekit #{cmd[:text]} "]
       when :windows then ["windows #{cmd[:bundle]}"]
       else []
       end
@@ -942,6 +1122,9 @@ module SaneBarCustomerUISweep
       case e[:k]
       when :optional, :observe, :logged
         [true, nil]
+      when :storekit
+        ok = body.start_with?("storekit #{cmd[:text]} OK") && (e[:want].nil? || body.include?(e[:want]))
+        ok ? [true, nil] : [false, "StoreKit test service: #{body}"]
       when :url
         data[:field_ok] ? [true, nil] : [false, 'Safari address field did not hold the URL']
       when :press
@@ -1155,7 +1338,6 @@ module SaneBarCustomerUISweep
       issues.each { |m| puts "  - #{m}" }
       skipped.each { |id, why| puts "Skipped in this plan: #{id}: #{why}" }
       puts
-      puts "Driver folder: #{driver_dir_note}"
       puts "SaneMaster: #{sanemaster_path || 'NOT FOUND (set SANEMASTER_PATH)'}"
       puts
       puts '=== Probe driver script ==='
@@ -1266,8 +1448,8 @@ module SaneBarCustomerUISweep
         mine = results.select { |r| r[:action] == id }
         reasons = []
         reasons << skipped[id] if skipped[id]
-        if %w[safari-popup-switches safari-popup-kids-lock].include?(id)
-          gate = mine.find { |r| %i[toolbar_a toolbar_b].include?(r[:key]) }
+        if %w[basic-safari-popup safari-popup-switches safari-popup-kids-lock].include?(id)
+          gate = mine.find { |r| %i[toolbar_a toolbar_b toolbar_c].include?(r[:key]) }
           if gate && !gate[:ok]
             reasons.unshift('SaneBar is not enabled in Safari (no SaneBar button in the Safari toolbar)')
           end
@@ -1310,7 +1492,7 @@ module SaneBarCustomerUISweep
         if mine.any? { |r| r[:log] }
           evidence << { type: 'log', detail: "Driver log for #{id}: #{mine.count { |r| r[:log] }} command lines checked", path: log_rel }
         end
-        inputs = mine.select { |r| r[:log] && r[:log] =~ /\] (press OK|set '|url |key |terminate |launch )/ }.map { |r| r[:log] }
+        inputs = mine.select { |r| r[:log] && r[:log] =~ /\] (press OK|set '|url |key |terminate |launch |storekit )/ }.map { |r| r[:log] }
 
         action_results[id] = {
           status: passed ? 'passed' : 'failed',
@@ -1324,7 +1506,7 @@ module SaneBarCustomerUISweep
           output_assertions: assertions,
           workflow: {
             runner: RUNNER_REL,
-            driver: 'MacDriverUITests.swift via run-driver.sh under SaneMaster heavy_run',
+            driver: 'Tests/MacDriverUITests.swift via Scripts/run_mac_driver.sh under SaneMaster heavy_run',
             outcome: passed ? "passed: #{mine.count { |r| r[:ok] && r[:log] }} driver lines matched the expected state" : "failed: #{reasons.first}",
             steps_covered: covered,
             steps_evidence: steps_evidence,
@@ -1439,22 +1621,8 @@ module SaneBarCustomerUISweep
       abort("Run the sweep on the Mac mini (this host is #{host}). --plan and --from-log work anywhere.")
     end
 
-    def driver_dir
-      File.expand_path(ENV.fetch('SANEBAR_UI_DRIVER_DIR', File.join('outputs', 'mac-proof-runner')), REPO_ROOT)
-    end
-
-    def driver_dir_note
-      env = ENV['SANEBAR_UI_DRIVER_DIR'] ? 'from SANEBAR_UI_DRIVER_DIR' : 'default'
-      ok = File.file?(File.join(driver_dir, 'run-driver.sh')) ? 'run-driver.sh found' : 'run-driver.sh NOT FOUND'
-      "#{rel(driver_dir)} (#{env}; #{ok})"
-    end
-
     def driver_script!
-      path = File.join(driver_dir, 'run-driver.sh')
-      return path if File.file?(path) && File.executable?(path)
-
-      abort("Mac UI driver not found at #{path}. Set SANEBAR_UI_DRIVER_DIR to the folder that holds " \
-            'run-driver.sh and MacDriverUITests.swift.')
+      File.join(REPO_ROOT, 'Scripts', 'run_mac_driver.sh')
     end
 
     def sanemaster_path

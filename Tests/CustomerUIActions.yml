@@ -39,6 +39,156 @@ actions:
   expected_outputs:
   - 'The main switch changes position and the status line reads Status: Paused.'
   - 'The second click turns protection back on and the status line reads Status: Active.'
+- id: basic-pro-switches
+  title: 'Basic: Pro switches open the paywall and stay off'
+  surfaces:
+  - 'SaneBar Mac app window'
+  - 'Sites tab'
+  - 'Paywall'
+  steps:
+  - 'Open the Sites tab in Basic.'
+  - 'Click each of the seven Pro switches, closing the paywall each time.'
+  - 'Click a free switch twice.'
+  assertions:
+  - 'All seven Pro switches carry a PRO badge and refuse to turn on.'
+  - 'A free switch needs no purchase.'
+  evidence:
+  - 'One driver screenshot taken during this action (unique file per action)'
+  - 'Driver log lines for every click and check in this action'
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - pro_basic_gate_drift
+  - activation_noop
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - 'The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.'
+    - 'Apple''s local StoreKit test service runs with no purchase, so SaneBar starts in Basic. No App Store account or money is involved.'
+    - 'A Pro switch saved as on is turned off first, which Basic allows, and put back once Pro is on.'
+  user_inputs:
+  - 'Click each Pro switch.'
+  - 'Click Close on the paywall.'
+  - 'Click Hide Shorts twice.'
+  expected_outputs:
+  - 'Each Pro switch carries a PRO badge.'
+  - 'Clicking a Pro switch opens the paywall.'
+  - 'The Pro switch stays off.'
+  - 'The free switch moves both ways without a paywall.'
+- id: basic-focus-schedule
+  title: 'Basic: timed Focus Schedule modes open the paywall'
+  surfaces:
+  - 'SaneBar Mac app window'
+  - 'Sites tab'
+  - 'Focus Schedule card'
+  - 'Paywall'
+  steps:
+  - 'Click Daily, Weekdays and Weekends in Basic, closing the paywall each time.'
+  - 'Click Always On.'
+  assertions:
+  - 'The schedule stays on Always On.'
+  - 'Always On needs no purchase.'
+  evidence:
+  - 'One driver screenshot taken during this action (unique file per action)'
+  - 'Driver log lines for every click and check in this action'
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - pro_basic_gate_drift
+  - activation_noop
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - 'The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.'
+    - 'Apple''s local StoreKit test service runs with no purchase, so SaneBar starts in Basic. No App Store account or money is involved.'
+  user_inputs:
+  - 'Click Daily, Weekdays, Weekends and Always On.'
+  - 'Click Close on the paywall.'
+  expected_outputs:
+  - 'Each timed mode opens the paywall and the schedule stays on Always On.'
+  - 'Always On works without a paywall.'
+- id: basic-safari-popup
+  title: 'Basic: the Safari popup keeps Pro switches off'
+  surfaces:
+  - 'Safari toolbar'
+  - 'SaneBar popup on youtube.com'
+  steps:
+  - 'Open the SaneBar popup on youtube.com in Basic.'
+  - 'Click a Pro switch in the popup.'
+  - 'Click a free switch in the popup twice.'
+  - 'Close the popup and the tab.'
+  assertions:
+  - 'Pro switches are marked and disabled.'
+  - 'Free switches still work in the popup.'
+  evidence:
+  - 'One driver screenshot taken during this action (unique file per action)'
+  - 'Driver log lines for every click and check in this action'
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - pro_basic_gate_drift
+  - external_integration_stub
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - 'The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.'
+    - 'Apple''s local StoreKit test service runs with no purchase, so SaneBar starts in Basic. No App Store account or money is involved.'
+    - 'SaneBar is ticked in Safari > Settings > Extensions and its button is in the Safari toolbar.'
+  user_inputs:
+  - 'Click the SaneBar toolbar button on youtube.com.'
+  - 'Click Hide comments, then Hide Shorts twice.'
+  expected_outputs:
+  - 'The popup marks the Pro switches PRO and says to open the app to unlock them.'
+  - 'The Pro switch cannot be turned on from the popup.'
+  - 'The free switch moves both ways in the popup.'
+- id: buy-pro
+  title: 'Buying Pro from the paywall unlocks everything and survives a relaunch'
+  surfaces:
+  - 'SaneBar Mac app window'
+  - 'Kids Lock tab'
+  - 'Paywall'
+  - 'Sites tab'
+  steps:
+  - 'Open the Kids Lock tab in Basic and click Upgrade to Pro to Use Kids Lock.'
+  - 'Read the paywall.'
+  - 'Click the Upgrade button.'
+  - 'Open the Sites tab.'
+  - 'Quit SaneBar and open it again.'
+  assertions:
+  - 'One purchase of com.sanebar.app.pro is recorded.'
+  - 'Pro survives a relaunch.'
+  evidence:
+  - 'One driver screenshot taken during this action (unique file per action)'
+  - 'Driver log lines for every click and check in this action'
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - pro_basic_gate_drift
+  - activation_noop
+  - persistence_or_relaunch_reset
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - 'The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.'
+    - 'Apple''s local StoreKit test service runs with no purchase, so SaneBar starts in Basic. No App Store account or money is involved.'
+  user_inputs:
+  - 'Click Upgrade to Pro to Use Kids Lock.'
+  - 'Click the Upgrade button.'
+  - 'Quit SaneBar and open it again.'
+  expected_outputs:
+  - 'Kids Lock offers Pro instead of a PIN.'
+  - 'The paywall names the price and offers Restore Purchases.'
+  - 'One Pro purchase is made and the paywall closes.'
+  - 'Kids Lock offers a PIN and the PRO badges are gone.'
+  - 'Pro is still on after the relaunch.'
 - id: focus-schedule-modes
   title: Focus Schedule modes switch and show their hours
   surfaces:
@@ -69,6 +219,7 @@ actions:
   functional_state:
     description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
     setup_steps:
+    - Pro is on, bought by buy-pro with the local StoreKit test service.
     - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
   user_inputs:
   - Click Daily, Weekdays, Weekends and Always On in Focus Schedule.
@@ -105,6 +256,7 @@ actions:
   functional_state:
     description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
     setup_steps:
+    - Pro is on, bought by buy-pro with the local StoreKit test service.
     - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
     - The YouTube section is on (otherwise its rows are hidden and the action fails with that reason).
   user_inputs:
@@ -144,6 +296,7 @@ actions:
   functional_state:
     description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
     setup_steps:
+    - Pro is on, bought by buy-pro with the local StoreKit test service.
     - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
     - The Instagram section is on (otherwise its rows are hidden and the action fails with that reason).
   user_inputs:
@@ -180,6 +333,7 @@ actions:
   functional_state:
     description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
     setup_steps:
+    - Pro is on, bought by buy-pro with the local StoreKit test service.
     - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
   user_inputs:
   - Click each of the four switches, then click it again.
@@ -213,6 +367,7 @@ actions:
   functional_state:
     description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
     setup_steps:
+    - Pro is on, bought by buy-pro with the local StoreKit test service.
     - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
   user_inputs:
   - Click Hide Reddit home feed.
@@ -451,6 +606,7 @@ actions:
   functional_state:
     description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
     setup_steps:
+    - Pro is on, bought by buy-pro with the local StoreKit test service.
     - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
     - SaneBar is ticked in Safari > Settings > Extensions and its button is in the Safari toolbar.
     - The YouTube section is on (the probe reads Hide comments from it).
@@ -490,6 +646,7 @@ actions:
   functional_state:
     description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
     setup_steps:
+    - Pro is on, bought by buy-pro with the local StoreKit test service.
     - The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.
     - No Kids Lock PIN is set when the sweep starts (the probe stops the run otherwise).
     - The PIN is entered on the on-screen keypad (the sheet has no text field).
@@ -675,3 +832,35 @@ actions:
   expected_outputs:
   - The PIN pad asks for the current PIN.
   - 'The PIN is removed: Set 4-Digit Kids Lock PIN appears again and Remove PIN is gone.'
+- id: refund-returns-basic
+  title: 'A refund returns the app to Basic while it is open'
+  surfaces:
+  - 'SaneBar Mac app window'
+  - 'Kids Lock tab'
+  - 'Sites tab'
+  steps:
+  - 'Refund the test purchase while SaneBar is open.'
+  - 'Open the Kids Lock tab.'
+  - 'Open the Sites tab.'
+  assertions:
+  - 'Pro ends without a relaunch.'
+  evidence:
+  - 'One driver screenshot taken during this action (unique file per action)'
+  - 'Driver log lines for every click and check in this action'
+  required_proof_level: full_runtime_completion
+  required_evidence_types:
+  - screenshot
+  - log
+  historical_failure_classes:
+  - pro_basic_gate_drift
+  functional_state:
+    description: SaneBar 3 installed and running on the Mac mini, driven through the XCUITest Mac driver.
+    setup_steps:
+    - 'The sweep first reads the current switch values, schedule and Kids Lock state, so it can put them back.'
+    - 'Pro was bought by buy-pro with the local StoreKit test service.'
+  user_inputs:
+  - 'Click Kids Lock.'
+  - 'Click Sites.'
+  expected_outputs:
+  - 'Kids Lock asks for Pro again.'
+  - 'The PRO badges are back.'
