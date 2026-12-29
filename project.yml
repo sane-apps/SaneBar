@@ -55,6 +55,27 @@ schemes:
     archive:
       config: Release
 
+  # Buys Pro in the real app with Apple's local StoreKit test service. On their own because they open windows.
+  SaneBarProUITests:
+    build:
+      targets:
+        SaneBar: all
+        SaneBarProUITests: [test]
+    test:
+      config: Release
+      targets:
+        - SaneBarProUITests
+
+  SaneBarProUITestsiOS:
+    build:
+      targets:
+        SaneBariOS: all
+        SaneBarProUITestsiOS: [test]
+    test:
+      config: Release
+      targets:
+        - SaneBarProUITestsiOS
+
   # Setapp (app 1848). Archive with SaneProcess setapp_package; see Setapp/README.md.
   SaneBarSetapp:
     build:
@@ -335,3 +356,42 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app-setapp.Tests
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SETAPP"
+
+  SaneBarProUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    deploymentTarget: 14.0
+    sources:
+      - path: Tests/ProPurchaseUITests.swift
+      - path: SaneBar/SaneBarProducts.storekit
+        buildPhase: resources
+    dependencies:
+      - target: SaneBar
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.ProUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: SaneBar
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_IDENTITY: "-"
+
+  SaneBarProUITestsiOS:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: 18.0
+    sources:
+      - path: Tests/ProPurchaseUITests.swift
+      - path: SaneBar/SaneBarProducts.storekit
+        buildPhase: resources
+    dependencies:
+      - target: SaneBariOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sanebar.app.ProUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: SaneBariOS
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_IDENTITY: "-"

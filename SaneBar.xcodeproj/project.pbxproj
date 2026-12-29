@@ -39,6 +39,7 @@
 		289FB46F89192DB2066A7F53 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = F17F5A78A727AFFA1486B6B9 /* popup.css */; };
 		28B7B8A86252C04652537AEC /* SaneBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A5579284326630D666C09 /* SaneBarStore.swift */; };
 		2C6170B7F39D6A6DD4ECCB2B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 49AD837B4A85821F8C05833D /* PrivacyInfo.xcprivacy */; };
+		2D592B73919C7309AF9934BD /* ProPurchaseUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF1D55C96B3F5CD1BA5911A /* ProPurchaseUITests.swift */; };
 		2D763502E4D095ADAD87E110 /* SaneBarUniversalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9F7B7D87E4974102F98580 /* SaneBarUniversalTests.swift */; };
 		2FB1A0AB398C35231BCAB985 /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
 		32652D5A953F566E3472BDB3 /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
@@ -74,12 +75,14 @@
 		6E8D8E4C6749B3C76D721F55 /* KidsLockKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = E782406ADBB2BC950834D688 /* KidsLockKeychain.swift */; };
 		6EB7446F127E9CC48E6F7635 /* SaneBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A5579284326630D666C09 /* SaneBarStore.swift */; };
 		71759FEE72B91A27ED4D7924 /* SaneBarEntitlement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 095DA4D9B390D74B8701E9D3 /* SaneBarEntitlement.swift */; };
+		7222361DC4151A006F19A3F0 /* SaneBarProducts.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 436641897D8CEDC076EE3C91 /* SaneBarProducts.storekit */; };
 		73CC2DBF449E9BA2BC3929DD /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = D6AB16C548A66F9DEB588EAE /* content.js */; };
 		74D7B7EE25667950F976D47B /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 8B32B042EA1D3EEE884B1E9C /* manifest.json */; };
 		75842B10DB77C47BC0A0EF3B /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
 		77C3DA324BC569DCAD95A6D9 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = F8969C8C3D83A79792265EF1 /* popup.html */; };
 		802C8C8C546706508445A4B2 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */; };
 		8360113B50937F93D8BBAD36 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 25CA7756A3A1EE8AFDE3FE28 /* PrivacyInfo.xcprivacy */; };
+		84B6349EF71598B8E4D4B571 /* SaneBarProducts.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 436641897D8CEDC076EE3C91 /* SaneBarProducts.storekit */; };
 		86D1481DE4C236A3F5F84099 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */; };
 		87733FAF59AD036AA7AB1C0C /* SaneBarSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */; };
 		8A3A5CABC84A5541D0968059 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 25CA7756A3A1EE8AFDE3FE28 /* PrivacyInfo.xcprivacy */; };
@@ -106,6 +109,7 @@
 		BAA6E31206CB242C7159D8EC /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = F8969C8C3D83A79792265EF1 /* popup.html */; };
 		BD436EBA567631390E7A5248 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5C5F9BADA424D26AD5B3EC /* PaywallView.swift */; };
 		BE7651DDEE531390714FA6E4 /* SaneBarTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B6DA8C70CBF5DCFA26DAAC /* SaneBarTheme.swift */; };
+		BED0F9683E8983421650FCA7 /* ProPurchaseUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF1D55C96B3F5CD1BA5911A /* ProPurchaseUITests.swift */; };
 		C085AA413AD74EB407166627 /* ReviewPromptManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A6CCC3E0C4D7162771DC444 /* ReviewPromptManager.swift */; };
 		C2B2AC365F28D815E4C84098 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = D6931DC5652F4D9F38214FFE /* popup.js */; };
 		C3C8362D9A006B830F9420CE /* QuitWhileSheetOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */; };
@@ -143,6 +147,20 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		08C4AC997FB1882374E985B0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 949C056D9FA5414C0976C5F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8E64028C13693BE148CE8519;
+			remoteInfo = SaneBariOS;
+		};
+		2FE3B4F041C346463ABD115E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 949C056D9FA5414C0976C5F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1951DC8E5DD83CFDC1E5875B;
+			remoteInfo = SaneBar;
+		};
 		C6950387604374B0E51D9ED4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 949C056D9FA5414C0976C5F5 /* Project object */;
@@ -207,9 +225,11 @@
 		095DA4D9B390D74B8701E9D3 /* SaneBarEntitlement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneBarEntitlement.swift; sourceTree = "<group>"; };
 		0B4CC3E84F0167CDF3EA24C3 /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = SafariExtension/Resources/images; sourceTree = SOURCE_ROOT; };
 		0F5C5F9BADA424D26AD5B3EC /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		1CF1D55C96B3F5CD1BA5911A /* ProPurchaseUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPurchaseUITests.swift; sourceTree = "<group>"; };
 		2379A7A7D501E20C3C6A48B1 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
 		25CA7756A3A1EE8AFDE3FE28 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		3AD7DB913B32CA1EB6077897 /* QuitWhileSheetOpen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitWhileSheetOpen.swift; sourceTree = "<group>"; };
+		436641897D8CEDC076EE3C91 /* SaneBarProducts.storekit */ = {isa = PBXFileReference; path = SaneBarProducts.storekit; sourceTree = "<group>"; };
 		45C7A6C604CC10C1B69CAD93 /* EntitlementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementTests.swift; sourceTree = "<group>"; };
 		49AD837B4A85821F8C05833D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4A6CCC3E0C4D7162771DC444 /* ReviewPromptManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPromptManager.swift; sourceTree = "<group>"; };
@@ -219,6 +239,7 @@
 		5B6F016F5F65C4F455F5156D /* SaneBarSafariExtensioniOS.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SaneBarSafariExtensioniOS.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5E62E967D54B1162E94C033F /* SetappIntegration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetappIntegration.swift; sourceTree = "<group>"; };
 		5F74FEC70448A6E6567BADC6 /* SaneBarSafariExtensionMac.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SaneBarSafariExtensionMac.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		655CCBCF2D51C633F9506201 /* SaneBarProUITestsiOS.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SaneBarProUITestsiOS.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		67AFF893E4BCBB6A30235E67 /* SaneBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SaneBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6966109D689AE173FF114E9E /* SaneBarSafariBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SaneBarSafariBridge.m; sourceTree = "<group>"; };
 		6C5A7343D79B4D02FB9F596D /* PINPadSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINPadSheet.swift; sourceTree = "<group>"; };
@@ -233,6 +254,7 @@
 		AE7C7A6ADA38561BA0607559 /* rules.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = rules.json; sourceTree = "<group>"; };
 		B04B9C3A0DDD88F0F213E74F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		B5CDB64F6F40BC141987D859 /* OnboardingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingModel.swift; sourceTree = "<group>"; };
+		B77EFE1036354577D939BC71 /* SaneBarProUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SaneBarProUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC3B8079C77F2B3B5682900A /* setappPublicKey.pem */ = {isa = PBXFileReference; path = setappPublicKey.pem; sourceTree = "<group>"; };
 		BCB3B78427EAB2735705F986 /* SaneBarUniversalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneBarUniversalApp.swift; sourceTree = "<group>"; };
 		C0C078D71DCE002A4660FE1D /* SaneBarSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneBarSettings.swift; sourceTree = "<group>"; };
@@ -297,6 +319,7 @@
 			isa = PBXGroup;
 			children = (
 				45C7A6C604CC10C1B69CAD93 /* EntitlementTests.swift */,
+				1CF1D55C96B3F5CD1BA5911A /* ProPurchaseUITests.swift */,
 				EA9F7B7D87E4974102F98580 /* SaneBarUniversalTests.swift */,
 				7AB6476C584E1197D3711509 /* SetappBuildSourceTests.swift */,
 			);
@@ -332,6 +355,7 @@
 			isa = PBXGroup;
 			children = (
 				25CA7756A3A1EE8AFDE3FE28 /* PrivacyInfo.xcprivacy */,
+				436641897D8CEDC076EE3C91 /* SaneBarProducts.storekit */,
 			);
 			path = SaneBar;
 			sourceTree = "<group>";
@@ -372,6 +396,8 @@
 			children = (
 				E2110BC48727749AB5BC8606 /* SaneBar.app */,
 				A9CCFA45B8E119ECE0BD0732 /* SaneBariOS.app */,
+				B77EFE1036354577D939BC71 /* SaneBarProUITests.xctest */,
+				655CCBCF2D51C633F9506201 /* SaneBarProUITestsiOS.xctest */,
 				5B6F016F5F65C4F455F5156D /* SaneBarSafariExtensioniOS.appex */,
 				5F74FEC70448A6E6567BADC6 /* SaneBarSafariExtensionMac.appex */,
 				4BBE4A2BE657A5FA805CF4B6 /* SaneBarSafariExtensionSetapp.appex */,
@@ -462,6 +488,25 @@
 			productReference = ABCAD74562B47316084ACD4A /* SaneBarSetapp.app */;
 			productType = "com.apple.product-type.application";
 		};
+		7A66A4F62BD9BACC1E9C8CF3 /* SaneBarProUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 923D779EF6ECB005565E95D7 /* Build configuration list for PBXNativeTarget "SaneBarProUITests" */;
+			buildPhases = (
+				E27EFD023B907A507CD58DDF /* Sources */,
+				FC4D60EF2BAA59794CE61C5B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FD53B1191A55B55AF107FA1A /* PBXTargetDependency */,
+			);
+			name = SaneBarProUITests;
+			packageProductDependencies = (
+			);
+			productName = SaneBarProUITests;
+			productReference = B77EFE1036354577D939BC71 /* SaneBarProUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		8E64028C13693BE148CE8519 /* SaneBariOS */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1278150F58EBD6E0066AD6F4 /* Build configuration list for PBXNativeTarget "SaneBariOS" */;
@@ -499,6 +544,25 @@
 			productName = SaneBarSafariExtensionSetapp;
 			productReference = 4BBE4A2BE657A5FA805CF4B6 /* SaneBarSafariExtensionSetapp.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		BB9E8DF115822F217D0E404D /* SaneBarProUITestsiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C576E57647D11AA903AD2A01 /* Build configuration list for PBXNativeTarget "SaneBarProUITestsiOS" */;
+			buildPhases = (
+				0863B554490544E3F0833C51 /* Sources */,
+				5F124214927D1D1026E40E4E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				486B6605CD2846A2CFE677D9 /* PBXTargetDependency */,
+			);
+			name = SaneBarProUITestsiOS;
+			packageProductDependencies = (
+			);
+			productName = SaneBarProUITestsiOS;
+			productReference = 655CCBCF2D51C633F9506201 /* SaneBarProUITestsiOS.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		C72EB7556359D1C410648782 /* SaneBarSafariExtensioniOS */ = {
 			isa = PBXNativeTarget;
@@ -551,9 +615,19 @@
 						DevelopmentTeam = M78L6FXD48;
 						ProvisioningStyle = Manual;
 					};
+					7A66A4F62BD9BACC1E9C8CF3 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+						TestTargetID = 1951DC8E5DD83CFDC1E5875B;
+					};
 					8FB06E4A20ACF616E327612A = {
 						DevelopmentTeam = M78L6FXD48;
 						ProvisioningStyle = Manual;
+					};
+					BB9E8DF115822F217D0E404D = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+						TestTargetID = 8E64028C13693BE148CE8519;
 					};
 				};
 			};
@@ -582,6 +656,8 @@
 				8FB06E4A20ACF616E327612A /* SaneBarSafariExtensionSetapp */,
 				020A0F6219F4EE96F9923799 /* SaneBarTests */,
 				E164FCC0F59C51568A0EA6E9 /* SaneBarSetappTests */,
+				7A66A4F62BD9BACC1E9C8CF3 /* SaneBarProUITests */,
+				BB9E8DF115822F217D0E404D /* SaneBarProUITestsiOS */,
 			);
 		};
 /* End PBXProject section */
@@ -601,6 +677,14 @@
 				BAA6E31206CB242C7159D8EC /* popup.html in Resources */,
 				4199CBB121EBC76B8CDFA79A /* popup.js in Resources */,
 				0F45DB40A58E8C4632577925 /* rules.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F124214927D1D1026E40E4E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7222361DC4151A006F19A3F0 /* SaneBarProducts.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -657,6 +741,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FC4D60EF2BAA59794CE61C5B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84B6349EF71598B8E4D4B571 /* SaneBarProducts.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FEB2BBAEB007C7EC59786730 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -669,6 +761,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0863B554490544E3F0833C51 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D592B73919C7309AF9934BD /* ProPurchaseUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0FFE5A5887B20455E06B9A05 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -792,6 +892,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E27EFD023B907A507CD58DDF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BED0F9683E8983421650FCA7 /* ProPurchaseUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F613D2ED4F501D9E7281D138 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -825,6 +933,11 @@
 			target = 8FB06E4A20ACF616E327612A /* SaneBarSafariExtensionSetapp */;
 			targetProxy = F37EA8D0600A02050736F68F /* PBXContainerItemProxy */;
 		};
+		486B6605CD2846A2CFE677D9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8E64028C13693BE148CE8519 /* SaneBariOS */;
+			targetProxy = 08C4AC997FB1882374E985B0 /* PBXContainerItemProxy */;
+		};
 		A8983DF7BCDE813D6C6E05AE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 2218FF9EB2439F3EB6CF8EDD /* SaneBarSafariExtensionMac */;
@@ -834,6 +947,11 @@
 			isa = PBXTargetDependency;
 			target = C72EB7556359D1C410648782 /* SaneBarSafariExtensioniOS */;
 			targetProxy = C6950387604374B0E51D9ED4 /* PBXContainerItemProxy */;
+		};
+		FD53B1191A55B55AF107FA1A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1951DC8E5DD83CFDC1E5875B /* SaneBar */;
+			targetProxy = 2FE3B4F041C346463ABD115E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -881,6 +999,27 @@
 				SDKROOT = macosx;
 			};
 			name = "Release-Setapp";
+		};
+		091984098946B9253A6E5DAF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.ProUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = SaneBar;
+			};
+			name = Release;
 		};
 		1E7BA196C688C93283F3B623 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -1119,6 +1258,27 @@
 			};
 			name = "Release-Setapp";
 		};
+		47EAF6685904CF82977B1CD8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.ProUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SaneBariOS;
+			};
+			name = Release;
+		};
 		5146714F393E67A83BDC1FCF /* Release-Setapp */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1222,6 +1382,27 @@
 				PRODUCT_NAME = SaneBar;
 				SANEBAR_ICLOUD_ENABLED = NO;
 				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5DBF6087CC6A9BA9785B0112 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.ProUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = SaneBar;
 			};
 			name = Debug;
 		};
@@ -1344,6 +1525,27 @@
 			};
 			name = Debug;
 		};
+		B943BF3CC6DD16213D7DE6A7 /* Release-Setapp */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.ProUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SaneBariOS;
+			};
+			name = "Release-Setapp";
+		};
 		CE781C5808DD66BA74C36E58 /* Release-Setapp */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1426,6 +1628,48 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = "Release-Setapp";
+		};
+		D74818F8D430EAFEAF19F032 /* Release-Setapp */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.ProUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = SaneBar;
+			};
+			name = "Release-Setapp";
+		};
+		D8C04AEE8129182AA8FBFC47 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sanebar.app.ProUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SaneBariOS;
+			};
+			name = Debug;
 		};
 		E718AB92A2E30FF70EB33906 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -1613,6 +1857,16 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		923D779EF6ECB005565E95D7 /* Build configuration list for PBXNativeTarget "SaneBarProUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5DBF6087CC6A9BA9785B0112 /* Debug */,
+				091984098946B9253A6E5DAF /* Release */,
+				D74818F8D430EAFEAF19F032 /* Release-Setapp */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		9623462A9CF65C529C0A43D4 /* Build configuration list for PBXNativeTarget "SaneBarSafariExtensionSetapp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1629,6 +1883,16 @@
 				9174BDE98DCD3B8A1CB703D2 /* Debug */,
 				F45CDC352761DEF480BB28B6 /* Release */,
 				CE781C5808DD66BA74C36E58 /* Release-Setapp */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C576E57647D11AA903AD2A01 /* Build configuration list for PBXNativeTarget "SaneBarProUITestsiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D8C04AEE8129182AA8FBFC47 /* Debug */,
+				47EAF6685904CF82977B1CD8 /* Release */,
+				B943BF3CC6DD16213D7DE6A7 /* Release-Setapp */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
