@@ -403,7 +403,7 @@ module SaneBarCustomerUISweep
       SCHEDULES.each { |mode, s| b.exists(APP, 'text', s[:summary], observe: true, key: [:schedule, mode]) }
       b.press(APP, 'button', 'Kids Lock', key: :kids_tab)
       b.wait(1)
-      b.exists(APP, 'button', 'Set 4-Digit Kids Lock PIN', observe: true, key: :pin_none)
+      b.exists(APP, 'button', KIDS_UPGRADE, observe: true, key: :pin_none)
       b.exists(APP, 'text', 'Kids Lock is Active', observe: true, key: :pin_locked)
       b.exists(APP, 'button', 'Remove PIN', observe: true, key: :pin_set)
       b.press(APP, 'button', 'Sites', optional: true)
