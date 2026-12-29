@@ -287,7 +287,7 @@ appstore:
     - On first launch on a Mac, the app removes a leftover "open at login" setting from the retired menu-bar app that used the same bundle ID.
     - Settings stay on the device (shared between the app and its Safari extension on the same device). Nothing is sent to SaneApps. iCloud sync is not in this build.
 
-    Tested on: Mac mini M1, macOS 27.2.1, Safari 27.2; build 3.0.0 (3001).
+    Tested on: Mac mini M1, macOS 27.3, Safari 27.3; build 3.0.2 (3006).
     Works the same in all regions.
   review_notes_by_platform:
     ios: |-
@@ -313,7 +313,7 @@ appstore:
       - The sanebar:// URL scheme only switches the app between its tabs.
       - Settings stay on the device (shared between the app and its Safari extension on the same device). Nothing is sent to SaneApps. iCloud sync is not in this build.
 
-      Tested on: iPhone 18 Pro Max and iPad Pro 13-inch (M5), iOS 27.2 Simulator, Safari; build 3.0.0 (3002).
+      Tested on: iPhone SE (3rd generation) and iPad Pro 13-inch (M5), iOS 27.3 Simulator, Safari; build 3.0.2 (3006).
       Works the same in all regions.
   # No accessibility claims are published until each one has been tested on a device.
   accessibility_declarations:

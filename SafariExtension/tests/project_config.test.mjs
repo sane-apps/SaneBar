@@ -35,6 +35,11 @@ test("Mac and iPhone apps share one bundle ID, the one on the App Store record",
   assert.ok(build > 2191, `build number ${build} must be above 2191`);
 });
 
+test("Safari lists the extension with the app's version", () => {
+  const app = read("project.yml").match(/MARKETING_VERSION:\s*"([\d.]+)"/)[1];
+  assert.equal(JSON.parse(read("SafariExtension/Resources/manifest.json")).version, app);
+});
+
 test("iCloud sync is off in every configuration and no target carries the iCloud entitlement", () => {
   const t = targets(read("project.yml"));
   for (const name of ["SaneBar", "SaneBariOS"]) {
