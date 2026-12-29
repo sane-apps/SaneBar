@@ -284,6 +284,10 @@ module SaneBarCustomerUISweep
       add("scroll | #{bundle} | 3000", type: :scroll, bundle: bundle, expect: { k: :optional })
     end
 
+    def scroll_bottom(bundle = APP)
+      add("scroll | #{bundle} | -3000", type: :scroll, bundle: bundle, expect: { k: :optional })
+    end
+
     def windows(bundle)
       add("windows | #{bundle}", type: :windows, bundle: bundle, expect: { k: :observe })
     end
@@ -536,6 +540,9 @@ module SaneBarCustomerUISweep
       b.wait(1.5)
       b.exists(APP, 'text', PAYWALL, proves: 0)
       b.segment('buy-pro', 1)
+      # The purchase button starts below the edge of the sheet, where a click would miss it.
+      b.scroll_bottom
+      b.wait(1)
       b.exists(APP, 'button', "Upgrade for $#{PRO_PRICE}", proves: 1)
       b.exists(APP, 'text', 'One-time purchase. No subscription.', proves: 1)
       b.exists(APP, 'button', 'Restore Purchases', proves: 1)
