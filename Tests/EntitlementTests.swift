@@ -55,10 +55,22 @@ struct EntitlementTests {
     }
 
     #if !SETAPP
-    @Test("SaneBar product ID follows bundle ID pattern")
-    func productIDPattern() {
-        #expect(SaneBarProduct.pro.rawValue == "com.sanebar.app.pro.unlock")
+    @Test("SaneBar Pro matches the App Store ID and local StoreKit catalog")
+    func proProductID() throws {
+        #expect(SaneBarProduct.pro.rawValue == "com.sanebar.app.pro")
         #expect(SaneBarProduct.pro.rawValue.hasPrefix(SaneBarSharedStorage.appBundleID))
+
+        struct Catalog: Decodable {
+            struct Product: Decodable { let productID: String }
+            let products: [Product]
+        }
+
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("SaneBar/SaneBarProducts.storekit")
+        let catalog = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: url))
+        #expect(catalog.products.map(\.productID) == SaneBarProduct.allCases.map(\.rawValue))
     }
 
     @Test("Original paid versions use marketing versions on Mac and build numbers on iOS")
