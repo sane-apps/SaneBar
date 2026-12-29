@@ -72,7 +72,8 @@ schemes:
         SaneBariOS: all
         SaneBarProUITestsiOS: [test]
     test:
-      config: Release
+      # The simulator's StoreKit test service refuses Release builds. The debug-only launch switches are not used.
+      config: Debug
       targets:
         - SaneBarProUITestsiOS
 
