@@ -9,6 +9,11 @@
     else campaign = clean(sessionStorage.getItem('saneCampaign'));
   } catch { /* Private browsing may disable storage. */ }
 
+  // Our own App Store listings, with Apple's media type: 8 for iPhone and iPad, 12 for Mac only.
+  const mediaTypes = { 6759464256: '8', 6758898132: '8', 6770391054: '8', 6759330868: '12' };
+  const ownListing = url => url.origin === 'https://apps.apple.com' &&
+    mediaTypes[url.pathname.match(/\/id(\d+)\/?$/)?.[1]];
+
   const isCheckout = url => url.origin === 'https://go.saneapps.com' &&
     /^\/buy\/(saneclip|sanehosts|saneclick|bundle|sane-bundle|license-kit)\/?$/.test(url.pathname);
 
@@ -16,9 +21,12 @@
     for (const link of document.querySelectorAll('a[href]')) {
       const url = new URL(link.href, location.href);
       if (isCheckout(url)) url.searchParams.set('ref', campaign);
-      else if (url.origin === 'https://apps.apple.com' && /\/id\d+\/?$/.test(url.pathname))
+      else if (ownListing(url)) {
+        // Apple counts a campaign only when our provider number comes with it.
+        url.searchParams.set('pt', '128416592');
         url.searchParams.set('ct', campaign.slice(0, 40));
-      else continue;
+        url.searchParams.set('mt', ownListing(url));
+      } else continue;
       link.href = url.href;
     }
   }
