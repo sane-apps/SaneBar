@@ -4,7 +4,9 @@ All notable changes to SaneBar are documented here.
 
 ---
 
-## Unreleased
+## [3.0.2] - Unreleased
+
+SaneBar is now a free download. Basic hides YouTube Shorts, Instagram Reels and Explore, Facebook Reels and X's "For you" feed. SaneBar Pro is one $14.99 in-app purchase for Mac, iPhone and iPad; it adds Focus Schedule, Kids Lock, YouTube's home feed, sidebar, end screens and comments, Instagram's suggested posts, and the Reddit and LinkedIn home feeds. Everyone who bought version 3.0.1 or earlier keeps every feature.
 
 YouTube's "Hide Shorts" switch hides the "Shorts" filter chip on search results again. YouTube changed the chip's markup so it no longer carries a title to select by; SaneBar now finds it by its text, hides only that chip, and hides it again when YouTube redraws the row. Ruleset 2026.12.17.1.
 

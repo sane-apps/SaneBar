@@ -89,8 +89,8 @@ the Swift suite checks they match. The schema is in
 
 ## Releases
 
-SaneBar 3 ships only through the App Store as one universal purchase
-(Mac, iPhone, iPad). The maintainer signs and submits releases.
+SaneBar 3 ships only through the App Store as one universal app
+(Mac, iPhone, iPad): free, with SaneBar Pro as one in-app purchase. The maintainer signs and submits releases.
 
 - Pull requests must never touch `docs/appcast.xml`, `docs/_redirects`, or
   release artifacts. SaneBar ships through the App Store; `docs/appcast.xml`

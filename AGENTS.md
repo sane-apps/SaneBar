@@ -4,7 +4,7 @@ This repository is public. Keep agent instructions public-safe and do not commit
 
 ## What SaneBar Is
 
-- SaneBar (version 3 and later, branch `main`) is the Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, X "For you", and the Reddit and LinkedIn home feeds in Safari on Mac, iPhone and iPad. One $14.99 universal App Store purchase. When anyone says "SaneBar", this is the product.
+- SaneBar (version 3 and later, branch `main`) is the Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, X "For you", and the Reddit and LinkedIn home feeds in Safari on Mac, iPhone and iPad. Basic is free on the App Store; SaneBar Pro is one $14.99 in-app purchase for all three. When anyone says "SaneBar", this is the product.
 - SaneBar versions before 3.0 are retired and gone. Never build, install, launch, test, fix, market, support or restore them.
 
 ## Source Of Truth
