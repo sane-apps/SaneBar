@@ -22,6 +22,8 @@ struct PaywallView: View {
         #if os(macOS)
         .frame(minWidth: 480, maxWidth: 560, minHeight: 560, maxHeight: 720)
         #endif
+        // The load at launch fails when the app starts offline.
+        .task { await entitlementManager.loadProducts() }
     }
 
     private var header: some View {

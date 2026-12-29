@@ -169,6 +169,22 @@ h1 {
   cursor: not-allowed;
 }
 
+.sb-pro {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--navy-deep);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sb-note {
+  margin: 0 14px 9px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .sb-footer {
   text-align: center;
   color: var(--muted);

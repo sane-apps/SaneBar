@@ -354,7 +354,8 @@ struct SaneBarUniversalTests {
         let setReply = SaneBarSharedStorage.handleNativeMessage(
             ["type": "setSettings", "settings": payload.encodedDictionary()],
             defaults: defaults,
-            iCloud: nil
+            iCloud: nil,
+            isPro: true
         )
         #expect(setReply["ok"] as? Bool == true)
         let saved = SaneBarSharedStorage.load(from: defaults, iCloud: nil)
@@ -599,10 +600,68 @@ struct SaneBarUniversalTests {
         let reply = SaneBarSharedStorage.handleNativeMessage(
             ["type": "setSettings", "settings": jsShaped],
             defaults: defaults,
-            iCloud: nil
+            iCloud: nil,
+            isPro: true
         )
         #expect(reply["ok"] as? Bool == true)
         #expect(SaneBarSharedStorage.load(from: defaults, iCloud: nil).sites.reddit.hideHomeFeed == true)
+    }
+
+    @Test("Without Pro the popup switches no Pro rule on, and rules already on stay on until switched off")
+    func popupNeedsProForProRules() throws {
+        let rulesFile = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("SafariExtension/Resources/rules.json")
+        let ruleset = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: rulesFile)) as? [String: Any])
+        let sites = try #require(ruleset["sites"] as? [String: [String: Any]])
+
+        func settings(_ site: String, _ rule: String, on: Bool) throws -> SaneBarSettings {
+            var all = SaneBarSettings.default.encodedDictionary()
+            var values = try #require(all["sites"] as? [String: [String: Any]])
+            values[site]?[rule] = on
+            all["sites"] = values
+            return try #require(SaneBarSettings.decode(from: all))
+        }
+
+        let defaults = makeDefaults()
+        var proRules = 0
+        for (site, definition) in sites {
+            for (rule, entry) in try #require(definition["rules"] as? [String: [String: Any]]) {
+                let needsPro = entry["pro"] as? Bool ?? false
+                if needsPro { proRules += 1 }
+                for isPro in [false, true] {
+                    for wasOn in [false, true] {
+                        for turnOn in [false, true] {
+                            let before = try settings(site, rule, on: wasOn)
+                            let wanted = try settings(site, rule, on: turnOn)
+                            SaneBarSharedStorage.save(before, to: defaults)
+                            let reply = SaneBarSharedStorage.handleNativeMessage(
+                                ["type": "setSettings", "settings": wanted.encodedDictionary()],
+                                defaults: defaults, isPro: isPro
+                            )
+                            let refused = needsPro && !isPro && turnOn && !wasOn
+                            #expect(reply["ok"] as? Bool == !refused, "\(site).\(rule) pro=\(isPro) \(wasOn)->\(turnOn)")
+                            #expect(SaneBarSharedStorage.load(from: defaults).sites == (refused ? before : wanted).sites)
+                        }
+                    }
+                }
+            }
+        }
+        #expect(proRules == 7)
+    }
+
+    @Test("The popup learns whether Pro is unlocked and can never change the schedule")
+    func popupSeesProAndKeepsSchedule() {
+        let defaults = makeDefaults()
+        for isPro in [false, true] {
+            let reply = SaneBarSharedStorage.handleNativeMessage(["type": "getSettings"], defaults: defaults, isPro: isPro)
+            #expect(reply["isPro"] as? Bool == isPro)
+        }
+        var payload = SaneBarSettings.default
+        payload.focusSchedule.mode = .weekdays
+        _ = SaneBarSharedStorage.handleNativeMessage(
+            ["type": "setSettings", "settings": payload.encodedDictionary()], defaults: defaults, isPro: true
+        )
+        #expect(SaneBarSharedStorage.load(from: defaults).focusSchedule.mode == .always)
     }
 
     @Test("App toggle reaches the extension handler through the shared file even when the defaults suites differ")

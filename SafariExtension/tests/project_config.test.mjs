@@ -95,6 +95,33 @@ test("every site page opts out of forced dark restyling", async () => {
   }
 });
 
+test("rules.json marks exactly the seven Pro site rules", () => {
+  const { sites } = JSON.parse(read("SafariExtension/Resources/rules.json"));
+  const marked = Object.entries(sites).flatMap(([site, def]) =>
+    Object.entries({ ...def.redirects, ...def.rules }).filter(([, rule]) => rule.pro).map(([key]) => `${site}.${key}`));
+  assert.deepEqual(marked, [
+    "youtube.hideHomeFeed", "youtube.hideSidebar", "youtube.hideEndScreens", "youtube.hideComments",
+    "instagram.hideSuggested", "reddit.hideHomeFeed", "linkedin.hideHomeFeed",
+  ]);
+});
+
+// No unit test can open the SwiftUI screens, so the next two read the wiring that was once missing.
+test("every rule switch on iPhone and iPad goes through the Pro check, Reddit and LinkedIn included", () => {
+  const screens = read("App/ContentView+iOS.swift") + read("App/ContentView+iPad.swift");
+  const switches = screens.split("\n").filter((line) => line.includes("Toggle(isOn:") && line.includes(".isOn"));
+  assert.equal(switches.length, 2, "expected the iPhone site card and the shared rule row");
+  for (const line of switches) assert.match(line, /gated\(/, line.trim());
+});
+
+test("after an offline start the App Store is asked again on return and when the paywall opens", () => {
+  const content = read("App/ContentView.swift");
+  const onReturn = content.slice(content.indexOf(".onChange(of: scenePhase) {"), content.indexOf(".onAppear {"));
+  assert.match(onReturn, /if !entitlementManager\.purchaseInProgress \{/, "closing Apple's purchase sheet must not start a competing check");
+  assert.match(onReturn, /entitlementManager\.checkEntitlement\(\)/);
+  assert.match(onReturn, /entitlementManager\.loadProducts\(\)/);
+  assert.match(read("App/PaywallView.swift"), /\.task \{ await entitlementManager\.loadProducts\(\) \}/);
+});
+
 test("public agent notes hold no private machine details and match the licence", () => {
   for (const doc of ["AGENTS.md", "CLAUDE.md"]) {
     const text = read(doc);

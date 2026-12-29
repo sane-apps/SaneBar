@@ -197,7 +197,7 @@ if (!browserPath) {
 }
 // Past customer bugs. Each test runs the shipped extension scripts in a real page built from
 // made-up markup. Every request is answered here, so nothing reaches the real sites.
-async function openWithExtension(browser, { url, html, settings, scripts }) {
+async function openWithExtension(browser, { url, html, settings, scripts, app = "refuses" }) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   await ctx.route("**/*", (route) => {
     const target = new URL(route.request().url());
@@ -210,9 +210,20 @@ async function openWithExtension(browser, { url, html, settings, scripts }) {
     return route.fulfill({ contentType, body: fs.readFileSync(file, "utf8") });
   });
   const page = await ctx.newPage();
-  await page.addInitScript((saved) => {
+  await page.addInitScript(({ saved, app }) => {
     const stored = {};
     window.sanebarTest = { stored, listener: null };
+    // How the app answers. "missing" is not listed: Safari then offers no way to message the app at all.
+    const answers = {
+      // The app cannot save: it answers with the reason and the settings still in force.
+      refuses: async (_app, message) => (message.type === "getSettings"
+        ? { ok: true, settings: saved }
+        : { ok: false, error: "Invalid settings payload.", settings: saved }),
+      fails: async () => { throw new Error("The app did not answer."); },
+      silent: async () => undefined,
+      unclear: async (_app, message) => ({ settings: message.settings || saved }),
+      saves: async (_app, message) => ({ ok: true, settings: message.settings || saved }),
+    };
     window.browser = {
       storage: {
         local: {
@@ -226,13 +237,10 @@ async function openWithExtension(browser, { url, html, settings, scripts }) {
         sendMessage: async () => ({ ok: true, settings: saved }),
         onInstalled: { addListener() {} },
         onMessage: { addListener(fn) { window.sanebarTest.listener = fn; } },
-        // The app cannot save: it answers with the reason and the settings still in force.
-        sendNativeMessage: async (_app, message) => (message.type === "getSettings"
-          ? { ok: true, settings: saved }
-          : { ok: false, error: "Invalid settings payload.", settings: saved }),
+        sendNativeMessage: answers[app],
       },
     };
-  }, settings);
+  }, { saved: settings, app });
   for (const name of scripts) await page.addInitScript({ path: path.join(EXT_DIR, name) });
   await page.goto(url, { waitUntil: "domcontentloaded" });
   return page;
@@ -285,25 +293,119 @@ await test("a new install keeps ordinary videos on YouTube Home and hides Shorts
   assert(!(await page.isVisible("#shorts")), "Shorts are still showing on YouTube Home");
 }));
 
-await test("a setting the app could not save is reported as not saved", () => withBrowser(async (own) => {
-  const saved = Engine.normalizeSettings(null);
-  const wanted = Engine.normalizeSettings({ sites: { youtube: { hideComments: true } } });
+async function saveHideComments(own, app) {
   const page = await openWithExtension(own, {
     url: "https://extension.test/",
     html: `<!doctype html><html><body><script type="module" src="/sanebar-extension/background.js"></script></body></html>`,
-    settings: saved,
+    settings: Engine.normalizeSettings(null),
     scripts: [],
+    app,
   });
   await page.waitForFunction(() => window.sanebarTest.listener !== null, null, { timeout: 10000 });
-  const { reply, stored } = await page.evaluate(async (settings) => {
+  return page.evaluate(async (settings) => {
     const answer = await new Promise((resolve) => {
       window.sanebarTest.listener({ type: "updateSettings", settings }, null, resolve);
     });
     return { reply: answer, stored: window.sanebarTest.stored.sanebarSettings };
-  }, wanted);
-  assert(reply.ok === false && reply.error, `A failed save was reported as saved: ${JSON.stringify(reply.ok)}`);
-  assert(reply.settings.sites.youtube.hideComments === false, "The popup must show the setting still in force");
-  assert(stored.sites.youtube.hideComments === false, "Safari must keep the setting still in force");
+  }, Engine.normalizeSettings({ sites: { youtube: { hideComments: true } } }));
+}
+
+for (const app of ["refuses", "missing", "fails", "silent", "unclear"]) {
+  await test(`a setting the app did not save is reported as not saved (app: ${app})`, () => withBrowser(async (own) => {
+    const { reply, stored } = await saveHideComments(own, app);
+    assert(reply.ok === false && reply.error, `A failed save was reported as saved: ${JSON.stringify(reply.ok)}`);
+    assert(reply.settings.sites.youtube.hideComments === false, "The popup must show the setting still in force");
+    assert(stored.sites.youtube.hideComments === false, "Safari must keep the setting still in force");
+  }));
+}
+
+await test("a setting the app saved is kept and reported as saved", () => withBrowser(async (own) => {
+  const { reply, stored } = await saveHideComments(own, "saves");
+  assert(reply.ok === true && reply.settings.sites.youtube.hideComments === true, "A saved setting was not reported as saved");
+  assert(stored.sites.youtube.hideComments === true, "Safari must apply a setting the app saved");
+}));
+
+// The shipped popup and background scripts on one page. Only the app's answers are made up:
+// `isPro` is what the app reports, and undefined means it has not reported yet.
+async function openPopup(own, { tab, sites, isPro }) {
+  const ctx = await own.newContext({ viewport: { width: 316, height: 560 }, deviceScaleFactor: 2 });
+  await ctx.route("**/*", (route) => {
+    const file = path.join(EXT_DIR, new URL(route.request().url()).pathname);
+    if (!fs.existsSync(file)) return route.abort();
+    const contentType = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".png": "image/png" }[path.extname(file)];
+    return route.fulfill({ contentType, body: fs.readFileSync(file) });
+  });
+  const page = await ctx.newPage();
+  await page.addInitScript(({ tab, settings, isPro }) => {
+    window.app = { settings };
+    let started;
+    const background = new Promise((resolve) => { started = resolve; });
+    window.browser = {
+      tabs: { query: async () => [{ url: tab }] },
+      storage: { local: { get: async () => ({}), set: async () => {} } },
+      runtime: {
+        getURL: (name) => `/${name}`,
+        onInstalled: { addListener() {} },
+        onMessage: { addListener: started },
+        sendMessage: async (message) => {
+          const listener = await background;
+          return new Promise((resolve) => { listener(message, null, resolve); });
+        },
+        sendNativeMessage: async (_app, message) => {
+          if (message.type === "setSettings") window.app.settings = message.settings;
+          return { ok: true, settings: window.app.settings, isPro };
+        },
+      },
+    };
+  }, { tab, settings: Engine.normalizeSettings({ sites }), isPro });
+  await page.goto("https://extension.test/popup.html");
+  await page.addScriptTag({ type: "module", url: "/background.js" });
+  await page.waitForSelector("#sb-toggles input", { timeout: 10000 });
+  return page;
+}
+
+const popupRow = (page, label) => page.locator(".sb-row", { hasText: label });
+const popupSwitch = async (page, label) => {
+  const row = popupRow(page, label);
+  return {
+    pro: await row.locator(".sb-pro").count() === 1,
+    on: await row.locator("input").isChecked(),
+    usable: await row.locator("input").isEnabled(),
+  };
+};
+const same = (actual, expected, msg) =>
+  assert(JSON.stringify(actual) === JSON.stringify(expected), `${msg}: ${JSON.stringify(actual)}`);
+
+for (const isPro of [false, undefined]) {
+  const who = isPro === false ? "a Basic user" : "someone whose app has not reported Pro yet";
+  await test(`the popup lets ${who} switch Pro rules off but not on`, () => withBrowser(async (own) => {
+    const page = await openPopup(own, {
+      tab: "https://www.youtube.com/", isPro, sites: { youtube: { hideComments: true } },
+    });
+    same(await popupSwitch(page, "Hide Home feed"), { pro: true, on: false, usable: false }, "A Pro rule can be switched on without Pro");
+    same(await popupSwitch(page, "Hide comments"), { pro: true, on: true, usable: true }, "A Pro rule that is on must stay on and be switchable off");
+    same(await popupSwitch(page, "Hide Shorts"), { pro: false, on: true, usable: true }, "A free rule must work without Pro");
+    assert(await page.isVisible("#sb-pro-note"), "The popup must say where to unlock Pro");
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "Popup horizontal overflow with PRO marks");
+    if (isPro === false) await page.screenshot({ path: path.join(OUT_DIR, "popup-youtube-basic.png"), fullPage: true });
+
+    await popupRow(page, "Hide Shorts").locator("input").click();
+    await page.waitForFunction(() => window.app.settings.sites.youtube.hideShorts === false, null, { timeout: 5000 });
+    assert(await page.evaluate(() => window.app.settings.sites.youtube.hideComments), "Changing a free rule must leave a Pro rule that is on alone");
+
+    await popupRow(page, "Hide comments").locator("input").click();
+    await page.waitForFunction(() => window.app.settings.sites.youtube.hideComments === false, null, { timeout: 5000 });
+    await popupRow(page, "Hide comments").locator("input:disabled").waitFor({ timeout: 5000 });
+  }));
+}
+
+await test("with Pro the popup marks nothing and every switch works", () => withBrowser(async (own) => {
+  const page = await openPopup(own, { tab: "https://www.reddit.com/", isPro: true });
+  same(await popupSwitch(page, "Hide Reddit home feed"), { pro: false, on: false, usable: true }, "A Pro user must be able to use a Pro rule");
+  assert(!(await page.isVisible("#sb-pro-note")), "A Pro user must not be told to unlock Pro");
+  await popupRow(page, "Hide Reddit home feed").locator("input").click();
+  await page.waitForFunction(() => window.app.settings.sites.reddit.hideHomeFeed === true, null, { timeout: 5000 });
+  same(await popupSwitch(page, "Hide Reddit home feed"), { pro: false, on: true, usable: true }, "Pro must still hold after a change");
 }));
 
 const browser = await chromium.launch({

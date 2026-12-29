@@ -16,7 +16,8 @@ public final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandli
             message,
             defaults: SaneBarSharedStorage.defaults(),
             iCloud: nil,
-            fileURL: SaneBarSharedStorage.groupSettingsFileURL()
+            fileURL: SaneBarSharedStorage.groupSettingsFileURL(),
+            isPro: SaneBarSharedStorage.isProUnlocked()
         )
 
         let response = NSExtensionItem()
