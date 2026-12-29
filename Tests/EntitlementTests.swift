@@ -1,4 +1,7 @@
 import Foundation
+#if !SETAPP
+import StoreKit
+#endif
 import Testing
 
 @Suite("SaneBar Entitlement Tests")
@@ -73,17 +76,74 @@ struct EntitlementTests {
         #expect(catalog.products.map(\.productID) == SaneBarProduct.allCases.map(\.rawValue))
     }
 
-    @Test("Original paid versions use marketing versions on Mac and build numbers on iOS")
+    @Test("A Mac marketing version and an iPhone build number both prove an earlier paid purchase on any device")
     func paidVersions() {
-        #expect(PaidVersion.mac.includes("3.0") == true)
-        #expect(PaidVersion.mac.includes("3.0.1") == true)
-        #expect(PaidVersion.mac.includes("3.0.10") == false)
-        #expect(PaidVersion.mac.includes("3.1") == false)
-        #expect(PaidVersion.mac.includes("") == nil)
-        #expect(PaidVersion.mac.includes("3..1") == nil)
-        #expect(PaidVersion.iOS.includes("3005") == true)
-        #expect(PaidVersion.iOS.includes("3006") == false)
-        #expect(PaidVersion.iOS.includes("3.0.1") == nil)
+        for boughtOnMac in [nil, true, false] as [Bool?] {
+            for paid in ["3.0", "3.0.1", "3005"] {
+                #expect(PaidVersion.includes(paid, boughtOnMac: boughtOnMac, environment: .production) == true, "\(paid)")
+            }
+            for unreadable in ["", "0", "3..1", "3.0.1.1", "3.0b"] {
+                #expect(PaidVersion.includes(unreadable, boughtOnMac: boughtOnMac, environment: .production) == nil, "\(unreadable)")
+            }
+        }
+    }
+
+    @Test("A later version rules out a paid purchase only in the form of the platform it was bought on")
+    func laterVersions() {
+        for version in ["3.0.2", "3.0.10", "3.1"] {
+            #expect(PaidVersion.includes(version, boughtOnMac: true, environment: .production) == false, "\(version)")
+            #expect(PaidVersion.includes(version, boughtOnMac: false, environment: .production) == nil, "\(version)")
+        }
+        #expect(PaidVersion.includes("3006", boughtOnMac: false, environment: .production) == false)
+        #expect(PaidVersion.includes("3006", boughtOnMac: true, environment: .production) == nil)
+        // Older systems do not say where the app was bought, so either form decides.
+        for version in ["3.0.2", "3006"] {
+            #expect(PaidVersion.includes(version, boughtOnMac: nil, environment: .production) == false, "\(version)")
+        }
+    }
+
+    @Test("A saved purchase is dropped once StoreKit verifies another Apple Account, and kept while it cannot tell")
+    func accountChange() {
+        // The new account is verified as Basic, or cannot be placed: the old account's purchase goes either way.
+        for paid in [false, nil] as [Bool?] {
+            for saved in [ProEntitlementReason.purchased, .grandfathered] {
+                #expect(ProEntitlementReason.resolve(previous: saved, savedFor: "A", account: "B", paid: paid, purchased: nil) == .none)
+            }
+        }
+        #expect(ProEntitlementReason.resolve(previous: .purchased, savedFor: "A", account: "B", paid: false, purchased: true) == .purchased)
+        #expect(ProEntitlementReason.resolve(previous: .purchased, savedFor: "A", account: "B", paid: true, purchased: nil) == .grandfathered)
+
+        // Same account, no verified account, or none saved yet: a missing purchase record proves nothing.
+        #expect(ProEntitlementReason.resolve(previous: .purchased, savedFor: "A", account: "A", paid: false, purchased: nil) == .purchased)
+        #expect(ProEntitlementReason.resolve(previous: .purchased, savedFor: "A", account: nil, paid: nil, purchased: nil) == .purchased)
+        #expect(ProEntitlementReason.resolve(previous: .purchased, savedFor: nil, account: "A", paid: false, purchased: nil) == .purchased)
+    }
+
+    @Test("Sandbox and Xcode never count as an earlier paid purchase, so App Review sees the paywall")
+    func testEnvironmentsStartInBasic() {
+        for environment in [AppStore.Environment.sandbox, .xcode] {
+            #expect(PaidVersion.includes("1.0", boughtOnMac: nil, environment: environment) == false)
+        }
+    }
+
+    @Test("The saved answer survives an offline relaunch, and a refund replaces it for the app and the popup")
+    func savedAnswer() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("sanebar-pro-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: file) }
+        #expect(SaneBarSharedStorage.savedProReason(at: file) == nil)
+        #expect(!SaneBarSharedStorage.isProUnlocked(at: file))
+
+        for paid in [ProEntitlementReason.purchased, .grandfathered] {
+            SaneBarSharedStorage.saveProReason(paid.rawValue, to: file)
+            #expect(SaneBarSharedStorage.isProUnlocked(at: file))
+            let saved = try #require(SaneBarSharedStorage.savedProReason(at: file))
+            let relaunched = try #require(ProEntitlementReason(rawValue: saved))
+            #expect(ProEntitlementReason.resolve(previous: relaunched, paid: nil, purchased: nil) == paid)
+        }
+
+        let refunded = ProEntitlementReason.resolve(previous: .purchased, paid: false, purchased: false)
+        SaneBarSharedStorage.saveProReason(refunded.rawValue, to: file)
+        #expect(!SaneBarSharedStorage.isProUnlocked(at: file))
     }
 
     @Test("New Mac and iOS downloads do not qualify as earlier paid purchases")
@@ -91,8 +151,8 @@ struct EntitlementTests {
         let bundle = Bundle(for: SaneBarEntitlementManager.self)
         let version = try #require(bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
         let build = try #require(bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String)
-        #expect(PaidVersion.mac.includes(version) == false)
-        #expect(PaidVersion.iOS.includes(build) == false)
+        #expect(PaidVersion.includes(version, boughtOnMac: true, environment: .production) == false)
+        #expect(PaidVersion.includes(build, boughtOnMac: false, environment: .production) == false)
     }
 
     @Test("An inconclusive refresh preserves access until StoreKit supplies a decision")

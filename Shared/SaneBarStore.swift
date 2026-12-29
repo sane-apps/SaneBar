@@ -133,6 +133,35 @@ public struct SaneBarSharedStorage: Sendable {
         try? Data().write(to: url, options: .atomic)
     }
 
+    /// File in the app-group container holding what the app last knew: "purchased", "grandfathered" or
+    /// "none". The app starts from it when the App Store cannot be reached, and the Safari extension
+    /// reads it because only the app asks the App Store.
+    public static func proReasonFileURL() -> URL? {
+        FileManager.default
+            .containerURL(forSecurityApplicationGroupIdentifier: SaneBarSettings.appGroupID)?
+            .appendingPathComponent("pro-entitlement", isDirectory: false)
+    }
+
+    public static func saveProReason(_ reason: String, to url: URL? = proReasonFileURL()) {
+        guard let url else { return }
+        try? Data(reason.utf8).write(to: url, options: .atomic)
+    }
+
+    public static func savedProReason(at url: URL? = proReasonFileURL()) -> String? {
+        url.flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+    }
+
+    /// Whether the popup may switch Pro rules on. False also covers "the app has not asked yet", so it
+    /// must never be used to switch anything off.
+    public static func isProUnlocked(at url: URL? = proReasonFileURL()) -> Bool {
+        #if SETAPP
+        return true
+        #else
+        guard let reason = savedProReason(at: url) else { return false }
+        return ["purchased", "grandfathered"].contains(reason)
+        #endif
+    }
+
     /// How long a report from the extension counts. Switching SaneBar on starts its background
     /// worker, which reports at once; every page load on the six sites reports again. A switched-off
     /// extension cannot report, so an old file must not keep saying it is on.
@@ -226,11 +255,13 @@ public struct SaneBarSharedStorage: Sendable {
 
     /// Fail-closed handler for Safari popup native messages.
     /// Rejects any popup mutation when `kidsLock.enabled == true` and never lets the popup change `kidsLock.enabled`.
+    /// Without Pro it refuses to switch a Pro rule on; rules already on stay on and can be switched off.
     public static func handleNativeMessage(
         _ message: [String: Any],
         defaults: UserDefaults = defaults(),
         iCloud: (any CloudKeyValueStoring)? = nil,
-        fileURL: URL? = nil
+        fileURL: URL? = nil,
+        isPro: Bool = false
     ) -> [String: Any] {
         let type = message["type"] as? String ?? ""
         let current = load(from: defaults, iCloud: iCloud, fileURL: fileURL)
@@ -239,6 +270,7 @@ public struct SaneBarSharedStorage: Sendable {
         case "getSettings":
             return [
                 "ok": true,
+                "isPro": isPro,
                 "settings": current.encodedDictionary()
             ]
 
@@ -259,8 +291,17 @@ public struct SaneBarSharedStorage: Sendable {
                     "settings": current.encodedDictionary()
                 ]
             }
+            if !isPro, incoming.sites.turnsOnProRule(from: current.sites) {
+                return [
+                    "ok": false,
+                    "error": "This switch needs SaneBar Pro. Open the SaneBar app to unlock it.",
+                    "settings": current.encodedDictionary()
+                ]
+            }
             // Popup can never enable or disable Kids Lock; only the container app with PIN can.
             incoming.kidsLock.enabled = current.kidsLock.enabled
+            // The popup only shows the schedule, which is also a Pro feature.
+            incoming.focusSchedule = current.focusSchedule
             incoming.updatedAt = Date().timeIntervalSince1970
             save(incoming, to: defaults, iCloud: iCloud, fileURL: fileURL)
             return [

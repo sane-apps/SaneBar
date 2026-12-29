@@ -10,10 +10,18 @@
   const kidsBannerEl = document.getElementById("sb-kids-banner");
   const scheduleEl = document.getElementById("sb-schedule-label");
   const togglesEl = document.getElementById("sb-toggles");
+  const proNoteEl = document.getElementById("sb-pro-note");
 
   let ruleset = null;
   let settings = Engine.normalizeSettings(null);
+  let isPro = false;
   let activeSiteId = null;
+
+  function takeReply(reply) {
+    if (!reply || !reply.settings) return;
+    settings = Engine.normalizeSettings(reply.settings);
+    isPro = reply.isPro === true;
+  }
 
   function formatTime(hour, minute) {
     return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour >= 12 ? "PM" : "AM"}`;
@@ -44,8 +52,9 @@
       items.push({ key: k, label: def.label });
     }
     for (const [k, def] of Object.entries(siteDef.rules || {})) {
-      items.push({ key: k, label: def.label });
+      items.push({ key: k, label: def.label, needsPro: Boolean(def.pro) && !isPro });
     }
+    proNoteEl.hidden = !items.some((item) => item.needsPro);
 
     for (const item of items) {
       const row = document.createElement("div");
@@ -54,17 +63,20 @@
       label.className = "sb-toggle";
       const span = document.createElement("span");
       span.textContent = item.label;
+      if (item.needsPro) {
+        const badge = document.createElement("span");
+        badge.className = "sb-pro";
+        badge.textContent = "PRO";
+        span.append(" ", badge);
+      }
       const input = document.createElement("input");
       input.type = "checkbox";
       input.checked = Boolean(siteState[item.key]);
-      input.disabled = Boolean(settings.kidsLock.enabled);
+      input.disabled = Boolean(settings.kidsLock.enabled || (item.needsPro && !input.checked));
       input.addEventListener("change", async () => {
         const draft = JSON.parse(JSON.stringify(settings));
         draft.sites[siteId][item.key] = input.checked;
-        const reply = await ext.runtime.sendMessage({ type: "updateSettings", settings: draft });
-        if (reply && reply.settings) {
-          settings = Engine.normalizeSettings(reply.settings);
-        }
+        takeReply(await ext.runtime.sendMessage({ type: "updateSettings", settings: draft }));
         render();
       });
       label.appendChild(span);
@@ -87,10 +99,7 @@
       activeSiteId = null;
     }
 
-    const reply = await ext.runtime.sendMessage({ type: "getSettings" });
-    if (reply && reply.settings) {
-      settings = Engine.normalizeSettings(reply.settings);
-    }
+    takeReply(await ext.runtime.sendMessage({ type: "getSettings" }));
     render();
   }
 

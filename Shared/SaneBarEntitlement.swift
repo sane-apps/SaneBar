@@ -17,8 +17,8 @@ public enum ProFeature: String, CaseIterable, Sendable {
     case linkedinHomeFeed
 }
 
-/// Why the user has Pro access.
-public enum ProEntitlementReason: Equatable, Sendable {
+/// Why the user has Pro access. The raw value is what the app saves for its next launch and for the Safari extension.
+public enum ProEntitlementReason: String, Equatable, Sendable {
     case purchased
     case grandfathered
     case setapp
@@ -28,24 +28,34 @@ public enum ProEntitlementReason: Equatable, Sendable {
 #if !SETAPP
 
 enum PaidVersion {
-    case mac, iOS
-
-    func includes(_ original: String) -> Bool? {
+    /// Whether someone's first App Store version was a paid one; nil when that cannot be told.
+    /// Mac reports a marketing version ("3.0.1"), iPhone and iPad a build number ("3005"), and Apple does not
+    /// say which form crosses over. Both name the same last paid release, so either one proves a purchase.
+    /// `boughtOnMac` is nil on systems that cannot say where the app was first bought.
+    static func includes(_ original: String, boughtOnMac: Bool?, environment: AppStore.Environment) -> Bool? {
+        // Outside production the original version is a placeholder ("1.0"), which would hide the paywall from App Review.
+        guard environment == .production else { return false }
         let parts = original.split(separator: ".", omittingEmptySubsequences: false)
-        guard parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy { $0.isASCII && $0.isNumber } && Int($0) != nil }),
+        guard (1...3).contains(parts.count),
+              parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy { $0.isASCII && $0.isNumber } && Int($0) != nil }),
               let first = parts.first.flatMap({ Int($0) }), first > 0 else { return nil }
-        switch self {
-        case .mac:
-            guard (2...3).contains(parts.count) else { return nil }
-            return original.compare("3.0.1", options: .numeric) != .orderedDescending
-        case .iOS:
-            return parts.count == 1 ? first <= 3005 : nil
-        }
+        let isBuildNumber = parts.count == 1
+        let isPaid = isBuildNumber ? first <= 3005 : original.compare("3.0.1", options: .numeric) != .orderedDescending
+        if isPaid { return true }
+        // A later version in the other platform's form may be this device's first download, not the purchase.
+        if let boughtOnMac, boughtOnMac == isBuildNumber { return nil }
+        return false
     }
 }
 
 extension ProEntitlementReason {
-    static func resolve(previous: Self, paid: Bool?, purchased: Bool?) -> Self {
+    /// `savedFor` is the Apple Account `previous` belongs to and `account` the one StoreKit verified now; nil is unknown.
+    static func resolve(
+        previous: Self, savedFor: String? = nil, account: String? = nil, paid: Bool?, purchased: Bool?
+    ) -> Self {
+        // An answer saved for another Apple Account says nothing about this one.
+        let accountChanged = savedFor != nil && account != nil && savedFor != account
+        let previous: Self = accountChanged ? .none : previous
         if paid == true || (paid == nil && previous == .grandfathered) { return .grandfathered }
         if purchased == true || (purchased == nil && previous == .purchased) { return .purchased }
         return .none
@@ -62,11 +72,15 @@ public enum SaneBarProduct: String, CaseIterable {
 public final class SaneBarEntitlementManager {
     public var isPro: Bool { entitlementReason != .none }
     private var refreshID = 0
-    public private(set) var entitlementReason: ProEntitlementReason = .none
+    /// Starts from the last saved answer, so a paid user who is offline keeps Pro.
+    public private(set) var entitlementReason: ProEntitlementReason =
+        SaneBarSharedStorage.savedProReason().flatMap(ProEntitlementReason.init(rawValue:)) ?? ProEntitlementReason.none
     public private(set) var proProduct: Product?
     public private(set) var purchaseInProgress: Bool = false
     public private(set) var errorMessage: String?
 
+    /// Which Apple Account the saved answer is for: Apple's own ID for one account's copy of this app.
+    private static let accountKey = "proAppTransactionID"
     @ObservationIgnored private var transactionListener: Task<Void, Never>?
 
     public init() {
@@ -80,9 +94,11 @@ public final class SaneBarEntitlementManager {
     }
 
     public func loadProducts() async {
+        guard proProduct == nil else { return }
         do {
             let products = try await Product.products(for: SaneBarProduct.allCases.map(\.rawValue))
             proProduct = products.first { $0.id == SaneBarProduct.pro.rawValue }
+            errorMessage = proProduct == nil ? "SaneBar Pro is not available right now. Try again later." : nil
         } catch {
             errorMessage = "Failed to load products: \(error.localizedDescription)"
         }
@@ -93,10 +109,20 @@ public final class SaneBarEntitlementManager {
         let current = refreshID
         let purchased = await hasPurchasedPro()
         guard current == refreshID else { return }
-        if purchased == true { entitlementReason = .purchased }
-        let paid = await isGrandfathered()
+        if purchased == true, !isPro { settle(.purchased) }
+        let receipt = await appReceipt()
         guard current == refreshID else { return }
-        entitlementReason = .resolve(previous: entitlementReason, paid: paid, purchased: purchased)
+        settle(.resolve(
+            previous: entitlementReason, savedFor: UserDefaults.standard.string(forKey: Self.accountKey),
+            account: receipt?.account, paid: receipt?.paid, purchased: purchased
+        ))
+        // After the answer, so an interrupted save never credits this account with another one's purchase.
+        if let receipt { UserDefaults.standard.set(receipt.account, forKey: Self.accountKey) }
+    }
+
+    private func settle(_ reason: ProEntitlementReason) {
+        entitlementReason = reason
+        SaneBarSharedStorage.saveProReason(reason.rawValue)
     }
 
     public func purchase() async throws -> Bool {
@@ -148,19 +174,24 @@ public final class SaneBarEntitlementManager {
         }
     }
 
-    private func isGrandfathered() async -> Bool? {
+    /// This Apple Account's copy of the app; nil when StoreKit has no verified answer.
+    private func appReceipt() async -> (account: String, paid: Bool?)? {
         guard let result = try? await AppTransaction.shared,
               case let .verified(receipt) = result else { return nil }
-        #if os(macOS)
-        return PaidVersion.mac.includes(receipt.originalAppVersion)
-        #else
-        return PaidVersion.iOS.includes(receipt.originalAppVersion)
-        #endif
+        var boughtOnMac: Bool?
+        if #available(iOS 18.4, macOS 15.4, *) { boughtOnMac = receipt.originalPlatform == .macOS }
+        let paid = PaidVersion.includes(
+            receipt.originalAppVersion, boughtOnMac: boughtOnMac, environment: receipt.environment
+        )
+        return (receipt.appTransactionID, paid)
     }
 
+    /// nil when StoreKit has no verified answer, so the saved one stands. A refund is a verified answer:
+    /// the purchase leaves the current entitlements, and its latest transaction carries a revocation date.
     private func hasPurchasedPro() async -> Bool? {
-        guard let result = await Transaction.currentEntitlement(for: SaneBarProduct.pro.rawValue) else { return false }
-        guard case let .verified(transaction) = result else { return nil }
+        var result = await Transaction.currentEntitlement(for: SaneBarProduct.pro.rawValue)
+        if result == nil { result = await Transaction.latest(for: SaneBarProduct.pro.rawValue) }
+        guard case let .verified(transaction)? = result else { return nil }
         return transaction.revocationDate == nil
     }
 

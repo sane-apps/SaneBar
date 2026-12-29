@@ -152,6 +152,8 @@ struct SetappBuildSourceTests {
         #expect(store.contains("#if SETAPP\n    /// The Setapp build"))
         #expect(store.contains("public static let appBundleID = \"com.sanebar.app-setapp\""))
         #expect(store.contains("public static let extensionBundleID = \"com.sanebar.app-setapp.SafariExtension\""))
+        // Setapp includes every feature, so its popup never asks for Pro.
+        #expect(store.contains("isProUnlocked(at url: URL? = proReasonFileURL()) -> Bool {\n        #if SETAPP\n        return true\n        #else"))
 
         let settings = try Self.read("Shared/SaneBarSettings.swift")
         #expect(settings.contains("public static let appGroupID = \"M78L6FXD48.com.sanebar.app-setapp\"\n    #else\n    public static let appGroupID = \"group.com.sanebar.app\""))

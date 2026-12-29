@@ -311,9 +311,7 @@
                     ForEach(FocusScheduleMode.allCases) { mode in
                         let selected = store.settings.focusSchedule.mode == mode
                         Button {
-                            requirePro(for: .focusSchedule) {
-                                _ = store.mutate { $0.focusSchedule.mode = mode }
-                            }
+                            selectSchedule(mode)
                         } label: {
                             Text(mode.title)
                                 .font(.system(size: fs(15), weight: selected ? .bold : .semibold))
@@ -367,9 +365,14 @@
                                 .foregroundStyle(SaneBarPalette.navy)
                                 .frame(width: 24)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(site.title)
-                                    .font(.system(size: 17, weight: .bold, design: .rounded))
-                                    .foregroundStyle(SaneBarPalette.navy)
+                                HStack(spacing: 6) {
+                                    Text(site.title)
+                                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                                        .foregroundStyle(SaneBarPalette.navy)
+                                    if !opens, siteRules[0].proFeature != nil, !isPro {
+                                        proBadge
+                                    }
+                                }
                                 Text(opens ? statusText(for: site) : siteRules[0].label)
                                     .font(.system(size: 13, weight: .medium))
                                     .foregroundStyle(SaneBarPalette.inkMuted)
@@ -391,7 +394,7 @@
                     .accessibilityIdentifier("site.\(site.rawValue).row")
                     .accessibilityHint(opens ? (isOpen ? "Hides this site's switches" : "Shows this site's switches") : "")
 
-                    Toggle(isOn: master ?? siteRules[0].isOn) { EmptyView() }
+                    Toggle(isOn: master ?? gated(siteRules[0].isOn, for: siteRules[0].proFeature)) { EmptyView() }
                         .labelsHidden()
                         .toggleStyle(switchStyle)
                         .fixedSize()
@@ -431,19 +434,7 @@
 
         func ruleRow(_ rule: SaneBarRule) -> some View {
             let isProFeature = rule.proFeature != nil
-            let gatedBinding = Binding<Bool>(
-                get: { rule.isOn.wrappedValue },
-                set: { newValue in
-                    if let feature = rule.proFeature {
-                        requirePro(for: feature) {
-                            rule.isOn.wrappedValue = newValue
-                        }
-                    } else {
-                        rule.isOn.wrappedValue = newValue
-                    }
-                }
-            )
-            return Toggle(isOn: gatedBinding) {
+            return Toggle(isOn: gated(rule.isOn, for: rule.proFeature)) {
                 HStack(spacing: 10) {
                     Image(systemName: rule.icon)
                         .font(.system(size: fs(15), weight: .semibold))

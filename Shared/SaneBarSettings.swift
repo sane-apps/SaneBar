@@ -237,6 +237,15 @@ public struct SiteSettingsCollection: Codable, Equatable, Sendable {
             + reddit.activeRuleCount
             + linkedin.activeRuleCount
     }
+
+    /// Whether this copy switches on a Pro rule that is off in `current`. rules.json marks the same rules for the popup.
+    func turnsOnProRule(from current: SiteSettingsCollection) -> Bool {
+        let proRules: [KeyPath<SiteSettingsCollection, Bool>] = [
+            \.youtube.hideHomeFeed, \.youtube.hideSidebar, \.youtube.hideEndScreens, \.youtube.hideComments,
+            \.instagram.hideSuggested, \.reddit.hideHomeFeed, \.linkedin.hideHomeFeed
+        ]
+        return proRules.contains { self[keyPath: $0] && !current[keyPath: $0] }
+    }
 }
 
 public struct SaneBarSettings: Codable, Equatable, Sendable {

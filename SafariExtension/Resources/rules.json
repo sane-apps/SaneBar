@@ -49,6 +49,7 @@
         "hideHomeFeed": {
           "label": "Hide Home feed",
           "default": false,
+          "pro": true,
           "selectors": [
             "ytd-browse[page-subtype='home'] #contents",
             "ytd-browse[page-subtype='home'] ytd-rich-grid-renderer",
@@ -60,6 +61,7 @@
         "hideSidebar": {
           "label": "Hide sidebar recommendations",
           "default": false,
+          "pro": true,
           "selectors": [
             "ytd-watch-flexy #related",
             "ytd-watch-next-secondary-results-renderer",
@@ -69,6 +71,7 @@
         "hideEndScreens": {
           "label": "Hide end screens",
           "default": false,
+          "pro": true,
           "selectors": [
             ".ytp-ce-element",
             ".ytp-endscreen-content",
@@ -79,6 +82,7 @@
         "hideComments": {
           "label": "Hide comments",
           "default": false,
+          "pro": true,
           "selectors": [
             "ytd-comments#comments",
             "#comments",
@@ -130,6 +134,7 @@
         "hideSuggested": {
           "label": "Hide suggested posts",
           "default": false,
+          "pro": true,
           "selectors": [
             "article:has(button[aria-label*='Follow'])"
           ],
@@ -186,6 +191,7 @@
         "hideHomeFeed": {
           "label": "Hide Reddit home feed",
           "default": false,
+          "pro": true,
           "selectors": [
             "shreddit-app[pagetype='home'] shreddit-feed",
             "shreddit-app[pagetype='popular'] shreddit-feed",
@@ -218,6 +224,7 @@
         "hideHomeFeed": {
           "label": "Hide LinkedIn home feed",
           "default": false,
+          "pro": true,
           "selectors": [
             "main.scaffold-layout__main .scaffold-finite-scroll",
             "main.scaffold-layout__main .feed-shared-update-v2",

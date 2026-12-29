@@ -21,13 +21,13 @@ async function syncFromNativeApp() {
       if (nativeReply && nativeReply.settings) {
         const normalized = Engine.normalizeSettings(nativeReply.settings);
         await ext.storage.local.set({ [STORAGE_KEY]: normalized });
-        return normalized;
+        return { settings: normalized, isPro: nativeReply.isPro === true };
       }
     }
   } catch {
     // Native app bridge unavailable in standalone test or before first launch; use cache
   }
-  return loadCachedSettings();
+  return { settings: await loadCachedSettings(), isPro: false };
 }
 
 async function pushToNativeApp(settings) {
@@ -36,7 +36,7 @@ async function pushToNativeApp(settings) {
       return await ext.runtime.sendNativeMessage(NATIVE_APP_ID, { type: "setSettings", settings });
     }
   } catch {
-    // Standalone test or bridge unavailable; local cache already updated
+    // Bridge unavailable: nothing was saved
   }
   return null;
 }
@@ -54,39 +54,40 @@ ext.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 
   if (message.type === "getSettings") {
     syncFromNativeApp()
-      .then((settings) => sendResponse({ ok: true, settings }))
+      .then((current) => sendResponse({ ok: true, ...current }))
       .catch(() => sendResponse({ ok: false, settings: Engine.normalizeSettings(null) }));
     return true;
   }
 
   if (message.type === "updateSettings") {
     syncFromNativeApp()
-      .then(async (current) => {
+      .then(async ({ settings: current, isPro }) => {
         const gate = Engine.canMutateSettings(current, { unlockedByNativeApp: false });
         if (!gate.allowed) {
-          sendResponse({ ok: false, locked: true, error: gate.reason, settings: current });
+          sendResponse({ ok: false, locked: true, error: gate.reason, settings: current, isPro });
           return;
         }
         const next = Engine.normalizeSettings(message.settings);
         // Popup can never toggle Kids Lock itself; only the native app with PIN can.
         next.kidsLock.enabled = current.kidsLock.enabled;
         const nativeReply = await pushToNativeApp(next);
-        if (nativeReply && nativeReply.ok === false) {
-          const authoritative = Engine.normalizeSettings(nativeReply.settings || current);
+        // The app holds the Pro and Kids Lock checks, so without its clear yes nothing changes here either.
+        if (nativeReply?.ok !== true) {
+          const refused = nativeReply?.ok === false && nativeReply.settings;
+          const authoritative = Engine.normalizeSettings(refused || current);
           await ext.storage.local.set({ [STORAGE_KEY]: authoritative });
           sendResponse({
             ok: false,
-            locked: Boolean(nativeReply.locked),
-            error: nativeReply.error || (nativeReply.locked ? "Kids Lock is active." : "Could not save settings."),
-            settings: authoritative
+            locked: Boolean(nativeReply?.locked),
+            error: nativeReply?.error || (nativeReply?.locked ? "Kids Lock is active." : "Could not save settings."),
+            settings: authoritative,
+            isPro
           });
           return;
         }
-        const persisted = nativeReply && nativeReply.ok === true && nativeReply.settings
-          ? Engine.normalizeSettings(nativeReply.settings)
-          : next;
+        const persisted = Engine.normalizeSettings(nativeReply.settings || next);
         await ext.storage.local.set({ [STORAGE_KEY]: persisted });
-        sendResponse({ ok: true, settings: persisted });
+        sendResponse({ ok: true, settings: persisted, isPro });
       })
       .catch((err) => sendResponse({ ok: false, error: String(err) }));
     return true;

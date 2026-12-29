@@ -96,19 +96,25 @@ struct ContentView: View {
         // Every surface uses the fixed light palette, so system controls (steppers, the iPhone tab bar)
         // must not switch to their dark look underneath it.
         .preferredColorScheme(.light)
-        #if os(iOS)
         .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            #if os(iOS)
             // Coming back from Settings or Safari: pick up the extension's switch and any change made in the popup.
-            if phase == .active {
-                store.refreshSafariExtensionState()
-                store.reloadFromStorage()
+            store.refreshSafariExtensionState()
+            store.reloadFromStorage()
+            #endif
+            #if SETAPP
+            SetappIntegration.settingsUsed()
+            #else
+            // An offline launch may have missed the App Store, so ask again on every return. Not when Apple's
+            // purchase or restore sheet closes: a newer check would cut short the one that flow waits for.
+            if !entitlementManager.purchaseInProgress {
+                Task { await entitlementManager.checkEntitlement() }
+                Task { await entitlementManager.loadProducts() }
             }
+            #endif
         }
-        #endif
         #if SETAPP
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { SetappIntegration.settingsUsed() }
-        }
         .onChange(of: selectedTab) { _, _ in SetappIntegration.settingsUsed() }
         #endif
         .onAppear {
@@ -247,6 +253,29 @@ struct ContentView: View {
         }
         #endif
         action()
+    }
+
+    func gated(_ isOn: Binding<Bool>, for feature: ProFeature?) -> Binding<Bool> {
+        Binding<Bool>(
+            get: { isOn.wrappedValue },
+            set: { newValue in
+                if newValue, let feature {
+                    requirePro(for: feature) { isOn.wrappedValue = newValue }
+                } else {
+                    isOn.wrappedValue = newValue
+                }
+            }
+        )
+    }
+
+    func selectSchedule(_ mode: FocusScheduleMode) {
+        if mode == .always {
+            _ = store.mutate { $0.focusSchedule.mode = mode }
+        } else {
+            requirePro(for: .focusSchedule) {
+                _ = store.mutate { $0.focusSchedule.mode = mode }
+            }
+        }
     }
 
     // MARK: - Top Protective Status Bar (always clear at a glance)
@@ -403,9 +432,7 @@ struct ContentView: View {
                     ForEach(FocusScheduleMode.allCases) { mode in
                         let selected = store.settings.focusSchedule.mode == mode
                         Button {
-                            requirePro(for: .focusSchedule) {
-                                _ = store.mutate { $0.focusSchedule.mode = mode }
-                            }
+                            selectSchedule(mode)
                         } label: {
                             Text(mode.title)
                                 .font(.system(size: fs(13.5), weight: selected ? .bold : .semibold))
@@ -904,15 +931,7 @@ struct ContentView: View {
     }
 
     func proToggleRow(_ label: String, icon: String, feature: ProFeature, isOn: Binding<Bool>) -> some View {
-        let gatedBinding = Binding<Bool>(
-            get: { isOn.wrappedValue },
-            set: { newValue in
-                requirePro(for: feature) {
-                    isOn.wrappedValue = newValue
-                }
-            }
-        )
-        return Toggle(isOn: gatedBinding) {
+        Toggle(isOn: gated(isOn, for: feature)) {
             HStack(spacing: 10) {
                 Image(systemName: icon)
                     .font(.system(size: fs(14), weight: .semibold))
