@@ -277,7 +277,7 @@
         var phoneSitesTab: some View {
             Group {
                 if store.isKidsLocked { kidsLockedBanner }
-                sectionCard(title: "Focus Schedule", icon: "clock.fill") { focusScheduleGrid }
+                proSectionCard(title: "Focus Schedule", icon: "clock.fill", feature: .focusSchedule) { focusScheduleGrid }
                 ForEach(SaneBarSite.allCases) { site in phoneSiteCard(site) }
                 savedFootnote
             }
@@ -299,14 +299,6 @@
         /// The four schedule choices as two rows of two, so no label is squeezed.
         var focusScheduleGrid: some View {
             VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("Focus Schedule")
-                        .font(.system(size: 13, weight: .heavy))
-                        .foregroundStyle(SaneBarPalette.inkMuted)
-                    if !isPro {
-                        proBadge
-                    }
-                }
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                     ForEach(FocusScheduleMode.allCases) { mode in
                         let selected = store.settings.focusSchedule.mode == mode
@@ -445,6 +437,7 @@
                             Text(rule.label)
                                 .font(.system(size: fs(15), weight: .medium))
                                 .foregroundStyle(SaneBarPalette.navy)
+                                .fixedSize(horizontal: false, vertical: true)
                             if isProFeature && !isPro {
                                 proBadge
                             }
@@ -455,6 +448,7 @@
                                 .foregroundStyle(SaneBarPalette.inkMuted)
                         }
                     }
+                    // Keeps a wrapped label off the line above and below it.
                     .padding(.vertical, 8)
                 }
             }

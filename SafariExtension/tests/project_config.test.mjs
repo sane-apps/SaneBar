@@ -113,6 +113,24 @@ test("every rule switch on iPhone and iPad goes through the Pro check, Reddit an
   for (const line of switches) assert.match(line, /gated\(/, line.trim());
 });
 
+test("the schedule is titled once per screen, and the Pro badge and the paywall keep 13-point text", () => {
+  const phone = read("App/ContentView+iOS.swift");
+  const grid = phone.slice(phone.indexOf("var focusScheduleGrid"), phone.indexOf("func phoneSiteCard("));
+  assert.doesNotMatch(grid, /Text\("Focus Schedule"\)/, "the iPhone card around the grid already carries the title");
+  assert.match(phone, /proSectionCard\(title: "Focus Schedule"/);
+  assert.match(read("App/ContentView+iPad.swift"), /padSidebarLabel\("Focus Schedule"\)/);
+  const main = read("App/ContentView.swift");
+  const badge = main.slice(main.indexOf("var proBadge:"), main.indexOf("func siteSectionCard<"));
+  const sizes = [...(badge + read("App/PaywallView.swift")).matchAll(/Text\([^\n]*\n\s*\.font\(\.system\(size: (?:fs\()?([\d.]+)/g)].map((m) => Number(m[1]));
+  assert.ok(sizes.length >= 8, "expected the badge and the paywall texts");
+  assert.ok(Math.min(...sizes) >= 13, `smallest text is ${Math.min(...sizes)} points`);
+});
+
+test("About says Basic is free, not that the app is a purchase", () => {
+  const line = read("App/ContentView.swift").match(/#else\n\s*static let aboutLine = "(.*)"/)[1];
+  assert.match(line, /^Basic is free\. Pro is one optional purchase/);
+});
+
 test("after an offline start the App Store is asked again on return and when the paywall opens", () => {
   const content = read("App/ContentView.swift");
   const onReturn = content.slice(content.indexOf(".onChange(of: scenePhase) {"), content.indexOf(".onAppear {"));

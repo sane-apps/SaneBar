@@ -768,7 +768,7 @@ struct ContentView: View {
     /// Setapp handles payment, so the Setapp build names no price or purchase.
     static let aboutLine = "Zero accounts, no SaneApps servers, 100% Transparent Code."
     #else
-    static let aboutLine = "One-time universal purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100%\u{00A0}Transparent Code."
+    static let aboutLine = "Basic is free. Pro is one optional purchase for Mac, iPhone, and iPad. Zero accounts, no SaneApps servers, zero analytics, 100%\u{00A0}Transparent Code."
     #endif
 
     var privacyAboutCard: some View {
@@ -864,8 +864,10 @@ struct ContentView: View {
 
     var proBadge: some View {
         Text("PRO")
-            .font(.system(size: fs(10), weight: .heavy))
+            .font(.system(size: fs(13), weight: .heavy))
             .foregroundStyle(SaneBarPalette.navyDeep)
+            .lineLimit(1)
+            .fixedSize()
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(SaneBarPalette.teal)

@@ -51,6 +51,10 @@
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 8) {
+                            padSidebarLabel("Focus Schedule")
+                            if !isPro { proBadge.padding(.top, 6) }
+                        }
                         focusScheduleGrid
                             .padding(.bottom, 10)
 

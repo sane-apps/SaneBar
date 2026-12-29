@@ -38,6 +38,9 @@ struct PaywallView: View {
                         .foregroundStyle(Color.white.opacity(0.6))
                 }
                 .buttonStyle(.plain)
+                .keyboardShortcut(.cancelAction)
+                .accessibilityLabel("Close")
+                .accessibilityIdentifier("paywall.close")
                 .padding(16)
             }
 
@@ -184,7 +187,7 @@ struct PaywallView: View {
             .disabled(entitlementManager.purchaseInProgress)
 
             Text("One-time purchase. No subscription. Family Sharing included.")
-                .font(.system(size: 12))
+                .font(.system(size: 13))
                 .foregroundStyle(SaneBarPalette.inkMuted)
                 .multilineTextAlignment(.center)
         }
