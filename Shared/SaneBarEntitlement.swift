@@ -142,9 +142,9 @@ public final class SaneBarEntitlementManager {
                 let transaction = try checkVerified(verification)
                 guard transaction.productID == SaneBarProduct.pro.rawValue else { return false }
                 settle(.purchased)
+                await checkEntitlement()
                 await transaction.finish()
-                Task { await checkEntitlement() }
-                return true
+                return isPro
             case .userCancelled:
                 return false
             case .pending:
