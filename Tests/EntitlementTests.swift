@@ -94,10 +94,12 @@ struct EntitlementTests {
             #expect(PaidVersion.includes(version, boughtOnMac: true, environment: .production) == false, "\(version)")
             #expect(PaidVersion.includes(version, boughtOnMac: false, environment: .production) == nil, "\(version)")
         }
-        #expect(PaidVersion.includes("3006", boughtOnMac: false, environment: .production) == false)
-        #expect(PaidVersion.includes("3006", boughtOnMac: true, environment: .production) == nil)
+        for build in ["3006", "3007"] {
+            #expect(PaidVersion.includes(build, boughtOnMac: false, environment: .production) == false)
+            #expect(PaidVersion.includes(build, boughtOnMac: true, environment: .production) == nil)
+        }
         // Older systems do not say where the app was bought, so either form decides.
-        for version in ["3.0.2", "3006"] {
+        for version in ["3.0.2", "3006", "3007"] {
             #expect(PaidVersion.includes(version, boughtOnMac: nil, environment: .production) == false, "\(version)")
         }
     }
