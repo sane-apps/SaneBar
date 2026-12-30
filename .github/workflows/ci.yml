@@ -1,33 +1,79 @@
 name: CI
 
+# SaneProcess scripts/validation_report.rb requires
+# workflow_dispatch unless the file documents
+# SANEAPPS_GITHUB_HOSTED_EXCEPTION: <reason>.
+# No secrets and no code signing. A green run here is not release proof.
+# The Mini keeps the full check until the measured numbers are accepted.
 # SANEAPPS_GITHUB_HOSTED_EXCEPTION: SaneBar is a free, MIT-licensed open-source repo and needs visible build/test signal for outside contributors; this workflow uses no secrets and disables code signing.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      cache:
+        description: Save Xcode's compilation cache between runs
+        required: true
+        default: "off"
+        type: choice
+        options:
+          - "off"
+          - "on"
+      shard:
+        description: all runs every unit test. a and b each run half, on their own Mac.
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - a
+          - b
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-mac-${{ github.repository }}-${{ github.ref }}-${{ inputs.shard }}
+  cancel-in-progress: true
 
 jobs:
-  test:
-    name: Build and Test
-    runs-on: macos-26
+  verify:
+    name: Build and unit test
+    runs-on: xcode-27
     timeout-minutes: 45
-
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+      PROJECT: SaneBar.xcodeproj
+      SCHEME: SaneBar
+      TEST_TARGET: SaneBarTests
+      TEST_DIR: Tests
+      CACHE: ${{ inputs.cache }}
+      SHARD: ${{ inputs.shard }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
-
-      - name: Generate Xcode project
-        run: xcodegen generate
+      - name: Restore compilation cache
+        if: inputs.cache == 'on'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            /Users/runner/Library/Developer/Xcode/CompilationCache.noindex
+            ${{ runner.temp }}/derived
+          key: xcode27-cas-${{ runner.os }}-${{ hashFiles('**/*.swift', 'project.yml', '**/*.pbxproj', '**/*.resolved') }}-${{ github.run_id }}
+          restore-keys: |
+            xcode27-cas-${{ runner.os }}-${{ hashFiles('**/*.swift', 'project.yml', '**/*.pbxproj', '**/*.resolved') }}-
+            xcode27-cas-${{ runner.os }}-
 
       - name: Build and test
-        run: |
-          xcodebuild test \
-            -project SaneBar.xcodeproj \
-            -scheme SaneBar \
-            -configuration Debug \
-            -destination 'platform=macOS' \
-            CODE_SIGNING_ALLOWED=NO
+        run: bash .github/workflows/hosted-mac-test.sh
+
+      - name: Save test results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-results
+          path: ${{ runner.temp }}/test-results/*.tests.json
+          retention-days: 7
+          if-no-files-found: error
