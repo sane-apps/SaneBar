@@ -105,7 +105,7 @@ appstore:
     subtitle: Hide Shorts, Reels and feeds
     platforms:
       ios:
-        keywords: blocker,focus,kids,parental,control,screen,time,doomscroll,distraction,extension,algorithm,detox
+        keywords: sanebar,sane bar,blocker,focus,kids,parental,control,screen,time,doomscroll,distraction,extension
         description: |-
           Open YouTube for one video, not forty minutes of Shorts.
   
@@ -130,7 +130,7 @@ appstore:
           HONEST LIMIT
           SaneBar works inside Safari. Apple does not let extensions change other apps, so it cannot hide Shorts in the YouTube app. The Screen Time guide shows how to limit that app on a child's device.
       macos:
-        keywords: blocker,focus,kids,parental,control,screen,time,doomscroll,distraction,extension,algorithm,mac
+        keywords: sanebar,sane bar,blocker,focus,kids,parental,control,screen,time,doomscroll,distraction,extension
         description: |-
           Open YouTube for one video, not forty minutes of Shorts.
   
@@ -197,7 +197,7 @@ appstore:
 
         ABOUT THE NAME
         This SaneBar is the Safari extension. The older SaneBar, a menu bar manager for the Mac, is a different app.
-      keywords: "sanebar,sane bar,shorts,reels,youtube,instagram,feed,blocker,focus,kids,parental,doomscroll,safari"
+      keywords: "sanebar,sane bar,blocker,focus,kids,parental,control,screen,time,doomscroll,distraction,extension"
       whats_new: |-
         SaneBar is now a free download.
 
@@ -214,16 +214,9 @@ appstore:
       subtitle: "Hide Shorts, Reels and feeds"
       promotional_text: "Hide YouTube Shorts, Instagram Reels and endless feeds in Safari on iPhone and iPad. Keep the videos you came for. No subscription, no account, no tracking."
       description: |-
-        Dave opened YouTube for one video.
+        Open YouTube for one video, not forty minutes of Shorts.
 
-        Just one.
-
-        It is now 2 a.m. Dave has watched a goat yell 400 times. Dave is no longer in control. The Feed is.
-
-        Mr. Sane has seen enough. (Mr. Sane is a cat with a monocle. He is rarely wrong.)
-
-        BAR THE FEED. KEEP THE VIDEO.
-        SaneBar is a Safari extension for iPhone and iPad. It hides the parts of a site built to keep you scrolling and leaves the part you came for. Search, subscriptions, playlists and messages stay.
+        SaneBar hides distracting feeds in Safari on your iPhone and iPad. Search, subscriptions, playlists and messages keep working. Choose what to hide on each site.
 
         BASIC (FREE)
         - Hide YouTube Shorts on Home, in search results and in tabs. Open Shorts links in the regular player.
@@ -236,22 +229,14 @@ appstore:
         - Set a 4-digit PIN with Kids Lock to protect SaneBar's settings.
         - Use Focus Schedule to choose when feeds disappear.
 
-        One Pro upgrade covers iPhone, iPad and Mac.
+        One Pro upgrade covers iPhone, iPad and Mac. No subscription, no account, no tracking.
 
-        WHAT YOU WILL NOT FIND
-        - A subscription.
-        - An account.
-        - Tracking. No analytics, no SaneApps servers.
-        - Hidden code. SaneBar is 100% Transparent Code, source-available under PolyForm Shield 1.0.0.
+        PRIVACY
+        No analytics, no SaneApps servers. 100% Transparent Code, source-available under PolyForm Shield 1.0.0.
 
         HONEST LIMIT
-        SaneBar works inside Safari. iOS does not let extensions change other apps, so SaneBar cannot hide Shorts in the native YouTube app. A built-in Screen Time guide shows how to hide that app on a child's device.
-
-        Dave watched his one video and went to bed. So can you.
-
-        ABOUT THE NAME
-        This SaneBar is the Safari extension. The older SaneBar, a utility for the Mac, is a different app.
-      keywords: "sanebar,sane bar,shorts,reels,youtube,instagram,feed,blocker,focus,kids,parental,doomscroll,safari"
+        SaneBar works inside Safari. Apple does not let extensions change other apps, so it cannot hide Shorts in the YouTube app. The Screen Time guide shows how to limit that app on a child's device.
+      keywords: "sanebar,sane bar,blocker,focus,kids,parental,control,screen,time,doomscroll,distraction,extension"
       whats_new: |-
         SaneBar is now a free download.
 
