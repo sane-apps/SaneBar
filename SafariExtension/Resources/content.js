@@ -10,6 +10,8 @@
   if (!Engine) return;
 
   const STYLE_ID = "sanebar-active-rules";
+  const REDIRECT_KEY = "sanebar-last-redirect";
+  const STAYED_MS = 3000;
   let currentRuleset = null;
   let currentSettings = Engine.normalizeSettings(null);
   let currentSiteId = null;
@@ -29,11 +31,17 @@
   function maybeRedirect() {
     if (!currentRuleset) return false;
     const nextUrl = Engine.getRedirectUrl(location.href, currentSettings, currentRuleset, new Date());
-    if (nextUrl && nextUrl !== location.href) {
-      location.replace(nextUrl);
-      return true;
+    if (!nextUrl || nextUrl === location.href) return false;
+    // YouTube's phone site sometimes sends /watch straight back to /shorts/. Try once, then stay.
+    // No time limit: a slow bounce must settle too.
+    try {
+      if (sessionStorage.getItem(REDIRECT_KEY) === nextUrl) return false;
+      sessionStorage.setItem(REDIRECT_KEY, nextUrl);
+    } catch {
+      return false; // Without storage a loop cannot be noticed, so leave the page alone.
     }
-    return false;
+    location.replace(nextUrl);
+    return true;
   }
 
   function applyAll() {
@@ -117,6 +125,12 @@
 
     applyAll();
     installSpaHooks();
+    // A video page that is still open was not sent back, so its Short may redirect again next time.
+    if (location.pathname === "/watch") {
+      setTimeout(() => {
+        try { sessionStorage.removeItem(REDIRECT_KEY); } catch { /* storage is off */ }
+      }, STAYED_MS);
+    }
 
     ext.storage.onChanged.addListener((changes, area) => {
       if (area === "local" && changes.sanebarSettings) {
