@@ -293,6 +293,69 @@ await test("a new install keeps ordinary videos on YouTube Home and hides Shorts
   assert(!(await page.isVisible("#shorts")), "Shorts are still showing on YouTube Home");
 }));
 
+// YouTube's phone site answers some /watch links for Shorts with a redirect back to /shorts/ (Dec 2026).
+// bounces maps a host to the Short its /watch page sends the visitor back to. Other hosts play the video.
+async function openShort(own, bounces) {
+  const home = "https://m.youtube.com/";
+  const page = await openWithExtension(own, {
+    url: home,
+    html: "<!doctype html><html><body>Home</body></html>",
+    settings: Engine.normalizeSettings(null),
+    scripts: CONTENT_SCRIPTS,
+  });
+  const watchLoads = [];
+  await page.route("**/shorts/*", (route) => route.fulfill({ contentType: "text/html", body: "<!doctype html><html><body>Short</body></html>" }));
+  await page.route("**/watch?*", (route) => {
+    const url = new URL(route.request().url());
+    watchLoads.push(url.href);
+    const back = bounces[url.host];
+    return route.fulfill({ contentType: "text/html", body: back ? `<script>location.replace("${back}")</script>` : "<!doctype html><html><body>Video</body></html>" });
+  });
+  const open = async (url) => {
+    await page.goto(home);
+    await page.goto(url, { waitUntil: "commit" }).catch(() => {});
+    await page.waitForTimeout(2000);
+  };
+  return { page, open, watchLoads };
+}
+const phoneShort = "https://m.youtube.com/shorts/kPLJCAMoGAM";
+const desktopShort = "https://www.youtube.com/shorts/kPLJCAMoGAM";
+const phoneVideo = "https://m.youtube.com/watch?v=kPLJCAMoGAM";
+
+await test("a Short that YouTube sends straight back settles, also when opened again", () => withBrowser(async (own) => {
+  const { page, open, watchLoads } = await openShort(own, { "m.youtube.com": phoneShort });
+  await open(phoneShort);
+  assert(watchLoads.length === 1, `The normal player was tried ${watchLoads.length} times, expected 1`);
+  assert(page.url() === phoneShort, `The page must settle on the Short, not ${page.url()}`);
+  await open(phoneShort);
+  assert(watchLoads.length <= 2, `Opening it again tried the normal player ${watchLoads.length - 1} more times`);
+  assert(page.url() === phoneShort, `Opened again, the page must settle on the Short, not ${page.url()}`);
+}));
+
+await test("a Short bounced between m. and www. settles, however slowly", () => withBrowser(async (own) => {
+  const { page, open, watchLoads } = await openShort(own, { "m.youtube.com": desktopShort, "www.youtube.com": phoneShort });
+  // Each page load reads the clock 20 seconds later than the one before it.
+  await page.addInitScript(() => {
+    const loads = Number(window.name) + 1;
+    window.name = String(loads);
+    const now = Date.now.bind(Date);
+    Date.now = () => now() + loads * 20000;
+  });
+  await open(phoneShort);
+  assert(watchLoads.length <= 2, `The normal player was tried ${watchLoads.length} times, expected at most one try per host`);
+  assert([phoneShort, desktopShort].includes(page.url()), `The page must settle on the Short, not ${page.url()}`);
+}));
+
+await test("a Short YouTube does not send back opens in the normal player every time", () => withBrowser(async (own) => {
+  const { page, open, watchLoads } = await openShort(own, {});
+  await open(phoneShort);
+  assert(page.url() === phoneVideo, `Expected the normal player, got ${page.url()}`);
+  await page.waitForTimeout(4000);
+  await open(phoneShort);
+  assert(page.url() === phoneVideo, `Opened again, expected the normal player, got ${page.url()}`);
+  assert(watchLoads.length === 2, `The normal player loaded ${watchLoads.length} times, expected 2`);
+}));
+
 async function saveHideComments(own, app) {
   const page = await openWithExtension(own, {
     url: "https://extension.test/",
